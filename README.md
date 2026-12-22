@@ -1,230 +1,455 @@
-# Nothing Outside
+# NOTHING OUTSIDE
 
 > The world ended. Life didn't.
 
-Um jogo 3D de sobrevivência, terror psicológico e simulação de vida, desenvolvido na Unity. Em uma propriedade isolada, dois sobreviventes tentam manter uma rotina enquanto o mundo exterior entra em colapso.
+A first-person psychological horror, survival, and life simulation game developed in Unity.
 
-**Documento de referência:** Game Design Document (GDD), versão 1.1 — dezembro de 2026.  
-**Estado do projeto:** protótipo em desenvolvimento.
+Two survivors inhabit an isolated property surrounded by infected creatures. As the outside world collapses, survival depends on resources, relationships, daily routines, and the ability to endure the unknown.
 
-Este README reúne as principais decisões do GDD e padrões técnicos para a produção. As dimensões de arquitetura, a organização das fases e as soluções de implementação indicadas como propostas poderão mudar durante os testes.
-
-## 1. História e premissa
-
-Uma casa. Duas pessoas. Um mundo em colapso.
-
-O jogador vive com uma companheira em uma propriedade isolada, cercada por infectados. A sobrevivência depende de administrar recursos, manter a segurança, cuidar da rotina e lidar com acontecimentos inexplicáveis.
-
-A casa é o centro da experiência. Ela deve parecer familiar, confortável e habitável, mas progressivamente se tornar um lugar de insegurança e tensão.
-
-### Progressão narrativa (proposta)
-
-- **Adaptação:** conhecer a propriedade, os recursos disponíveis e a companheira; estabelecer uma rotina.
-- **Desgaste:** enfrentar escassez, conflitos, danos nas defesas, pesadelos e eventos perturbadores.
-- **Ruptura:** a invasão da propriedade obriga o jogador a abandonar o refúgio.
-
-### Encerramento (spoiler de desenvolvimento)
-
-Os infectados invadem a propriedade. O jogador precisa reunir o que conseguir, alcançar o carro e fugir. O jogo termina com a fuga, sem exploração posterior do mundo exterior.
-
-A possibilidade de a companheira e o cachorro acompanharem a fuga dependerá de suas condições e é uma variação narrativa proposta. As identidades dos personagens, a duração da partida, os gatilhos da invasão e os desfechos alternativos ainda estão em definição.
-
-## 2. Pilares de design
-
-1. **Liberdade de ação:** o jogador escolhe como ocupar seu tempo e lidar com a sobrevivência.
-2. **Convivência:** a companheira deve agir de forma autônoma, com personalidade, rotina e segredos.
-3. **Escassez:** recursos limitados criam decisões difíceis e consequências.
-4. **Terror psicológico:** o isolamento, a incerteza e os fenômenos anormais são tão importantes quanto os infectados.
-5. **Consequências emergentes:** as escolhas podem produzir histórias diferentes em cada partida.
-
-## 3. Mecânicas e sistemas
-
-| Sistema | Direção de desenvolvimento |
-|---|---|
-| Jogador | Exploração em primeira pessoa, movimentação, interação e rotinas diárias |
-| Sobrevivência | Comida, água, sono, saúde, fome, sede e sanidade |
-| Inventário | Coleta, armazenamento, consumo e gerenciamento de recursos |
-| Agricultura | Horta, jardinagem, cultivo e produção de alimentos |
-| Animais | Cachorro, galinhas e porcos; cuidados e uso de recursos |
-| Segurança | Cerca, portão, inspeção, danos, reparos e invasões |
-| Rádio | Captação de frequências e sinais de outros sobreviventes |
-| Terror | Pesadelos, alucinações, fantasmas, criaturas e acontecimentos inexplicáveis |
-| Escolhas extremas | Em escassez, decisões de sobrevivência graves, com possíveis consequências psicológicas e narrativas |
-
-A passagem do tempo, as receitas, a economia dos recursos e as regras do inventário são propostas de implementação; seus detalhes ainda não estão fechados. O rádio, a autonomia da companheira, a escassez e a invasão são elementos centrais confirmados.
-
-## 4. Personagens e inteligência artificial
-
-### Jogador
-
-A identidade e o passado ainda estão em aberto. O protótipo utiliza perspectiva em primeira pessoa, corpo visível e um controlador próprio de movimentação.
-
-### Companheira
-
-A segunda personagem deve existir como uma pessoa independente, e não apenas como uma fonte de diálogos:
-
-- Rotina própria, personalidade e segredos.
-- Capacidade de agir sem a presença do jogador.
-- Proposta de necessidades, preferências, emoções e memória de acontecimentos.
-- Variações de confiança, medo, afeto e conflitos conforme a convivência.
-- Navegação e interação com o ambiente.
-
-A arquitetura sugerida combina máquina de estados ou IA baseada em utilidade, navegação e memória estruturada. Um modelo de linguagem para diálogo é opcional, não um requisito.
-
-### Ameaças
-
-- Infectados circulando fora da propriedade e capazes de invadir.
-- Diferentes tipos de infectados e criaturas monstruosas.
-- Eventos que confundem percepção, realidade e alucinação.
-- Possíveis sobreviventes externos.
-
-A origem das criaturas, o combate e as regras detalhadas das ameaças ainda estão em aberto.
-
-## 5. Mundo e ambientes
-
-O cenário principal é uma propriedade cercada, organizada ao redor de uma casa com porão, térreo, segundo andar e sótão.
-
-### Dimensões iniciais do blockout (propostas)
-
-| Área | Dimensão |
-|---|---|
-| Propriedade | 36 × 42 m |
-| Casa principal | 16 × 12 m |
-| Térreo | 16 × 12 m |
-| Segundo andar | 16 × 12 m |
-| Porão, incluindo extensão dos túneis | 20 × 12 m |
-| Sótão — projeção em planta | 16 × 12 m |
-| Sala de estar | 9 × 8 m |
-| Jantar / apoio | 9 × 4 m |
-| Cozinha | 7 × 4 m |
-| Quarto 01 | 7 × 8 m |
-| Banheiros | 7 × 4 m cada |
-
-As plantas são esquemáticas, não construtivas. Ajustar a circulação, as espessuras de paredes e as aberturas no blockout.
-
-### Áreas da propriedade
-
-- Casa principal com sala, cozinha, jantar, despensa e hall de entrada.
-- Dois quartos no segundo andar, cada um com banheiro próprio.
-- Porão com depósitos, utilidades, salas reservadas, corredores e túneis.
-- Sótão com armazenamento, caixas e espaço reservado.
-- Garagem ligada à rota de fuga, pátio e portão de veículos.
-- Horta, poço, galinheiro, área para porcos e casinha do cachorro.
-- Construção dedicada à comunicação por rádio.
-- Cerca em todo o perímetro.
-
-## 6. Escala e proporções 3D
-
-**Regra obrigatória:** 1 unidade na Unity = 1 metro.
-
-Os personagens devem medir entre **1,60 e 1,80 m**, com **1,70 m** como referência média de produção. Todos os ambientes, móveis, veículos e objetos devem ser proporcionais aos personagens.
-
-| Asset | Dimensão de referência (proposta) |
-|---|---|
-| Porta | 2,10 m de altura × 0,90 m de largura |
-| Pé-direito | 2,80 m |
-| Espelho do degrau | 0,17 m |
-| Cerca | 2,50 m de altura |
-| Mesa | 0,75 m de altura |
-| Cadeira | 0,45 m de altura do assento |
-| Bancada | 0,90 m de altura |
-| Geladeira | 1,80 m de altura |
-| Cama de solteiro | 0,90 × 1,90 m |
-| Carro | Aproximadamente 4,30 m de comprimento |
-
-Antes de integrar um asset, verificar suas medidas na Unity ao lado de um personagem de referência, especialmente a passagem por portas, escadas e espaços estreitos.
-
-## 7. Direção artística
-
-A identidade visual é de **terror retrô PSX/PS2**, com *Stay Out of the House* como referência de atmosfera, geometria e tratamento de texturas, sem reproduzir seus personagens, mapas ou assets.
-
-### Geometria
-
-- Modelos low-poly e silhuetas reconhecíveis.
-- Proporções humanas e arquitetônicas realistas, sem aparência cartunesca.
-- Bordas angulares e poucos polígonos.
-- Pequenos detalhes representados principalmente por texturas.
-- Imperfeições sutis e sinais de uso.
-
-### Texturas e materiais
-
-- Texturas pixelizadas, em baixa resolução.
-- Cores naturais, pouco saturadas.
-- Madeira envelhecida, metal oxidado e tecidos antigos.
-- Paredes desgastadas, manchas, sujeira e imperfeições.
-- Materiais simples, sem excesso de brilho ou efeitos modernos.
-
-| Categoria | Resolução recomendada (proposta) |
-|---|---|
-| Objetos pequenos | 64 × 64 ou 128 × 128 px |
-| Objetos médios | 128 × 128 ou 256 × 256 px |
-| Móveis | 256 × 256 px |
-| Paredes e pisos | 256 × 256 ou 512 × 512 px |
-| Personagens | 256 × 256 ou 512 × 512 px |
-| Veículos | 512 × 512 px |
-
-### Atmosfera
-
-Iluminação opressiva, contraste entre áreas seguras e escuras, sons ambientais, silêncio, interferências de rádio e eventos incompreensíveis. A tensão deve alternar com momentos tranquilos da vida cotidiana.
-
-## 8. Pipeline técnico
-
-| Área | Tecnologia ou padrão |
-|---|---|
-| Engine | Unity 6 |
-| Renderização | Universal Render Pipeline (URP) |
-| Código | C# |
-| Modelagem 3D | Blender |
-| Modelos exportados | FBX |
-| Texturas | PNG |
-| Filtragem de texturas | Point / Nearest (proposta) |
-| Controle de versão | Git e GitHub |
-| Plataforma inicial | PC; celular como objetivo posterior de otimização e validação |
-
-### Regras de criação de assets
-
-- Aplicar transformações antes de exportar.
-- Utilizar UVs para os modelos texturizados.
-- Definir pivôs conforme a função das peças móveis.
-- Utilizar colisões simplificadas, proporcionais à geometria.
-- Separar peças interativas quando necessário: portas, gavetas, maçanetas, rodas, volante, vidros e controles.
-- Validar materiais, orientação, escala, colisões e animações dentro da Unity.
-- Preservar os arquivos `.meta` dos assets no Git.
-- Manter os arquivos-fonte Blender fora de `Assets` quando não forem necessários à importação.
-
-## 9. Desenvolvimento
-
-### Protótipo atual
-
-O desenvolvimento começou pelo controlador do personagem e sua cena de testes:
-
-- [x] Projeto Unity com URP
-- [x] Cena de testes Prototype
-- [x] Movimentação e câmera em primeira pessoa
-- [x] Corrida, pulo e agachamento
-- [x] Character Controller e colisões básicas
-- [x] Modelo humanoide low-poly e seis clipes de animação
-- [x] Animator Controller com transições
-- [ ] Refinamento das animações, visibilidade do corpo e movimentação
-- [ ] Validação de todos os comportamentos no cenário definitivo
-
-### Próximas fases
-
-1. **Blockout:** terreno, casa, porão, sótão, garagem, cerca e circulação.
-2. **Interações:** portas, objetos, inventário, coleta, relógio e necessidades.
-3. **Autonomia e ameaças:** companheira, animais, infectados, recursos e danos nas defesas.
-4. **Atmosfera e final:** rádio, pesadelos, alucinações, áudio, iluminação, eventos dinâmicos e fuga.
-5. **Polimento:** assets definitivos, testes, acessibilidade e otimização.
-
-## 10. Questões em aberto
-
-- Identidades, história pessoal e segredos dos personagens.
-- Duração do dia e da partida.
-- Regras detalhadas de combate, inventário, receitas e produção.
-- Gatilho da invasão final, condições de derrota e variações do desfecho.
-- Origem dos fenômenos e limites entre realidade e alucinação.
-- Metas de desempenho e suporte a dispositivos móveis.
+**Status:** In Development  
+**Engine:** Unity 6 — Universal Render Pipeline  
+**Language:** C#  
+**Target Platform:** PC
 
 ---
 
-Projeto em desenvolvimento por Joaquim Köster.
+## Story
+
+One house. Two people. A collapsing world.
+
+The player lives alongside a female companion in an isolated property, attempting to maintain a relatively normal life despite the apocalypse.
+
+As resources become scarce, external threats intensify, relationships deteriorate, and unexplained events begin to blur the boundary between reality and hallucination.
+
+### Narrative Progression
+
+- **Adaptation:** Establish a daily routine and become familiar with the property.
+- **Deterioration:** Face scarcity, psychological distress, conflicts, and increasingly dangerous threats.
+- **Collapse:** The infected invade the property, forcing the player to abandon the shelter.
+- **Escape:** Gather essential resources, reach the vehicle, and escape into the unknown.
+
+The game ends with the escape. No open-world exploration takes place afterward.
+
+The characters' identities, backstories, and alternative outcomes remain under development.
+
+---
+
+## Core Design Principles
+
+- Freedom of action.
+- Autonomous characters.
+- Resource scarcity.
+- Dynamic relationships.
+- Psychological horror.
+- Emergent storytelling.
+- Meaningful consequences.
+- Immersive daily routines.
+
+---
+
+## Gameplay Mechanics
+
+### Player
+
+- First-person movement.
+- Full-body visibility.
+- Walking and running.
+- Jumping and crouching.
+- Environmental interaction.
+- Inventory management.
+- Health and physical condition.
+
+### Survival
+
+- Hunger and thirst.
+- Sleep and exhaustion.
+- Physical and psychological health.
+- Resource collection and storage.
+- Cooking and food preparation.
+- Farming and gardening.
+- Water collection.
+- Animal care.
+- Property maintenance.
+
+### Psychological Horror
+
+- Nightmares.
+- Hallucinations.
+- Ghostly apparitions.
+- Unexplained sounds and movements.
+- Isolation and paranoia.
+- Psychological consequences.
+- Dynamic horror events.
+- Uncertainty between reality and perception.
+
+### External Threats
+
+- Infected creatures.
+- Different enemy variations.
+- Monstrous entities.
+- Fence destruction.
+- Property invasions.
+- Potential encounters with other survivors.
+
+### Radio Communication
+
+A dedicated radio station allows the player to capture signals, interference, and transmissions from possible survivors.
+
+The radio serves as a connection to the outside world, providing information, uncertainty, and narrative opportunities.
+
+---
+
+## Character Development
+
+### Player Character
+
+<p align="center">
+  <img src="docs/images/survivor.png" width="350" alt="Nothing Outside prototype character">
+</p>
+
+The current character is an original low-poly humanoid designed for the game's retro visual identity.
+
+| Property | Specification |
+|---|---|
+| Height | Approximately 1.80 m |
+| Geometry | Low-poly |
+| Polygon Count | 450 faces |
+| Skeleton | 19 bones |
+| Perspective | Full-body first-person |
+| Model Format | FBX |
+| Source Format | Blender |
+
+### Current Animations
+
+- Idle
+- Walk
+- Run
+- Jump
+- Crouch Idle
+- Crouch Walk
+
+The current model and animations are prototypes and will be refined throughout development.
+
+### Companion Artificial Intelligence
+
+The companion is designed as an autonomous character rather than a conventional NPC.
+
+Planned capabilities:
+
+- Independent daily routines.
+- Individual personality.
+- Personal needs and preferences.
+- Emotional states.
+- Memory of previous events.
+- Secrets and personal history.
+- Dynamic relationships.
+- Autonomous decision-making.
+- Environmental interaction.
+- Reactive dialogue.
+
+The proposed architecture combines state machines or utility-based AI, navigation, structured memory, and behavioral systems.
+
+Language models may optionally be used for dialogue generation.
+
+---
+
+## World Design
+
+The game takes place primarily within a fenced residential property.
+
+### Proposed Property Dimensions
+
+| Area | Dimensions |
+|---|---|
+| Entire property | 36 × 42 m |
+| Main house | 16 × 12 m |
+| Ground floor | 16 × 12 m |
+| Second floor | 16 × 12 m |
+| Basement and tunnels | 20 × 12 m |
+| Attic footprint | 16 × 12 m |
+
+Dimensions are provisional and may be adjusted during blockout and gameplay testing.
+
+### Ground Floor
+
+- Living room.
+- Dining room.
+- Kitchen.
+- Entrance hall.
+- Pantry.
+- Staircase.
+
+### Second Floor
+
+- Two independent bedrooms.
+- Two private bathrooms.
+- Hallway.
+- Staircase.
+
+### Basement
+
+- Storage rooms.
+- Utility rooms.
+- Restricted rooms.
+- Unknown areas.
+- Underground tunnels.
+
+### Attic
+
+- Storage areas.
+- Boxes and abandoned objects.
+- Hidden spaces.
+- Potential narrative and horror events.
+
+### Outdoor Areas
+
+- Garage.
+- Garden.
+- Water well.
+- Radio station.
+- Chicken enclosure.
+- Pig enclosure.
+- Doghouse.
+- Entrance courtyard.
+- Vehicle gate.
+- Perimeter fence.
+
+---
+
+## Scale and Proportions
+
+All 3D assets must follow realistic proportions and consistent physical dimensions.
+
+**1 Unity unit = 1 meter.**
+
+Character height must range between 1.60 m and 1.80 m, using 1.70 m as the average production reference.
+
+### Architectural Reference
+
+| Element | Recommended Dimensions |
+|---|---|
+| Character | 1.60–1.80 m |
+| Door | 2.10 × 0.90 m |
+| Ceiling height | 2.80 m |
+| Stair riser | 0.17 m |
+| Perimeter fence | 2.50 m |
+| Table | 0.75 m |
+| Chair seat | 0.45 m |
+| Kitchen counter | 0.90 m |
+| Refrigerator | 1.80 m |
+| Single bed | 0.90 × 1.90 m |
+| Vehicle length | Approximately 4.30 m |
+
+These dimensions are production references and may be adjusted during level design.
+
+Every asset should be validated against a reference character inside Unity.
+
+---
+
+## Art Direction
+
+The visual identity is inspired by the retro horror aesthetics of the PlayStation and PlayStation 2 eras, with *Stay Out of the House* as an atmospheric and artistic reference.
+
+All characters, environments, and assets are intended to be original.
+
+### Geometry
+
+- Low-poly models.
+- Realistic human proportions.
+- Angular silhouettes.
+- Simplified geometry.
+- Recognizable objects.
+- Minimal polygon density.
+- Texture-based surface details.
+
+### Textures
+
+- Visible pixelation.
+- Low-resolution textures.
+- Muted natural colors.
+- Aged wood.
+- Rusted metal.
+- Worn walls.
+- Old fabrics.
+- Dirt and surface imperfections.
+- Minimal modern rendering effects.
+
+### Recommended Texture Resolutions
+
+| Asset Category | Resolution |
+|---|---|
+| Small objects | 64×64 or 128×128 |
+| Medium objects | 128×128 or 256×256 |
+| Furniture | 256×256 |
+| Walls and floors | 256×256 or 512×512 |
+| Characters | 256×256 or 512×512 |
+| Vehicles | 512×512 |
+
+### Atmosphere
+
+The game emphasizes darkness, silence, isolation, environmental storytelling, unsettling sounds, and psychological discomfort.
+
+Periods of tension should alternate with quiet moments of everyday life.
+
+---
+
+## Technical Pipeline
+
+| Category | Technology |
+|---|---|
+| Game Engine | Unity 6 |
+| Render Pipeline | URP |
+| Programming Language | C# |
+| 3D Modeling | Blender |
+| Model Format | FBX |
+| Texture Format | PNG |
+| Animation | Unity Animator |
+| Input | Unity Input System |
+| Version Control | Git |
+| Repository | GitHub |
+
+### Asset Production Standards
+
+- Consistent real-world scale.
+- Applied object transformations.
+- Properly positioned pivots.
+- UV mapping for textured models.
+- Point/Nearest texture filtering.
+- Optimized geometry and materials.
+- Simplified collision meshes.
+- Independent meshes for interactive components.
+
+Doors, drawers, vehicle parts, windows, and other interactive elements must be separated when required for gameplay.
+
+Unity `.meta` files must be preserved in version control.
+
+---
+
+## Project Structure
+
+    Nothing Outside/
+    ├── Assets/
+    │   ├── Animations/
+    │   ├── Models/
+    │   ├── Scenes/
+    │   └── Settings/
+    ├── Packages/
+    ├── ProjectSettings/
+    ├── docs/
+    │   └── images/
+    ├── .gitignore
+    ├── .gitattributes
+    └── README.md
+
+Additional folders will be created as development progresses.
+
+---
+
+## Development Roadmap
+
+### Phase 1 — Player Prototype
+
+- [x] Unity project setup
+- [x] Prototype scene
+- [x] First-person movement
+- [x] Mouse camera
+- [x] Running
+- [x] Jumping
+- [x] Crouching
+- [x] Character collision
+- [x] Prototype character model
+- [x] Basic animation controller
+- [ ] Animation refinement
+- [ ] First-person body refinement
+- [ ] Head bobbing
+- [ ] Footstep sounds
+- [ ] Object interaction
+
+### Phase 2 — Environment
+
+- [ ] Property blockout
+- [ ] Main house
+- [ ] Basement
+- [ ] Attic
+- [ ] Garage
+- [ ] Garden
+- [ ] Animal enclosures
+- [ ] Radio station
+- [ ] Fence and external environment
+
+### Phase 3 — Survival Systems
+
+- [ ] Inventory
+- [ ] Hunger and thirst
+- [ ] Day and night cycle
+- [ ] Sleeping
+- [ ] Cooking
+- [ ] Farming
+- [ ] Resource management
+- [ ] Property maintenance
+
+### Phase 4 — Artificial Intelligence
+
+- [ ] Companion behavior
+- [ ] Emotional systems
+- [ ] Character memory
+- [ ] Autonomous routines
+- [ ] Animal behavior
+- [ ] Infected behavior
+- [ ] Dynamic relationships
+
+### Phase 5 — Psychological Horror
+
+- [ ] Nightmares
+- [ ] Hallucinations
+- [ ] Dynamic events
+- [ ] Radio transmissions
+- [ ] Psychological state
+- [ ] Environmental storytelling
+- [ ] Horror atmosphere
+
+### Phase 6 — Narrative and Final Sequence
+
+- [ ] Character backstories
+- [ ] Narrative progression
+- [ ] Property invasion
+- [ ] Vehicle escape
+- [ ] Final sequence
+
+### Phase 7 — Optimization and Polish
+
+- [ ] Final 3D assets
+- [ ] Final textures and materials
+- [ ] Lighting
+- [ ] Sound design
+- [ ] Performance optimization
+- [ ] Accessibility
+- [ ] Gameplay testing
+- [ ] Mobile feasibility evaluation
+
+---
+
+## Open Design Questions
+
+- Character identities and personal histories.
+- Duration of the daily cycle.
+- Inventory and crafting rules.
+- Combat mechanics.
+- Origins of supernatural events.
+- Final invasion triggers.
+- Alternative outcomes.
+- Performance and platform requirements.
+
+---
+
+## Developer
+
+**Joaquim Köster**
+
+Independent game development project.
+
+[Portfolio](https://joaquimkoster.com)
+
+---
+
+*Nothing Outside — The world ended. Life didn't.*
