@@ -104,29 +104,46 @@ The radio serves as a connection to the outside world, providing information, un
 ### Player Character
 
 <p align="center">
-  <img src="docs/images/survivor.png" width="350" alt="Nothing Outside prototype character">
+  <img src="docs/images/thomas.png" width="800" alt="Thomas, the player character: full body, face and backpack">
 </p>
 
-The current character is an original low-poly humanoid designed for the game's retro visual identity.
+Thomas is an original low-poly character designed for the game's retro visual identity. Clothing is modular: every garment follows the same skeleton and can be changed during play.
 
 | Property | Specification |
 |---|---|
 | Height | Approximately 1.80 m |
 | Geometry | Low-poly |
-| Polygon Count | 450 faces |
-| Skeleton | 19 bones |
-| Perspective | Full-body first-person |
+| Polygon Count | 3,229 triangles (body and head, without clothing) |
+| Skeleton | 53 bones |
+| Clothing | 19 items in 9 slots, 5 outfit presets |
+| Textures | Pixelated, point filtering, up to 256×256 |
+| Perspective | Full-body first-person, optional third-person |
 | Model Format | FBX |
 | Source Format | Blender |
 
 ### Current Animations
 
 - Idle
-- Walk
-- Run
-- Jump
-- Crouch Idle
-- Crouch Walk
+- Walk, run and crouch walk, each in 8 directions
+- Crouch enter, idle and exit
+- Jump start, airborne and landing
+- Fall
+- Sit down, sitting idle and stand up *(gameplay code pending)*
+- Pick up and interact *(gameplay code pending)*
+
+### Prototype Controls
+
+| Input | Action |
+|---|---|
+| W A S D | Move |
+| Left Shift | Run |
+| Left Ctrl | Crouch (hold) |
+| Space | Jump |
+| Mouse | Look around |
+| M | First / third person |
+| Mouse wheel | Zoom (third person) |
+| Right mouse button | Look around freely while walking (third person) |
+| Tab | Change clothes (arrow keys) |
 
 The current model and animations are prototypes and will be refined throughout development.
 
@@ -328,11 +345,13 @@ Unity `.meta` files must be preserved in version control.
 ## Project Structure
 
     Nothing Outside/
+    ├── ArtSource/
+    │   └── Thomas/
     ├── Assets/
-    │   ├── Animations/
-    │   ├── Models/
     │   ├── Scenes/
-    │   └── Settings/
+    │   ├── Scripts/
+    │   ├── Settings/
+    │   └── Thomas/
     ├── Packages/
     ├── ProjectSettings/
     ├── docs/
@@ -359,6 +378,8 @@ Additional folders will be created as development progresses.
 - [x] Character collision
 - [x] Prototype character model
 - [x] Basic animation controller
+- [x] Modular clothing prototype
+- [x] Third-person view
 - [ ] Animation refinement
 - [ ] First-person body refinement
 - [ ] Head bobbing

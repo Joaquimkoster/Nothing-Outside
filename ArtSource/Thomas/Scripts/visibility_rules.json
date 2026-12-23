@@ -1,0 +1,243 @@
+{
+ "Boots_Leather": {
+  "Thomas_Body": [
+   "Feet_Slipper",
+   "Feet_Shoe",
+   "Feet_Boot"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Cuff"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Cuff"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Cuff"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Cuff"
+  ]
+ },
+ "Gloves_Work": {
+  "Thomas_Body": [
+   "Hands_Glove"
+  ]
+ },
+ "Jacket_Brown": {
+  "Thomas_Body": [
+   "Torso_Tank",
+   "Torso_Shirt",
+   "Arms_LongSleeve",
+   "Torso_Tank_Back",
+   "Torso_Shirt_Back"
+  ],
+  "Thomas_TankTop_White": [
+   "Front",
+   "Core"
+  ],
+  "Thomas_Tshirt_Gray": [
+   "Front",
+   "Core"
+  ],
+  "Thomas_LongSleeve_Dark": [
+   "Front",
+   "Core"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Waist"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Waist"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Waist"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Waist"
+  ]
+ },
+ "Jacket_Olive:closed": {
+  "Thomas_Body": [
+   "Torso_Tank",
+   "Torso_Shirt",
+   "Arms_LongSleeve",
+   "Torso_Tank_Back",
+   "Torso_Shirt_Back"
+  ],
+  "Thomas_TankTop_White": [
+   "Front",
+   "Core"
+  ],
+  "Thomas_Tshirt_Gray": [
+   "Front",
+   "Core"
+  ],
+  "Thomas_LongSleeve_Dark": [
+   "Front",
+   "Core"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Waist"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Waist"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Waist"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Waist"
+  ]
+ },
+ "LongSleeve_Dark": {
+  "Thomas_Body": [
+   "Torso_Tank",
+   "Torso_Shirt",
+   "Arms_LongSleeve",
+   "Torso_Tank_Back",
+   "Torso_Shirt_Back"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Waist"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Waist"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Waist"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Waist"
+  ],
+  "Thomas_Belt_Leather": [
+   "*"
+  ]
+ },
+ "Pajama_Trousers": {
+  "Thomas_Body": [
+   "Pelvis_Underwear",
+   "Legs_Shorts",
+   "Legs_Long"
+  ],
+  "Thomas_Underwear_Boxers": [
+   "*"
+  ]
+ },
+ "Shorts_Dark": {
+  "Thomas_Body": [
+   "Pelvis_Underwear",
+   "Legs_Shorts"
+  ],
+  "Thomas_Underwear_Boxers": [
+   "*"
+  ]
+ },
+ "Slippers_Indoor": {
+  "Thomas_Body": [
+   "Feet_Slipper"
+  ]
+ },
+ "Sneakers_Worn": {
+  "Thomas_Body": [
+   "Feet_Slipper",
+   "Feet_Shoe"
+  ]
+ },
+ "Sweatpants_Gray": {
+  "Thomas_Body": [
+   "Pelvis_Underwear",
+   "Legs_Shorts",
+   "Legs_Long"
+  ],
+  "Thomas_Underwear_Boxers": [
+   "*"
+  ]
+ },
+ "TankTop_White": {
+  "Thomas_Body": [
+   "Torso_Tank",
+   "Torso_Tank_Back"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Waist"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Waist"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Waist"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Waist"
+  ],
+  "Thomas_Belt_Leather": [
+   "*"
+  ]
+ },
+ "Trousers_Cargo": {
+  "Thomas_Body": [
+   "Pelvis_Underwear",
+   "Legs_Shorts",
+   "Legs_Long"
+  ],
+  "Thomas_Underwear_Boxers": [
+   "*"
+  ]
+ },
+ "Tshirt_Gray": {
+  "Thomas_Body": [
+   "Torso_Tank",
+   "Torso_Shirt",
+   "Torso_Tank_Back",
+   "Torso_Shirt_Back"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Waist"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Waist"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Waist"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Waist"
+  ],
+  "Thomas_Belt_Leather": [
+   "*"
+  ]
+ },
+ "Underwear_Boxers": {
+  "Thomas_Body": [
+   "Pelvis_Underwear"
+  ]
+ },
+ "Jacket_Olive:open": {
+  "Thomas_Body": [
+   "Arms_LongSleeve",
+   "Torso_Tank_Back",
+   "Torso_Shirt_Back"
+  ],
+  "Thomas_TankTop_White": [
+   "Core"
+  ],
+  "Thomas_Tshirt_Gray": [
+   "Core"
+  ],
+  "Thomas_LongSleeve_Dark": [
+   "Core"
+  ],
+  "Thomas_Trousers_Cargo": [
+   "Waist"
+  ],
+  "Thomas_Sweatpants_Gray": [
+   "Waist"
+  ],
+  "Thomas_Shorts_Dark": [
+   "Waist"
+  ],
+  "Thomas_Pajama_Trousers": [
+   "Waist"
+  ]
+ }
+}

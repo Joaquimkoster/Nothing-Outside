@@ -1,0 +1,1184 @@
+{
+ "character": "Thomas",
+ "units": "meters",
+ "slots": [
+  "Underwear",
+  "LowerBody",
+  "UpperBody",
+  "Footwear",
+  "Waist",
+  "Outerwear",
+  "Hands",
+  "Back",
+  "Headwear"
+ ],
+ "slotRule": "one item per slot; equipping replaces the previous one",
+ "regionMethod": "UV channel UVRegion (second UV set): region index = floor(u*16); hide a region by dropping its triangles from the index buffer; regions [\"*\"] hides the whole mesh",
+ "jacketRule": "zip open = blend shape Jacket_Open 100 on the jacket and both hood meshes; hood = show HoodUp or HoodDown, never both; hair shape Hat_Compress 100 with the beanie or the raised hood",
+ "bagRule": "exactly one fit shape at 100 on Backpack_Small, Bag_Crossbody, Waist_Pack. Olive jacket: Hood_Down or Hood_Up. Brown jacket: none. Tank top: Tank_Top. T-shirt or long sleeve: No_Jacket. No top: Bare. If the mesh has no such shape: No_Jacket for Bare, otherwise none.",
+ "meshRegions": [
+  {
+   "mesh": "Thomas_Body",
+   "regions": [
+    "Base",
+    "Torso_Tank",
+    "Torso_Shirt",
+    "Arms_LongSleeve",
+    "Pelvis_Underwear",
+    "Legs_Shorts",
+    "Legs_Long",
+    "Feet_Slipper",
+    "Feet_Shoe",
+    "Feet_Boot",
+    "Hands_Glove",
+    "Torso_Tank_Back",
+    "Torso_Shirt_Back"
+   ]
+  },
+  {
+   "mesh": "Thomas_LongSleeve_Dark",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core"
+   ]
+  },
+  {
+   "mesh": "Thomas_Pajama_Trousers",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Thomas_Shorts_Dark",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Thomas_Sweatpants_Gray",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Thomas_TankTop_White",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core"
+   ]
+  },
+  {
+   "mesh": "Thomas_Trousers_Cargo",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Thomas_Tshirt_Gray",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core"
+   ]
+  }
+ ],
+ "bodyTriangles": 1866,
+ "headTriangles": 1363,
+ "items": [
+  {
+   "id": "Backpack_Small",
+   "displayName": "Mochila",
+   "slot": "Back",
+   "layer": 8,
+   "meshName": "Thomas_Backpack_Small",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Back/Thomas_Backpack_Small.fbx",
+   "material": "M_Thomas_Backpack_Small",
+   "texture": "Textures/Accessories/T_Thomas_Backpack_Small.png",
+   "triangles": 1048,
+   "boneAttachment": "skinned",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "incompatibleItems": [
+    "Bag_Crossbody"
+   ],
+   "blendShapes": [
+    "No_Jacket",
+    "Tank_Top",
+    "Hood_Down",
+    "Hood_Up",
+    "Bare"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Beanie_Dark",
+   "displayName": "Gorro escuro",
+   "slot": "Headwear",
+   "layer": 9,
+   "meshName": "Thomas_Beanie_Dark",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Headwear/Thomas_Beanie_Dark.fbx",
+   "material": "M_Thomas_Beanie_Dark",
+   "texture": "Textures/Accessories/T_Thomas_Beanie_Dark.png",
+   "triangles": 156,
+   "boneAttachment": "skinned",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "incompatibleItems": [],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Belt_Leather",
+   "displayName": "Cinto de couro",
+   "slot": "Waist",
+   "layer": 5,
+   "meshName": "Thomas_Belt_Leather",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Waist/Thomas_Belt_Leather.fbx",
+   "material": "M_Thomas_Belt_Leather",
+   "texture": "Textures/Accessories/T_Thomas_Belt_Leather.png",
+   "triangles": 94,
+   "boneAttachment": "skinned",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "incompatibleItems": [
+    "Waist_Pack"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Boots_Leather",
+   "displayName": "Botas de couro marrom",
+   "slot": "Footwear",
+   "layer": 4,
+   "meshName": "Thomas_Boots_Leather",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Footwear/Thomas_Boots_Leather.fbx",
+   "material": "M_Thomas_Boots_Leather",
+   "texture": "Textures/Clothing/T_Thomas_Boots_Leather.png",
+   "triangles": 448,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Feet_Slipper",
+      "Feet_Shoe",
+      "Feet_Boot"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Cuff"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Cuff"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Cuff"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Cuff"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Feet_Boot",
+    "Feet_Shoe",
+    "Feet_Slipper"
+   ],
+   "coveredGarments": [
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
+   "incompatibleItems": [
+    "Slippers_Indoor",
+    "Sneakers_Worn"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Gloves_Work",
+   "displayName": "Luvas de trabalho marrons",
+   "slot": "Hands",
+   "layer": 7,
+   "meshName": "Thomas_Gloves_Work",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Hands/Thomas_Gloves_Work.fbx",
+   "material": "M_Thomas_Gloves_Work",
+   "texture": "Textures/Accessories/T_Thomas_Gloves_Work.png",
+   "triangles": 220,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Hands_Glove"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Hands_Glove"
+   ],
+   "coveredGarments": [],
+   "incompatibleItems": [],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Jacket_Brown",
+   "displayName": "Jaqueta marrom-escura",
+   "slot": "Outerwear",
+   "layer": 6,
+   "meshName": "Thomas_Jacket_Brown",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Outerwear/Thomas_Jacket_Brown.fbx",
+   "material": "M_Thomas_Jacket_Brown",
+   "texture": "Textures/Clothing/T_Thomas_Jacket_Brown.png",
+   "triangles": 1084,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Torso_Tank",
+      "Torso_Shirt",
+      "Arms_LongSleeve",
+      "Torso_Tank_Back",
+      "Torso_Shirt_Back"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_TankTop_White",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Tshirt_Gray",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_LongSleeve_Dark",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Waist"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Arms_LongSleeve",
+    "Torso_Shirt",
+    "Torso_Shirt_Back",
+    "Torso_Tank",
+    "Torso_Tank_Back"
+   ],
+   "coveredGarments": [
+    "LongSleeve_Dark",
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "TankTop_White",
+    "Trousers_Cargo",
+    "Tshirt_Gray"
+   ],
+   "incompatibleItems": [
+    "Jacket_Olive"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Jacket_Olive",
+   "displayName": "Jaqueta verde-oliva",
+   "slot": "Outerwear",
+   "layer": 6,
+   "meshName": "Thomas_Jacket_Olive",
+   "meshVariants": [
+    "Thomas_Jacket_Olive_HoodDown",
+    "Thomas_Jacket_Olive_HoodUp"
+   ],
+   "assetPath": "FBX/Clothing/Outerwear/Thomas_Jacket_Olive.fbx",
+   "material": "M_Thomas_Jacket_Olive",
+   "texture": "Textures/Clothing/T_Thomas_Jacket_Olive.png",
+   "triangles": 1311,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "closed",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Torso_Tank",
+      "Torso_Shirt",
+      "Arms_LongSleeve",
+      "Torso_Tank_Back",
+      "Torso_Shirt_Back"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_TankTop_White",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_Tshirt_Gray",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_LongSleeve_Dark",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "closed",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Arms_LongSleeve",
+      "Torso_Tank_Back",
+      "Torso_Shirt_Back"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_TankTop_White",
+     "regions": [
+      "Core"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_Tshirt_Gray",
+     "regions": [
+      "Core"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_LongSleeve_Dark",
+     "regions": [
+      "Core"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "open",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Waist"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Arms_LongSleeve",
+    "Torso_Shirt",
+    "Torso_Shirt_Back",
+    "Torso_Tank",
+    "Torso_Tank_Back"
+   ],
+   "coveredGarments": [
+    "LongSleeve_Dark",
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "TankTop_White",
+    "Trousers_Cargo",
+    "Tshirt_Gray"
+   ],
+   "incompatibleItems": [
+    "Jacket_Brown"
+   ],
+   "blendShapes": [
+    "Jacket_Open"
+   ],
+   "supportsZipper": true,
+   "supportsHood": true,
+   "defaultZipped": true,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "Jacket_Open",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "LongSleeve_Dark",
+   "displayName": "Camisa manga longa escura",
+   "slot": "UpperBody",
+   "layer": 3,
+   "meshName": "Thomas_LongSleeve_Dark",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/UpperBody/Thomas_LongSleeve_Dark.fbx",
+   "material": "M_Thomas_LongSleeve_Dark",
+   "texture": "Textures/Clothing/T_Thomas_LongSleeve_Dark.png",
+   "triangles": 1088,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Torso_Tank",
+      "Torso_Shirt",
+      "Arms_LongSleeve",
+      "Torso_Tank_Back",
+      "Torso_Shirt_Back"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Belt_Leather",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Arms_LongSleeve",
+    "Torso_Shirt",
+    "Torso_Shirt_Back",
+    "Torso_Tank",
+    "Torso_Tank_Back"
+   ],
+   "coveredGarments": [
+    "Belt_Leather",
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
+   "incompatibleItems": [
+    "TankTop_White",
+    "Tshirt_Gray"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Pajama_Trousers",
+   "displayName": "Calça de pijama",
+   "slot": "LowerBody",
+   "layer": 2,
+   "meshName": "Thomas_Pajama_Trousers",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/LowerBody/Thomas_Pajama_Trousers.fbx",
+   "material": "M_Thomas_Pajama_Trousers",
+   "texture": "Textures/Clothing/T_Thomas_Pajama_Trousers.png",
+   "triangles": 656,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Pelvis_Underwear",
+      "Legs_Shorts",
+      "Legs_Long"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Underwear_Boxers",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Legs_Long",
+    "Legs_Shorts",
+    "Pelvis_Underwear"
+   ],
+   "coveredGarments": [
+    "Underwear_Boxers"
+   ],
+   "incompatibleItems": [
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Shorts_Dark",
+   "displayName": "Bermuda escura",
+   "slot": "LowerBody",
+   "layer": 2,
+   "meshName": "Thomas_Shorts_Dark",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/LowerBody/Thomas_Shorts_Dark.fbx",
+   "material": "M_Thomas_Shorts_Dark",
+   "texture": "Textures/Clothing/T_Thomas_Shorts_Dark.png",
+   "triangles": 352,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Pelvis_Underwear",
+      "Legs_Shorts"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Underwear_Boxers",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Legs_Shorts",
+    "Pelvis_Underwear"
+   ],
+   "coveredGarments": [
+    "Underwear_Boxers"
+   ],
+   "incompatibleItems": [
+    "Pajama_Trousers",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Slippers_Indoor",
+   "displayName": "Chinelo de casa",
+   "slot": "Footwear",
+   "layer": 4,
+   "meshName": "Thomas_Slippers_Indoor",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Footwear/Thomas_Slippers_Indoor.fbx",
+   "material": "M_Thomas_Slippers_Indoor",
+   "texture": "Textures/Clothing/T_Thomas_Slippers_Indoor.png",
+   "triangles": 334,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Feet_Slipper"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Feet_Slipper"
+   ],
+   "coveredGarments": [],
+   "incompatibleItems": [
+    "Boots_Leather",
+    "Sneakers_Worn"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Sneakers_Worn",
+   "displayName": "Tênis gasto",
+   "slot": "Footwear",
+   "layer": 4,
+   "meshName": "Thomas_Sneakers_Worn",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Footwear/Thomas_Sneakers_Worn.fbx",
+   "material": "M_Thomas_Sneakers_Worn",
+   "texture": "Textures/Clothing/T_Thomas_Sneakers_Worn.png",
+   "triangles": 382,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Feet_Slipper",
+      "Feet_Shoe"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Feet_Shoe",
+    "Feet_Slipper"
+   ],
+   "coveredGarments": [],
+   "incompatibleItems": [
+    "Boots_Leather",
+    "Slippers_Indoor"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Sweatpants_Gray",
+   "displayName": "Calça moletom cinza",
+   "slot": "LowerBody",
+   "layer": 2,
+   "meshName": "Thomas_Sweatpants_Gray",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/LowerBody/Thomas_Sweatpants_Gray.fbx",
+   "material": "M_Thomas_Sweatpants_Gray",
+   "texture": "Textures/Clothing/T_Thomas_Sweatpants_Gray.png",
+   "triangles": 644,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Pelvis_Underwear",
+      "Legs_Shorts",
+      "Legs_Long"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Underwear_Boxers",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Legs_Long",
+    "Legs_Shorts",
+    "Pelvis_Underwear"
+   ],
+   "coveredGarments": [
+    "Underwear_Boxers"
+   ],
+   "incompatibleItems": [
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Trousers_Cargo"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "TankTop_White",
+   "displayName": "Regata branca",
+   "slot": "UpperBody",
+   "layer": 3,
+   "meshName": "Thomas_TankTop_White",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/UpperBody/Thomas_TankTop_White.fbx",
+   "material": "M_Thomas_TankTop_White",
+   "texture": "Textures/Clothing/T_Thomas_TankTop_White.png",
+   "triangles": 790,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Torso_Tank",
+      "Torso_Tank_Back"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Belt_Leather",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Torso_Tank",
+    "Torso_Tank_Back"
+   ],
+   "coveredGarments": [
+    "Belt_Leather",
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
+   "incompatibleItems": [
+    "LongSleeve_Dark",
+    "Tshirt_Gray"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Trousers_Cargo",
+   "displayName": "Calça cargo escura",
+   "slot": "LowerBody",
+   "layer": 2,
+   "meshName": "Thomas_Trousers_Cargo",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/LowerBody/Thomas_Trousers_Cargo.fbx",
+   "material": "M_Thomas_Trousers_Cargo",
+   "texture": "Textures/Clothing/T_Thomas_Trousers_Cargo.png",
+   "triangles": 596,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Pelvis_Underwear",
+      "Legs_Shorts",
+      "Legs_Long"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Underwear_Boxers",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Legs_Long",
+    "Legs_Shorts",
+    "Pelvis_Underwear"
+   ],
+   "coveredGarments": [
+    "Underwear_Boxers"
+   ],
+   "incompatibleItems": [
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Tshirt_Gray",
+   "displayName": "Camiseta cinza",
+   "slot": "UpperBody",
+   "layer": 3,
+   "meshName": "Thomas_Tshirt_Gray",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/UpperBody/Thomas_Tshirt_Gray.fbx",
+   "material": "M_Thomas_Tshirt_Gray",
+   "texture": "Textures/Clothing/T_Thomas_Tshirt_Gray.png",
+   "triangles": 726,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Torso_Tank",
+      "Torso_Shirt",
+      "Torso_Tank_Back",
+      "Torso_Shirt_Back"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Sweatpants_Gray",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Shorts_Dark",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Pajama_Trousers",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "state": "",
+     "mesh": "Thomas_Belt_Leather",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Torso_Shirt",
+    "Torso_Shirt_Back",
+    "Torso_Tank",
+    "Torso_Tank_Back"
+   ],
+   "coveredGarments": [
+    "Belt_Leather",
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
+   "incompatibleItems": [
+    "LongSleeve_Dark",
+    "TankTop_White"
+   ],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Underwear_Boxers",
+   "displayName": "Cueca boxer cinza-escura",
+   "slot": "Underwear",
+   "layer": 1,
+   "meshName": "Thomas_Underwear_Boxers",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Underwear/Thomas_Underwear_Boxers.fbx",
+   "material": "M_Thomas_Underwear_Boxers",
+   "texture": "Textures/Clothing/T_Thomas_Underwear_Boxers.png",
+   "triangles": 238,
+   "boneAttachment": "skinned",
+   "hides": [
+    {
+     "state": "",
+     "mesh": "Thomas_Body",
+     "regions": [
+      "Pelvis_Underwear"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Pelvis_Underwear"
+   ],
+   "coveredGarments": [],
+   "incompatibleItems": [],
+   "blendShapes": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Bag_Crossbody",
+   "displayName": "Bolsa transversal",
+   "slot": "Back",
+   "layer": 8,
+   "meshName": "Thomas_Bag_Crossbody",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Back/Thomas_Bag_Crossbody.fbx",
+   "material": "M_Thomas_Bag_Crossbody",
+   "texture": "Textures/Accessories/T_Thomas_Bag_Crossbody.png",
+   "triangles": 478,
+   "boneAttachment": "skinned",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "incompatibleItems": [
+    "Backpack_Small"
+   ],
+   "blendShapes": [
+    "No_Jacket",
+    "Tank_Top",
+    "Hood_Down",
+    "Hood_Up",
+    "Bare"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  },
+  {
+   "id": "Waist_Pack",
+   "displayName": "Pochete",
+   "slot": "Waist",
+   "layer": 5,
+   "meshName": "Thomas_Waist_Pack",
+   "meshVariants": [],
+   "assetPath": "FBX/Clothing/Waist/Thomas_Waist_Pack.fbx",
+   "material": "M_Thomas_Waist_Pack",
+   "texture": "Textures/Accessories/T_Thomas_Waist_Pack.png",
+   "triangles": 412,
+   "boneAttachment": "skinned",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "incompatibleItems": [
+    "Belt_Leather"
+   ],
+   "blendShapes": [
+    "No_Jacket",
+    "Tank_Top",
+    "Bare"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "defaultZipped": false,
+   "defaultHoodUp": false,
+   "zipperBlendShape": "",
+   "hoodBlendShape": ""
+  }
+ ]
+}

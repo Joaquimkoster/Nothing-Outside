@@ -1,0 +1,139 @@
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.Rendering; using Object = UnityEngine.Object;
+public static class ThomasTest
+{
+    static int bad; static void Ok(bool c, string m) { if (!c) bad++; Debug.Log("THOMASTEST " + (c ? "ok   " : "FALHA") + " " + m); }
+    public static void Run()
+    {
+        try { Body(); } catch (Exception e) { bad++; Debug.Log("THOMASTEST FALHA excecao " + e); }
+        Debug.Log("THOMASTEST FIM falhas=" + bad); EditorApplication.Exit(bad == 0 ? 0 : 1);
+    }
+    static Bounds Real(GameObject g)
+    {
+        Bounds b = default; bool f = true;
+        foreach (var r in g.GetComponentsInChildren<SkinnedMeshRenderer>()) { var m = new Mesh(); r.BakeMesh(m, true); foreach (var v in m.vertices) { var w = r.transform.TransformPoint(v); if (f) { b = new Bounds(w, Vector3.zero); f = false; } else b.Encapsulate(w); } }
+        return b;
+    }
+    static void Body()
+    {
+        Debug.Log("THOMASTEST unity " + Application.unityVersion + " gpu " + SystemInfo.graphicsDeviceType + " pipeline " + (GraphicsSettings.currentRenderPipeline ? GraphicsSettings.currentRenderPipeline.name : "nenhum"));
+        ThomasBuilder.Build(); EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Thomas/Prefabs/Thomas.prefab");
+        var player = new GameObject("Player"); var cc = player.AddComponent<CharacterController>(); player.AddComponent<PlayerController>();
+        var g = (GameObject)PrefabUtility.InstantiatePrefab(prefab); g.transform.SetParent(player.transform, false);
+        var o = g.GetComponent<ThomasOutfit>(); var a = g.GetComponent<Animator>(); var T = g.GetComponentsInChildren<Transform>(true).ToDictionary(t => t.name + "", t => t);
+        Ok(g.transform.localScale == Vector3.one && T["Head"].lossyScale.x > .99f && T["Head"].lossyScale.x < 1.01f, "escala 1 (osso Head " + T["Head"].lossyScale.x + ")");
+        var smr = g.GetComponentsInChildren<SkinnedMeshRenderer>(true); Ok(smr.Length == 27, "malhas " + smr.Length); Ok(smr.All(r => r.sharedMaterials.Length == 1 && r.sharedMaterial && r.sharedMaterial.shader.name.EndsWith("/Lit")), "1 material URP por malha");
+        Ok(smr.All(r => r.sharedMaterial.GetTexture("_BaseMap") is Texture2D t && t.filterMode == FilterMode.Point), "texturas Point");
+        Ok(smr.Select(r => r.rootBone).All(b => b != null) && smr.All(r => r.bones.All(b => b)), "ossos ligados, max " + smr.Max(r => r.bones.Length));
+        o.ApplyPreset("Base"); var bb = Real(g); Ok(bb.size.y > 1.75f && bb.size.y < 1.88f && Mathf.Abs(bb.min.y) < .02f, $"altura {bb.size.y:F3} m, chao {bb.min.y:F3}");
+        Ok((T["Toes_L"].position - T["Foot_L"].position).z > .03f, "olha para +Z"); Ok(T["Hand_L"].position.x < 0, "esquerda do personagem em -X");
+        // clips
+        Vector3 hr = T["Hand_L"].position; AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/Run_Forward.fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__")).SampleAnimation(g, .1f); Ok((T["Hand_L"].position - hr).magnitude > .1f, "a animacao mexe os ossos");
+        foreach (var guid in AssetDatabase.FindAssets("t:AnimationClip", new[] { "Assets/Thomas/Animations" }).Distinct())
+        {
+            var p = AssetDatabase.GUIDToAssetPath(guid); if (!p.EndsWith(".fbx")) continue; var c = AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>().First(x => !x.name.StartsWith("__"));
+            var meta = JsonUtility.FromJson<AF>(File.ReadAllText("Assets/Thomas/Metadata/Animations.json")).animations.First(x => x.id == c.name);
+            float mx = 0; var paths = AnimationUtility.GetCurveBindings(c); int miss = paths.Count(b => g.transform.Find(b.path) == null);
+            c.SampleAnimation(g, c.length * .5f); mx = new Vector2(T["Root"].position.x, T["Root"].position.z).magnitude;
+            Ok(Mathf.Abs(c.length - meta.duration) < .02f && c.isLooping == meta.loop && miss == 0 && mx < .001f, $"clip {c.name} {c.length:F3}s loop {c.isLooping} curvas sem osso {miss}");
+        }
+        Foundation(g, o, T, smr);
+        // state machine with the parameters PlayerController sends
+        a.Rebind(); a.Update(0); string St() { foreach (var s in new[] { "Standing", "Crouching", "Crouch_Enter", "Crouch_Exit", "Jump_Start", "Jump_Airborne", "Jump_Land", "Fall_Loop" }) if (a.GetCurrentAnimatorStateInfo(0).IsName(s)) return s; return "?"; }
+        void Sim(float t) { for (float q = 0; q < t; q += 1 / 60f) a.Update(1 / 60f); }
+        string Top() => a.GetCurrentAnimatorClipInfo(0).OrderByDescending(x => x.weight).First().clip.name;
+        a.SetBool("IsGrounded", true); Sim(.3f); Ok(St() == "Standing" && Top() == "Idle", "parado -> " + Top());
+        // 8 direcoes, tres ritmos: clipe certo e pe apoiado parado em relacao ao chao
+        string[] dn = { "Forward", "ForwardRight", "StrafeRight", "BackwardRight", "Backward", "BackwardLeft", "StrafeLeft", "ForwardLeft" };
+        foreach (var (set, mps, cr) in new[] { ("Walk_", 3f, false), ("Run_", 5.5f, false), ("Crouch_", 1.5f, true) })
+        {
+            a.SetBool("IsCrouching", cr); Sim(1f);
+            for (int i = 0; i < 8; i++)
+            {
+                float r = i * Mathf.PI / 4; var vel = new Vector3(Mathf.Sin(r), 0, Mathf.Cos(r)) * mps; a.SetFloat("MoveX", vel.x); a.SetFloat("MoveY", vel.z); a.SetFloat("Speed", mps); Sim(.4f);
+                string want = set + dn[i]; if (want == "Crouch_Forward") want = "Crouch_Walk"; string got = Top();
+                // o ponto mais baixo da sola (calcanhar, planta ou ponta) deve recuar na velocidade em que o corpo avanca
+                var slip = new List<float>(); string[] pts = { "Toes_L", "Toes_R" }; const float dt = 1 / 120f; var last = pts.Select(q => T[q].position).ToArray(); float floor = 9; var rows = new List<(float y, float s)>();
+                for (int k = 0; k < 150; k++) { a.Update(dt); for (int q = 0; q < 2; q++) { var pnow = T[pts[q]].position; var d = (pnow - last[q]) / dt + vel; d.y = 0; rows.Add((pnow.y, d.magnitude)); floor = Mathf.Min(floor, pnow.y); last[q] = pnow; } }
+                foreach (var w in rows) if (w.y < floor + .006f) slip.Add(w.s); slip.Sort(); float med = slip[slip.Count / 2];
+                Ok(got == want && med < mps * .15f, $"{set}{dn[i]} -> {got}, pe apoiado desliza {med:F2} m/s (corpo {mps} m/s)");
+            }
+        }
+        a.SetBool("IsCrouching", false); a.SetFloat("MoveX", 0); a.SetFloat("MoveY", 0); a.SetFloat("Speed", 0); Sim(1f);
+        // queda sem pulo, pulo longo, queda agachado
+        a.SetBool("IsGrounded", false); a.SetBool("IsFalling", true); Sim(.4f); Ok(St() == "Fall_Loop", "queda sem pulo -> " + St()); a.SetBool("IsGrounded", true); a.SetBool("IsFalling", false); Sim(.12f); Ok(St() == "Jump_Land", "fim da queda -> " + St()); Sim(1.2f); Ok(St() == "Standing", "de pe -> " + St());
+        a.SetTrigger("JumpTrigger"); a.SetBool("IsGrounded", false); Sim(.5f); a.SetBool("IsLongFall", true); a.SetBool("IsFalling", true); Sim(.4f); Ok(St() == "Fall_Loop", "pulo que desce muito -> " + St()); a.SetBool("IsLongFall", false); a.SetBool("IsFalling", false); a.SetBool("IsGrounded", true); Sim(1.5f);
+        a.SetBool("IsCrouching", true); Sim(1f); a.SetBool("IsGrounded", false); a.SetBool("IsFalling", true); Sim(.4f); Ok(St() == "Fall_Loop", "queda agachado -> " + St()); a.SetBool("IsGrounded", true); a.SetBool("IsFalling", false); Sim(.4f); Ok(St() == "Crouching", "cai e segue agachado -> " + St()); a.SetBool("IsCrouching", false); Sim(1.2f);
+        a.SetFloat("MoveX", 0); a.SetFloat("MoveY", 0); a.SetFloat("Speed", 0); a.SetTrigger("JumpTrigger"); a.SetBool("IsGrounded", false); Sim(.12f); Ok(St() == "Jump_Start", "pulo -> " + St()); Sim(.4f); Ok(St() == "Jump_Airborne", "no ar -> " + St()); a.SetBool("IsGrounded", true); Sim(.12f); Ok(St() == "Jump_Land", "chao -> " + St()); Sim(1f); Ok(St() == "Standing", "fim do pulo -> " + St());
+        a.SetBool("IsCrouching", true); Sim(.2f); Ok(St() == "Crouch_Enter", "agacha -> " + St()); Sim(.6f); Ok(St() == "Crouching", "agachado -> " + St()); Ok(T["Head"].position.y > .9f && T["Head"].position.y < 1.25f, $"osso Head agachado {T["Head"].position.y:F2}"); a.SetFloat("MoveY", 1.5f); Sim(.3f); Ok(Top() == "Crouch_Walk", "agachado andando -> " + Top()); a.SetFloat("MoveY", 0); a.SetBool("IsCrouching", false); Sim(1f); Ok(St() == "Standing", "levanta -> " + St());
+        { var hs = new List<string>(); foreach (var (c, t, lo, hi) in new[] { ("Idle", 0f, 1.45f, 1.7f), ("Crouch_Idle", 0f, .95f, 1.25f) }) { AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/" + c + ".fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__")).SampleAnimation(g, t); float y = T["Head"].position.y; Ok(y > lo && y < hi, $"{c}: osso Head a {y:F2} m"); } }
+        // outfits
+        foreach (var p in o.Presets.ToList()) { o.ApplyPreset(p.id); var on = g.GetComponentsInChildren<SkinnedMeshRenderer>(); Ok(on.Length >= 3, $"conjunto {p.id}: {on.Length} malhas, {on.Sum(r => r.sharedMesh.triangles.Length / 3)} triangulos"); }
+        o.ApplyPreset("Base"); int full = T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>().sharedMesh.triangles.Length / 3; o.ApplyPreset("Exploration"); int less = T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>().sharedMesh.triangles.Length / 3; Ok(less < full, $"corpo coberto {full} -> {less} triangulos");
+        float W(string m, string s) { var r = T[m].GetComponent<SkinnedMeshRenderer>(); for (int i = 0; i < r.sharedMesh.blendShapeCount; i++) if (r.sharedMesh.GetBlendShapeName(i).EndsWith(s)) return r.GetBlendShapeWeight(i); return -1; }
+        o.Equip("Bag_Crossbody"); Ok(!o.IsEquipped("Backpack_Small") && W("Thomas_Bag_Crossbody", "Hood_Down") == 100, "bolsa troca mochila, alca sobre o capuz"); o.SetHood(true); Ok(W("Thomas_Bag_Crossbody", "Hood_Up") == 100 && W("Thomas_Bag_Crossbody", "Hood_Down") == 0 && T["Thomas_Jacket_Olive_HoodUp"].gameObject.activeSelf && !T["Thomas_Jacket_Olive_HoodDown"].gameObject.activeSelf, "capuz levantado"); o.SetZipped(false); Ok(W("Thomas_Jacket_Olive", "Jacket_Open") == 100, "ziper aberto");
+        var sv = o.Save(); o.ApplyPreset("Summer"); o.Restore(sv); Ok(o.IsEquipped("Bag_Crossbody") && o.jacketHoodUp && !o.jacketZipped, "salvar/carregar"); o.Unequip("Outerwear"); Ok(W("Thomas_Bag_Crossbody", "No_Jacket") == 100, "sem jaqueta, alca na camiseta");
+        o.ApplyPreset("Summer"); foreach (var sl in new[] { "UpperBody", "LowerBody", "Footwear", "Underwear" }) o.Unequip(sl); Ok(o.Equipped.Count == 0 && !T["Thomas_Underwear_Boxers"].gameObject.activeInHierarchy && T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>().sharedMesh.triangles.Length / 3 == 1866, "corpo-base sem pecas, malha completa"); o.keepUnderwear = true; o.Refresh(); Ok(o.IsEquipped("Underwear_Boxers"), "opcao keepUnderwear"); o.keepUnderwear = false; Ok(!smr.Any(r => r.name.Contains("Genital")), "sem malha intima no pacote");
+        Shots(g, o, a);
+        // salvar a cena com roupa e reabrir, duas vezes
+        o.ApplyPreset("Exploration"); int worn = o.Equipped.Count; const string sp = "Assets/TestOnly/SaveTest.unity"; g.transform.root.name = "Player";
+        for (int i = 0; i < 2; i++)
+        {
+            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), sp); EditorSceneManager.NewScene(NewSceneSetup.EmptyScene); EditorSceneManager.OpenScene(sp);
+            var q = Object.FindAnyObjectByType<ThomasOutfit>(); var qs = q.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            Ok(qs.All(r => r.sharedMesh != null) && q.Equipped.Count == worn, "salvar e reabrir a cena, vez " + (i + 1) + ": " + qs.Count(r => r.sharedMesh == null) + " malhas nulas");
+            int now = qs.First(r => r.name == "Thomas_Body").sharedMesh.triangles.Length / 3; q.ApplyPreset("Base"); Ok(now == less && qs.First(r => r.name == "Thomas_Body").sharedMesh.triangles.Length / 3 == full, "corpo reaberto " + now + " -> inteiro " + full);
+            q.ApplyPreset("Exploration");
+        }
+        AssetDatabase.ExportPackage("Assets/Thomas", "Thomas_Unity.unitypackage", ExportPackageOptions.Recurse); Ok(File.Exists("Thomas_Unity.unitypackage"), "unitypackage");
+    }
+    [Serializable] class FD { public BP[] baseParts; public HB[] humanoid; public AT[] attachments; public SK[] skeleton; } [Serializable] class BP { public string mesh, material; } [Serializable] class HB { public string human, bone; } [Serializable] class AT { public string name, bone; } [Serializable] class SK { public string bone, parent; }
+    static AnimationClip ClipOf(string n) => AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/" + n + ".fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__"));
+    static void Foundation(GameObject g, ThomasOutfit o, Dictionary<string, Transform> T, SkinnedMeshRenderer[] smr)
+    {
+        var f = JsonUtility.FromJson<FD>(File.ReadAllText("Assets/Thomas/Metadata/CharacterFoundation.json"));
+        Ok(f.baseParts.All(p => T.ContainsKey(p.mesh) && T[p.mesh].GetComponent<SkinnedMeshRenderer>().sharedMaterial.name == p.material), "partes da base com o material certo"); Ok(f.skeleton.All(b => T.ContainsKey(b.bone) && (b.parent == "" || T[b.bone].parent.name == b.parent)), "hierarquia de " + f.skeleton.Length + " ossos");
+        o.ApplyPreset("Base"); bool On(string m) => T[m].gameObject.activeSelf; Ok(f.baseParts.All(p => On(p.mesh)), "partes visiveis"); o.hair = ""; o.Refresh(); Ok(!On("Thomas_Hair") && On("Thomas_Beard") && On("Thomas_Eyebrows"), "cabelo sai sozinho"); o.hair = "Thomas_Hair"; o.beard = ""; o.Refresh(); Ok(On("Thomas_Hair") && !On("Thomas_Beard"), "barba sai sozinha"); o.beard = "Thomas_Beard"; o.Refresh();
+        Ok(smr.All(r => r.sharedMesh.uv.Length == r.sharedMesh.vertexCount && r.sharedMesh.uv2.Length == r.sharedMesh.vertexCount && r.sharedMesh.uv3.Length == r.sharedMesh.vertexCount), "3 canais UV em todas as malhas");
+        var png = new Texture2D(2, 2); png.LoadImage(File.ReadAllBytes("Assets/Thomas/Textures/Head/T_Thomas_Hair.png")); var hm = T["Thomas_Hair"].GetComponent<SkinnedMeshRenderer>().sharedMaterial; Ok(hm.IsKeywordEnabled("_ALPHATEST_ON") && png.GetPixels32().Any(c => c.a == 0) && png.GetPixels32().Any(c => c.a == 255), "cabelo com recorte por alfa");
+        // attachments
+        ClipOf("Idle").SampleAnimation(g, 0); Vector3 P(string n) => T[n].position;
+        Ok(f.attachments.Length == 9 && f.attachments.All(a => T.ContainsKey(a.name) && T[a.name].parent.name == a.bone && Mathf.Abs(T[a.name].lossyScale.x - 1) < .01f), "9 encaixes no osso certo, escala 1");
+        Ok(T["Attach_Chest"].forward.z > .8f && T["Attach_Back"].forward.z < -.8f && T["Attach_Head"].forward.z > .8f && T["Attach_Chest"].up.y > .8f && T["Attach_Waist_L"].forward.x < -.8f && T["Attach_Waist_R"].forward.x > .8f, "encaixes do tronco e da cabeca apontam para fora");
+        foreach (var s in new[] { "L", "R" }) { var h = T["Attach_Hand_" + s]; Ok(Vector3.Dot(h.forward, (P("Middle_01_" + s) - P("Hand_" + s)).normalized) > .9f && Vector3.Dot(h.up, P("Thumb_02_" + s) - P("Hand_" + s)) > 0 && (h.position - P("Hand_" + s)).magnitude < .12f, "encaixe da mao " + s + " alinhado aos dedos e ao polegar"); }
+        Ok(P("Attach_Chest").z > P("UpperChest").z + .05f && P("Attach_Back").z < P("UpperChest").z - .05f && P("Attach_Waist_L").x < -.1f, $"encaixes na superficie (peito {P("Attach_Chest")}, costas {P("Attach_Back")})");
+        // a garment from its own FBX, bound to this skeleton, must match the built-in one
+        string sep = "Assets/TestOnly/Thomas_Tshirt_Gray.fbx"; var src = ((GameObject)AssetDatabase.LoadAssetAtPath<GameObject>(sep)).GetComponentInChildren<SkinnedMeshRenderer>(); var tmp = Object.Instantiate(src.transform.root.gameObject); var s2 = tmp.GetComponentInChildren<SkinnedMeshRenderer>(); s2.name = "Thomas_Hair_Teste";
+        o.Equip("Tshirt_Gray"); var add = o.AddMesh(s2); o.hair = "Thomas_Hair_Teste"; o.Refresh(); ClipOf("Run_Forward").SampleAnimation(g, .15f); float err = 9; if (add) { Mesh a1 = new Mesh(), a2 = new Mesh(); var own = T["Thomas_Tshirt_Gray"].GetComponent<SkinnedMeshRenderer>(); own.BakeMesh(a1, true); add.BakeMesh(a2, true); Vector3[] V(SkinnedMeshRenderer r, Mesh m) => m.vertices.Select(v => r.transform.TransformPoint(v)).Distinct().ToArray(); Vector3[] q1 = V(own, a1), q2 = V(add, a2); float Far(Vector3[] x, Vector3[] y) => x.Max(v => y.Min(w => (w - v).magnitude)); err = Mathf.Max(Far(q1, q2), Far(q2, q1)); }
+        Ok(err < .001f && add.gameObject.activeSelf && !On("Thomas_Hair"), $"malha de outro FBX ligada ao esqueleto e trocada em jogo (maior diferenca entre pontos {err * 1000:F2} mm)"); o.hair = "Thomas_Hair"; o.Refresh(); Object.DestroyImmediate(tmp); if (add) add.gameObject.SetActive(false);
+        // layers: arms from one clip over legs from another, using a mask
+        var ctl = new UnityEditor.Animations.AnimatorController(); ctl.AddLayer("Base"); ctl.AddLayer("Cima"); ctl.layers[0].stateMachine.AddState("w").motion = ClipOf("Crouch_Idle"); var L = ctl.layers; var um = new AvatarMask(); var mt = g.GetComponentsInChildren<Transform>(true).Where(x => x != g.transform).ToArray(); um.transformCount = mt.Length;
+        for (int i = 0; i < mt.Length; i++) { string mp = AnimationUtility.CalculateTransformPath(mt[i], g.transform); um.SetTransformPath(i, mp); um.SetTransformActive(i, (mp + "/").Contains("/Spine/")); }
+        L[1].avatarMask = um; L[1].defaultWeight = 1; L[1].stateMachine.AddState("i").motion = ClipOf("Jump_Land"); ctl.layers = L;
+        var an = g.GetComponent<Animator>(); var keep = an.runtimeAnimatorController; Vector3 Rel(string b, string r) => T[r].InverseTransformPoint(T[b].position);
+        Vector3 A(string clip, float t, string b, string r) { ClipOf(clip).SampleAnimation(g, t); return Rel(b, r); }
+        float ti = 22f / 30; var knee = A("Crouch_Idle", ti, "Foot_L", "Hips"); var hand = A("Jump_Land", ti, "Hand_R", "Spine"); var handLow = A("Crouch_Idle", ti, "Hand_R", "Spine");
+        an.runtimeAnimatorController = ctl; an.Rebind(); an.Update(0); for (int i = 0; i < 22; i++) an.Update(1 / 30f);
+        Ok((Rel("Foot_L", "Hips") - knee).magnitude < .03f && (Rel("Hand_R", "Spine") - hand).magnitude < .03f && (hand - handLow).magnitude > .08f, $"mascara: pernas de uma animacao ({(Rel("Foot_L", "Hips") - knee).magnitude * 1000:F0} mm), braco de outra ({(Rel("Hand_R", "Spine") - hand).magnitude * 1000:F0} mm)");
+        L = ctl.layers; L[1].blendingMode = UnityEditor.Animations.AnimatorLayerBlendingMode.Additive; ctl.layers = L; an.Rebind(); an.Update(0); for (int i = 0; i < 22; i++) an.Update(1 / 30f); Ok((Rel("Hand_R", "Spine") - handLow).magnitude > .03f && (Rel("Foot_L", "Hips") - knee).magnitude < .03f, "camada aditiva"); an.runtimeAnimatorController = keep; an.Rebind();
+        // Humanoid: the documented bone map must build a valid avatar
+        var hg = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Thomas/Models/Thomas_Modular.fbx")); hg.name = "H"; var hd = new HumanDescription { human = f.humanoid.Select(h => new HumanBone { humanName = h.human, boneName = h.bone, limit = new HumanLimit { useDefaultValues = true } }).ToArray(), skeleton = hg.GetComponentsInChildren<Transform>(true).Select(t => new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale }).ToArray(), upperArmTwist = .5f, lowerArmTwist = .5f, upperLegTwist = .5f, lowerLegTwist = .5f, armStretch = .05f, legStretch = .05f };
+        var av = AvatarBuilder.BuildHumanAvatar(hg, hd); Ok(av.isValid && av.isHuman, "avatar Humanoid valido com o mapa de ossos"); Object.DestroyImmediate(hg); ClipOf("Idle").SampleAnimation(g, 0);
+    }
+    [Serializable] class AF { public A[] animations; } [Serializable] class A { public string id; public float duration; public bool loop; }
+    static void Shots(GameObject g, ThomasOutfit o, Animator a)
+    {
+        var l = new GameObject("L").AddComponent<Light>(); l.type = LightType.Directional; l.intensity = 1.3f; l.transform.rotation = Quaternion.Euler(35, 160, 0); RenderSettings.ambientMode = AmbientMode.Flat; RenderSettings.ambientLight = new Color(.45f, .45f, .5f);
+        var cam = new GameObject("C").AddComponent<Camera>(); cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(.22f, .22f, .24f); cam.fieldOfView = 30;
+        int w = 360, h = 540; var sheet = new Texture2D(w * 5, h * 2, TextureFormat.RGB24, false); var rt = new RenderTexture(w, h, 24); int k = 0;
+        void Shot(Vector3 dir) { cam.transform.position = new Vector3(0, .95f, 0) + dir.normalized * 4.1f; cam.transform.LookAt(new Vector3(0, .93f, 0)); cam.targetTexture = rt;
+            var tmp = new List<GameObject>(); foreach (var r in g.GetComponentsInChildren<SkinnedMeshRenderer>()) { var m = new Mesh(); r.BakeMesh(m, true); var q = new GameObject("b"); q.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation); q.transform.localScale = r.transform.lossyScale; q.AddComponent<MeshFilter>().sharedMesh = m; q.AddComponent<MeshRenderer>().sharedMaterial = r.sharedMaterial; tmp.Add(q); }
+            g.SetActive(false); cam.Render(); if (k == 0) cam.Render(); g.SetActive(true); foreach (var q in tmp) Object.DestroyImmediate(q); RenderTexture.active = rt; sheet.ReadPixels(new Rect(0, 0, w, h), (k % 5) * w, (1 - k / 5) * h); k++; }
+        var clip = new Func<string, AnimationClip>(n => AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/" + n + ".fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__")));
+        var d = new Vector3(.6f, .1f, 1); var bk = new Vector3(.7f, .3f, -1);
+        void P(string preset, string an, float t, Vector3 dir, Action x = null) { o.ApplyPreset(preset); x?.Invoke(); clip(an).SampleAnimation(g, t); Shot(dir); }
+        P("Exploration", "Idle", 0, d); P("Exploration", "Idle", 0, bk); P("Indoor", "Idle", 0, d); P("Sleeping", "Idle", 0, d); P("Summer", "Walk_StrafeLeft", .3f, d);
+        P("Exploration", "Run_Forward", .1f, d); P("Exploration", "Crouch_Walk", .3f, d, () => { o.Equip("Bag_Crossbody"); o.Equip("Waist_Pack"); o.SetHood(true); }); P("Summer", "Crouch_Idle", 0, d, () => o.Equip("Waist_Pack")); P("Exploration", "Idle", 0, bk, () => { o.Equip("Bag_Crossbody"); }); P("Exploration", "Idle", 0, d, () => { o.SetZipped(false); o.Equip("Beanie_Dark"); });
+        sheet.Apply(); File.WriteAllBytes("unity_sheet.png", sheet.EncodeToPNG());
+    }
+}
