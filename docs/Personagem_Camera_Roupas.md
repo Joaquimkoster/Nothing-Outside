@@ -35,7 +35,6 @@ Assets/
     Metadata/ClothingCatalog.json   itens, slots e o que cada roupa esconde
     Metadata/OutfitPresets.json     os 5 conjuntos
     Metadata/Animations.json        duração e loop
-    Metadata/CharacterFoundation.json  referência: ossos, UVs, partes do corpo
     Scripts/ThomasOutfit.cs         sistema de roupas
     Scripts/ThomasMoveDirection.cs  direção do movimento e queda para o Animator
     Scripts/Editor/ThomasImport.cs  configura a importação sozinho
@@ -231,7 +230,7 @@ Consequências:
 - `Thomas.prefab` e o Animator Controller são **refeitos** a cada exportação por `Editor/ThomasBuilder.cs`. Mudanças permanentes neles vão nesse script, ou em um Prefab Variant e uma cópia do controller fora da pasta.
 - Os scripts de `Assets/Thomas/Scripts` são os originais: podem ser editados ali, e a exportação os mantém.
 - Scripts do jogo ficam em `Assets/Scripts`.
-- Guia para criar roupa, cabelo, animação ou expressão: `ArtSource/Thomas/Documentation/Character_Foundation.md`.
+- Guia para criar roupa, cabelo, animação ou expressão: `ArtSource/Thomas/Guia.md`.
 
 ## 10. Testado
 

@@ -91,7 +91,7 @@ public static class ThomasTest
     static AnimationClip ClipOf(string n) => AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/" + n + ".fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__"));
     static void Foundation(GameObject g, ThomasOutfit o, Dictionary<string, Transform> T, SkinnedMeshRenderer[] smr)
     {
-        var f = JsonUtility.FromJson<FD>(File.ReadAllText("Assets/Thomas/Metadata/CharacterFoundation.json"));
+        var f = JsonUtility.FromJson<FD>(File.ReadAllText("Assets/TestOnly/CharacterFoundation.json"));
         Ok(f.baseParts.All(p => T.ContainsKey(p.mesh) && T[p.mesh].GetComponent<SkinnedMeshRenderer>().sharedMaterial.name == p.material), "partes da base com o material certo"); Ok(f.skeleton.All(b => T.ContainsKey(b.bone) && (b.parent == "" || T[b.bone].parent.name == b.parent)), "hierarquia de " + f.skeleton.Length + " ossos");
         o.ApplyPreset("Base"); bool On(string m) => T[m].gameObject.activeSelf; Ok(f.baseParts.All(p => On(p.mesh)), "partes visiveis"); o.hair = ""; o.Refresh(); Ok(!On("Thomas_Hair") && On("Thomas_Beard") && On("Thomas_Eyebrows"), "cabelo sai sozinho"); o.hair = "Thomas_Hair"; o.beard = ""; o.Refresh(); Ok(On("Thomas_Hair") && !On("Thomas_Beard"), "barba sai sozinha"); o.beard = "Thomas_Beard"; o.Refresh();
         Ok(smr.All(r => r.sharedMesh.uv.Length == r.sharedMesh.vertexCount && r.sharedMesh.uv2.Length == r.sharedMesh.vertexCount && r.sharedMesh.uv3.Length == r.sharedMesh.vertexCount), "3 canais UV em todas as malhas");

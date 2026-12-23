@@ -1,6 +1,6 @@
 # Fundação do personagem
 
-Como o Thomas está montado e como acrescentar coisas sem refazer nada. A versão legível por código está em `Metadata/CharacterFoundation.json`.
+Como o Thomas está montado e como acrescentar coisas sem refazer nada.
 
 **Regra geral:** o que já existe não muda de nome, de UV nem de número. Coisas novas entram ao lado.
 
@@ -15,8 +15,8 @@ Como o Thomas está montado e como acrescentar coisas sem refazer nada. A versã
 | Cabelo | `Thomas_Hair` | 857 | `M_Thomas_Hair` |
 | Barba | `Thomas_Beard` | 82 | `M_Thomas_Hair` |
 
-- Antes, cabelo, olhos e cabeça eram uma malha só, e barba e sobrancelhas eram pintura na pele. Agora a pele embaixo está limpa.
-- A cabeça tem pálpebras, uma boca que abre (com interior escuro) e uma linha extra na testa. Fechado, o rosto é igual ao anterior.
+- A pele embaixo do cabelo, da barba e das sobrancelhas está limpa.
+- A cabeça tem pálpebras, uma boca que abre (com interior escuro) e uma linha extra na testa.
 - Cada roupa tem malha, material e textura próprios.
 - Coleções no Blender: Body, Head, Eyes, Eyebrows, Hair, Beard, Clothing, Accessories, Armature, AttachmentPoints, OutfitPresets, Preview.
 
@@ -94,7 +94,7 @@ Cada animação sai em um FBX só com o esqueleto. Personagem e roupas não muda
 
 **IK:** use o pacote Animation Rigging (não está instalado no projeto) com Two Bone IK em `UpperArm/LowerArm/Hand` e `UpperLeg/LowerLeg/Foot`.
 
-**Humanoid:** o projeto usa Generic. O mapa de ossos para Humanoid está no JSON, em `humanoid`.
+**Humanoid:** o projeto usa Generic. O mapa de ossos para Humanoid está em `HUMAN`, no `Scripts/tf_foundation.py`.
 
 ## 6. Cabelo ou barba nova
 
@@ -167,10 +167,8 @@ Confere peças, UVs, pesos, material, esqueleto, encaixes e animações. O `make
 - **Rosto simples:** dá para piscar, abrir a boca, sorrir e mexer sobrancelhas no estilo PSX. Não há dentes, língua nem nariz modelado.
 - **Textura do rosto:** cada pixel cobre cerca de 1 cm. Ferimentos finos precisam de uma máscara maior no `uv3`.
 - **Olhos:** a íris é pintada na peça do olho; olhar para os lados exige uma variante.
-- **Custo:** a cabeça passou de 1 para 5 malhas, ou seja, 4 draw calls a mais por passe.
 - **Capuzes da jaqueta:** usam a mesma textura da jaqueta, e o `uv3` deles pode coincidir com o dela.
 - **Mudanças de peso:** a cópia para as roupas é aproximada e pede conferência, principalmente em jaquetas e bolsas.
-- **Defeitos anteriores que continuam:** pochete afunda ao dobrar e pés afundam até 15 mm.
 
 ## 12. Voltar atrás
 

@@ -5,7 +5,7 @@ CLIPS=["Idle","Walk_Forward","Walk_Backward","Run_Forward","Crouch_Enter","Crouc
 # a new clip only needs its action to have the custom property 'loop' (true/false); SRC_ = temporary, made by job_export
 CLIPS+=sorted(a.name for a in bpy.data.actions if 'loop' in a.keys() and not a.name.startswith('SRC_') and a.name not in CLIPS)
 VEL=dict(Walk_Forward=(0,1.4),Walk_Backward=(0,-.85),Run_Forward=(0,3.4),Crouch_Walk=(0,.72))
-for _a in bpy.data.actions:      # clips from tf_moves carry their own speed and direction (degrees, + = left)
+for _a in bpy.data.actions:      # clips carry their own speed and direction (degrees, + = left)
     if 'direction' in _a.keys(): _d=math.radians(_a['direction']); VEL[_a.name]=(-_a['naturalSpeed']*math.sin(_d),_a['naturalSpeed']*math.cos(_d))
 def boots_z():
     dg=bpy.context.evaluated_depsgraph_get(); o=O('Thomas_Boots_Leather').evaluated_get(dg); me=o.to_mesh(); n=len(me.vertices); a=np.empty(n*3); me.vertices.foreach_get('co',a); o.to_mesh_clear(); return a.reshape(-1,3)

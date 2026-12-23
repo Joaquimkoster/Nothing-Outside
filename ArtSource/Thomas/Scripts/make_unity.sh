@@ -20,9 +20,9 @@ mkdir -p "$U"/Assets/{Editor,TestOnly,Settings} "$U/Packages" "$U/ProjectSetting
 cp "$P/Packages/"*.json "$U/Packages/"; cp "$P"/ProjectSettings/* "$U/ProjectSettings/"; cp -r "$P/Assets/Settings/." "$U/Assets/Settings/"; cp "$P/Assets/Scripts/Player/PlayerController.cs" "$U/Assets/TestOnly/"
 [ -d "$U/Library" ] || { mkdir -p "$U/Library"; cp -r "$P/Library/PackageCache" "$U/Library/"; }
 N="$U/Assets/Thomas"; rm -rf "$N"; cp -r "$P/Assets/Thomas" "$P/Assets/Thomas.meta" "$U/Assets/"
-cp "$W/FBX/Thomas_Modular.fbx" "$N/Models/"; cp "$W"/FBX/Animations/*.fbx "$N/Animations/"; cp -r "$W/Textures/." "$N/Textures/"; cp "$W"/Metadata/*.json "$N/Metadata/"
+cp "$W/FBX/Thomas_Modular.fbx" "$N/Models/"; cp "$W"/FBX/Animations/*.fbx "$N/Animations/"; cp -r "$W/Textures/." "$N/Textures/"; cp "$W"/Metadata/{Animations,ClothingCatalog,OutfitPresets}.json "$N/Metadata/"
 for f in "$N"/Animations/*.fbx; do [ -e "$W/FBX/Animations/$(basename "$f")" ] || rm "$f" "$f.meta"; done      # animacao que saiu do Thomas.blend
-cp unity/ThomasTest.cs.txt "$U/Assets/Editor/ThomasTest.cs"; cp "$W/FBX/Clothing/UpperBody/Thomas_Tshirt_Gray.fbx" "$U/Assets/TestOnly/"
+cp unity/ThomasTest.cs.txt "$U/Assets/Editor/ThomasTest.cs"; cp "$W/FBX/Clothing/UpperBody/Thomas_Tshirt_Gray.fbx" "$W/Metadata/CharacterFoundation.json" "$U/Assets/TestOnly/"
 timeout 900 "$ED" -batchmode -projectPath "$U" -executeMethod ThomasTest.Run -logFile "$U/unity.log" || { grep -E "THOMASTEST FALHA|error CS" "$U/unity.log"; echo "teste no Unity falhou; o jogo nao foi alterado"; exit 1; }
 grep "THOMASTEST FIM" "$U/unity.log"; cp "$U/unity_sheet.png" "$W/"
 has so-testar && { echo "TESTADO (jogo nao alterado)"; exit 0; }

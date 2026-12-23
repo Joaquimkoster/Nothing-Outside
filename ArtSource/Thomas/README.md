@@ -5,8 +5,8 @@ Aqui fica o personagem editável. A Unity não importa esta pasta; o que o jogo 
 | Item | Conteúdo |
 |---|---|
 | `Thomas.blend` | Personagem, 19 roupas, 32 animações e texturas |
-| `Scripts/` | Exportação, testes, regras das roupas e ferramentas para criar peças e animações |
-| `Documentation/` | Guias |
+| `Scripts/` | Exportação, testes e regras das roupas |
+| `Guia.md` | Como criar roupa, cabelo, animação ou expressão |
 | `.build/` | Exportações e projeto de teste. Temporário, fora do git; pode ser apagado |
 
 ## Depois de mudar o personagem
