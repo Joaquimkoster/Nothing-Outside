@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "defaultPreset": "Exploration",
+  "presets": [
+    {
+      "id": "Exploration",
+      "displayName": "Exploração",
+      "items": ["Underwear_Boxers", "Tshirt_Gray", "Jacket_Olive", "Trousers_Cargo", "Belt_Leather", "Boots_Leather", "Backpack_Small"],
+      "jacketZipped": true,
+      "jacketHoodUp": false
+    },
+    {
+      "id": "Indoor",
+      "displayName": "Dentro de casa",
+      "items": ["Underwear_Boxers", "LongSleeve_Dark", "Sweatpants_Gray", "Slippers_Indoor"],
+      "jacketZipped": true,
+      "jacketHoodUp": false
+    },
+    {
+      "id": "Sleeping",
+      "displayName": "Dormir",
+      "items": ["Underwear_Boxers", "TankTop_White", "Pajama_Trousers"],
+      "jacketZipped": true,
+      "jacketHoodUp": false
+    },
+    {
+      "id": "Summer",
+      "displayName": "Verão",
+      "items": ["Underwear_Boxers", "Tshirt_Gray", "Shorts_Dark", "Sneakers_Worn"],
+      "jacketZipped": true,
+      "jacketHoodUp": false
+    },
+    {"id": "Base", "displayName": "Base", "items": ["Underwear_Boxers"], "jacketZipped": true, "jacketHoodUp": false}
+  ]
+}

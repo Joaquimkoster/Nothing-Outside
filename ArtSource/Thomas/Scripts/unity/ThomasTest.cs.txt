@@ -4,8 +4,30 @@ public static class ThomasTest
     static int bad; static void Ok(bool c, string m) { if (!c) bad++; Debug.Log("THOMASTEST " + (c ? "ok   " : "FALHA") + " " + m); }
     public static void Run()
     {
-        try { Body(); } catch (Exception e) { bad++; Debug.Log("THOMASTEST FALHA excecao " + e); }
+        try { Load(); Body(); } catch (Exception e) { bad++; Debug.Log("THOMASTEST FALHA excecao " + e.ToString().Replace("\r", "").Replace("\n", " | ")); }
         Debug.Log("THOMASTEST FIM falhas=" + bad); EditorApplication.Exit(bad == 0 ? 0 : 1);
+    }
+    // everything expected comes from the metadata: nothing here counts assets by hand
+    const string M = "Assets/Thomas/Metadata/", A3 = "Assets/Thomas/";
+    [Serializable] class AF { public string buildId; public int schemaVersion, count; public A[] animations; } [Serializable] class A { public string id, path; public int frames, fps; public float duration; public bool loop, rootMotion; public string[] translationBones, scaleBones; }
+    [Serializable] class CF { public string buildId; public int schemaVersion, bodyTriangles; public ThomasOutfit.Slot[] slots; public string[] headMeshes; public ThomasOutfit.Item[] items; public ThomasOutfit.MeshRegions[] meshRegions; }
+    [Serializable] class PF { public string buildId, defaultPreset; public int schemaVersion; public ThomasOutfit.Preset[] presets; }
+    [Serializable] class FD { public string buildId; public int schemaVersion; public BP[] baseParts; public MT[] materials; public HB[] humanoid; public AT[] attachments; public SK[] skeleton; } [Serializable] class BP { public string part, mesh, material; public bool isDefault; public int triangles; public string[] blendShapes; } [Serializable] class MT { public string name, texture; public bool alphaClip; } [Serializable] class HB { public string human, bone; } [Serializable] class AT { public string name, bone; } [Serializable] class SK { public string bone, parent; }
+    [Serializable] class CS { public string buildId; public Case[] cases; } [Serializable] class Case { public string[] items, visible; public bool zipped, hood, hairCompressed; public ThomasOutfit.Hide[] hidden; public SW[] shapes; } [Serializable] class SW { public string mesh, shape; public float weight; }
+    static FD fo; static CF cat; static PF pre; static AF ani; static CS cases; static readonly Dictionary<string, string> matOf = new Dictionary<string, string>();
+    static T Json<T>(string p) => JsonUtility.FromJson<T>(File.ReadAllText(p));
+    static string List(IEnumerable<string> v) { var l = v.Take(6).ToArray(); return l.Length == 0 ? "nada" : string.Join(", ", l); }
+    static void Same(IEnumerable<string> want, IEnumerable<string> got, string what)
+    {
+        var w = want.ToList(); var g = got.ToList(); var twice = g.GroupBy(x => x).Where(x => x.Count() > 1).Select(x => x.Key).ToList(); var miss = w.Except(g).ToList(); var extra = g.Except(w).ToList();
+        Ok(miss.Count + extra.Count + twice.Count == 0, $"{what}: {g.Count}" + (miss.Count + extra.Count + twice.Count == 0 ? "" : $"; falta {List(miss)}; sobra {List(extra)}; repetido {List(twice)}"));
+    }
+    static IEnumerable<string> Files(string dir, string ext) => Directory.GetFiles(A3 + dir, "*" + ext, SearchOption.AllDirectories).Select(x => x.Replace('\\', '/').Substring(A3.Length));
+    static void Load()
+    {
+        fo = Json<FD>(M + "CharacterFoundation.json"); cat = Json<CF>(M + "ClothingCatalog.json"); pre = Json<PF>(M + "OutfitPresets.json"); ani = Json<AF>(M + "Animations.json"); cases = Json<CS>("Assets/TestOnly/OutfitCases.json");
+        Ok(new[] { cat.buildId, pre.buildId, ani.buildId, cases.buildId }.All(b => b == fo.buildId && b != ""), "metadados da mesma exportacao " + fo.buildId); Ok(new[] { fo.schemaVersion, cat.schemaVersion, pre.schemaVersion, ani.schemaVersion }.All(v => v == ThomasOutfit.SchemaVersion), "versao do formato " + ThomasOutfit.SchemaVersion);
+        foreach (var b in fo.baseParts) matOf.Add(b.mesh, b.material); foreach (var i in cat.items) { matOf.Add(i.meshName, i.material); foreach (var v in i.variants) matOf.Add(v.mesh, i.material); }
     }
     static Bounds Real(GameObject g)
     {
@@ -22,20 +44,32 @@ public static class ThomasTest
         var g = (GameObject)PrefabUtility.InstantiatePrefab(prefab); g.transform.SetParent(player.transform, false);
         var o = g.GetComponent<ThomasOutfit>(); var a = g.GetComponent<Animator>(); var T = g.GetComponentsInChildren<Transform>(true).ToDictionary(t => t.name + "", t => t);
         Ok(g.transform.localScale == Vector3.one && T["Head"].lossyScale.x > .99f && T["Head"].lossyScale.x < 1.01f, "escala 1 (osso Head " + T["Head"].lossyScale.x + ")");
-        var smr = g.GetComponentsInChildren<SkinnedMeshRenderer>(true); Ok(smr.Length == 27, "malhas " + smr.Length); Ok(smr.All(r => r.sharedMaterials.Length == 1 && r.sharedMaterial && r.sharedMaterial.shader.name.EndsWith("/Lit")), "1 material URP por malha");
+        var smr = g.GetComponentsInChildren<SkinnedMeshRenderer>(true); Same(matOf.Keys, smr.Select(r => r.name), "malhas do prefab"); Ok(smr.All(r => r.sharedMaterials.Length == 1 && r.sharedMaterial && r.sharedMaterial.shader.name.EndsWith("/Lit")), "1 material URP por malha");
+        Ok(smr.All(r => r.sharedMaterial.name == matOf[r.name]), "material certo em cada malha: errado em " + List(smr.Where(r => r.sharedMaterial.name != matOf[r.name]).Select(r => r.name)));
+        var texOf = fo.materials.ToDictionary(m => m.name, m => m.texture); foreach (var i in cat.items) texOf.Add(i.material, i.texture);
+        Same(texOf.Keys.Select(m => "Materials/" + m + ".mat"), Files("Materials", ".mat"), "materiais"); Same(texOf.Values, Files("Textures", ".png"), "texturas"); Same(ani.animations.Select(x => x.path), Files("Animations", ".fbx"), "arquivos de animacao");
+        Ok(smr.All(r => AssetDatabase.GetAssetPath(r.sharedMaterial.GetTexture("_BaseMap")) == A3 + texOf[r.sharedMaterial.name]), "textura certa em cada material");
+        Mesh Whole(SkinnedMeshRenderer r) => o.sourceMeshes.First(x => x.renderer == r).mesh;   // before any region is cut
+        string[] Shapes(SkinnedMeshRenderer r) => Enumerable.Range(0, r.sharedMesh.blendShapeCount).Select(i => r.sharedMesh.GetBlendShapeName(i).Split('.').Last()).ToArray();
+        foreach (var b in fo.baseParts) { var r = T[b.mesh].GetComponent<SkinnedMeshRenderer>(); Ok(Shapes(r).SequenceEqual(b.blendShapes) && Whole(r).triangles.Length / 3 == b.triangles, $"{b.mesh}: {b.triangles} triangulos, {b.blendShapes.Length} formas"); }
+        foreach (var i in cat.items) { var r = T[i.meshName].GetComponent<SkinnedMeshRenderer>(); Ok(Shapes(r).SequenceEqual(i.blendShapes) && Whole(r).triangles.Length / 3 == i.triangles, $"{i.meshName}: {i.triangles} triangulos, {i.blendShapes.Length} formas"); }
+        Ok(smr.All(r => r.sharedMesh.GetAllBoneWeights().Length > 0 && r.sharedMesh.GetBonesPerVertex().All(n => n >= 1 && n <= 4)), "1 a 4 ossos por vertice");
         Ok(smr.All(r => r.sharedMaterial.GetTexture("_BaseMap") is Texture2D t && t.filterMode == FilterMode.Point), "texturas Point");
         Ok(smr.Select(r => r.rootBone).All(b => b != null) && smr.All(r => r.bones.All(b => b)), "ossos ligados, max " + smr.Max(r => r.bones.Length));
         o.ApplyPreset("Base"); var bb = Real(g); Ok(bb.size.y > 1.75f && bb.size.y < 1.88f && Mathf.Abs(bb.min.y) < .02f, $"altura {bb.size.y:F3} m, chao {bb.min.y:F3}");
         Ok((T["Toes_L"].position - T["Foot_L"].position).z > .03f, "olha para +Z"); Ok(T["Hand_L"].position.x < 0, "esquerda do personagem em -X");
         // clips
         Vector3 hr = T["Hand_L"].position; AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/Run_Forward.fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__")).SampleAnimation(g, .1f); Ok((T["Hand_L"].position - hr).magnitude > .1f, "a animacao mexe os ossos");
-        foreach (var guid in AssetDatabase.FindAssets("t:AnimationClip", new[] { "Assets/Thomas/Animations" }).Distinct())
+        Same(ani.animations.Select(x => x.id), ani.animations.Select(x => ClipOf(x.id).name), "clipes");
+        var rest = T.Values.Select(t => (t, t.localPosition, t.localRotation, t.localScale)).ToList();   // SampleAnimation leaves behind the channels the next clip does not have
+        foreach (var meta in ani.animations)
         {
-            var p = AssetDatabase.GUIDToAssetPath(guid); if (!p.EndsWith(".fbx")) continue; var c = AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>().First(x => !x.name.StartsWith("__"));
-            var meta = JsonUtility.FromJson<AF>(File.ReadAllText("Assets/Thomas/Metadata/Animations.json")).animations.First(x => x.id == c.name);
-            float mx = 0; var paths = AnimationUtility.GetCurveBindings(c); int miss = paths.Count(b => g.transform.Find(b.path) == null);
+            var c = ClipOf(meta.id); float mx = 0; var paths = AnimationUtility.GetCurveBindings(c); int miss = paths.Count(b => g.transform.Find(b.path) == null);
+            var turning = paths.Where(b => b.propertyName.StartsWith("m_LocalRotation") || b.propertyName.StartsWith("localEulerAngles")).Select(b => b.path.Split('/').Last()).ToHashSet(); var scaled = paths.Where(b => b.propertyName.StartsWith("m_LocalScale")).Select(b => b.path.Split('/').Last()).Distinct().ToList(); var moved = paths.Where(b => b.propertyName.StartsWith("m_LocalPosition")).Select(b => b.path.Split('/').Last()).ToHashSet();
+            var lost = fo.skeleton.Select(b => b.bone).Where(b => !turning.Contains(b)).Concat(meta.translationBones.Where(b => !moved.Contains(b))).ToList(); Ok(lost.Count == 0 && scaled.All(meta.scaleBones.Contains), $"curvas de {c.name}: falta {List(lost)}, escala indevida em {List(scaled.Except(meta.scaleBones))}, total {paths.Length}");
             c.SampleAnimation(g, c.length * .5f); mx = new Vector2(T["Root"].position.x, T["Root"].position.z).magnitude;
-            Ok(Mathf.Abs(c.length - meta.duration) < .02f && c.isLooping == meta.loop && miss == 0 && mx < .001f, $"clip {c.name} {c.length:F3}s loop {c.isLooping} curvas sem osso {miss}");
+            Ok(Mathf.Abs(c.length - meta.duration) < .02f && c.isLooping == meta.loop && miss == 0 && (meta.rootMotion || mx < .001f) && Mathf.Abs(c.frameRate - meta.fps) < .01f, $"clip {c.name} {c.length:F3}s loop {c.isLooping} curvas sem osso {miss}");
+            foreach (var (t, lp, lr, ls) in rest) { t.localPosition = lp; t.localRotation = lr; t.localScale = ls; }
         }
         Foundation(g, o, T, smr);
         // state machine with the parameters PlayerController sends
@@ -68,12 +102,28 @@ public static class ThomasTest
         a.SetBool("IsCrouching", true); Sim(.2f); Ok(St() == "Crouch_Enter", "agacha -> " + St()); Sim(.6f); Ok(St() == "Crouching", "agachado -> " + St()); Ok(T["Head"].position.y > .9f && T["Head"].position.y < 1.25f, $"osso Head agachado {T["Head"].position.y:F2}"); a.SetFloat("MoveY", 1.5f); Sim(.3f); Ok(Top() == "Crouch_Walk", "agachado andando -> " + Top()); a.SetFloat("MoveY", 0); a.SetBool("IsCrouching", false); Sim(1f); Ok(St() == "Standing", "levanta -> " + St());
         { var hs = new List<string>(); foreach (var (c, t, lo, hi) in new[] { ("Idle", 0f, 1.45f, 1.7f), ("Crouch_Idle", 0f, .95f, 1.25f) }) { AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/" + c + ".fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__")).SampleAnimation(g, t); float y = T["Head"].position.y; Ok(y > lo && y < hi, $"{c}: osso Head a {y:F2} m"); } }
         // outfits
-        foreach (var p in o.Presets.ToList()) { o.ApplyPreset(p.id); var on = g.GetComponentsInChildren<SkinnedMeshRenderer>(); Ok(on.Length >= 3, $"conjunto {p.id}: {on.Length} malhas, {on.Sum(r => r.sharedMesh.triangles.Length / 3)} triangulos"); }
-        o.ApplyPreset("Base"); int full = T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>().sharedMesh.triangles.Length / 3; o.ApplyPreset("Exploration"); int less = T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>().sharedMesh.triangles.Length / 3; Ok(less < full, $"corpo coberto {full} -> {less} triangulos");
-        float W(string m, string s) { var r = T[m].GetComponent<SkinnedMeshRenderer>(); for (int i = 0; i < r.sharedMesh.blendShapeCount; i++) if (r.sharedMesh.GetBlendShapeName(i).EndsWith(s)) return r.GetBlendShapeWeight(i); return -1; }
-        o.Equip("Bag_Crossbody"); Ok(!o.IsEquipped("Backpack_Small") && W("Thomas_Bag_Crossbody", "Hood_Down") == 100, "bolsa troca mochila, alca sobre o capuz"); o.SetHood(true); Ok(W("Thomas_Bag_Crossbody", "Hood_Up") == 100 && W("Thomas_Bag_Crossbody", "Hood_Down") == 0 && T["Thomas_Jacket_Olive_HoodUp"].gameObject.activeSelf && !T["Thomas_Jacket_Olive_HoodDown"].gameObject.activeSelf, "capuz levantado"); o.SetZipped(false); Ok(W("Thomas_Jacket_Olive", "Jacket_Open") == 100, "ziper aberto");
-        var sv = o.Save(); o.ApplyPreset("Summer"); o.Restore(sv); Ok(o.IsEquipped("Bag_Crossbody") && o.jacketHoodUp && !o.jacketZipped, "salvar/carregar"); o.Unequip("Outerwear"); Ok(W("Thomas_Bag_Crossbody", "No_Jacket") == 100, "sem jaqueta, alca na camiseta");
-        o.ApplyPreset("Summer"); foreach (var sl in new[] { "UpperBody", "LowerBody", "Footwear", "Underwear" }) o.Unequip(sl); Ok(o.Equipped.Count == 0 && !T["Thomas_Underwear_Boxers"].gameObject.activeInHierarchy && T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>().sharedMesh.triangles.Length / 3 == 1866, "corpo-base sem pecas, malha completa"); o.keepUnderwear = true; o.Refresh(); Ok(o.IsEquipped("Underwear_Boxers"), "opcao keepUnderwear"); o.keepUnderwear = false; Ok(!smr.Any(r => r.name.Contains("Genital")), "sem malha intima no pacote");
+        Same(pre.presets.Select(x => x.id), o.Presets.Select(x => x.id), "conjuntos"); Same(cat.items.Select(x => x.id), o.Items.Select(x => x.id), "pecas"); Ok(o.startPreset == pre.defaultPreset, "conjunto inicial " + o.startPreset);
+        var body = T["Thomas_Body"].GetComponent<SkinnedMeshRenderer>(); int Tri(SkinnedMeshRenderer r) => r.sharedMesh.triangles.Length / 3;
+        foreach (var p in pre.presets) { o.ApplyPreset(p.id); var on = g.GetComponentsInChildren<SkinnedMeshRenderer>(); Ok(p.items.All(o.IsEquipped) && o.Equipped.Count == p.items.Length, $"conjunto {p.id}: {on.Length} malhas, {on.Sum(Tri)} triangulos"); }
+        float W(string m, string x) { var r = T[m].GetComponent<SkinnedMeshRenderer>(); for (int i = 0; i < r.sharedMesh.blendShapeCount; i++) if (r.sharedMesh.GetBlendShapeName(i).Split('.').Last() == x) return r.GetBlendShapeWeight(i); return -1; }
+        // same outfits resolved by the Python side: visible meshes, cut regions and shapes must match
+        var regions = cat.meshRegions.ToDictionary(m => m.mesh, m => m.regions); var sources = smr.ToDictionary(r => r.name, r => o.sourceMeshes.First(x => x.renderer == r).mesh); int wrong = 0; string first = "";
+        var perRegion = new Dictionary<string, int[]>(); foreach (var kv in regions) { var n = new int[16]; var uv = new List<Vector2>(); sources[kv.Key].GetUVs(1, uv); var t = sources[kv.Key].triangles; for (int i = 0; i < t.Length; i += 3) n[Mathf.Clamp(Mathf.FloorToInt(uv[t[i]].x * 16f), 0, kv.Value.Length - 1)]++; perRegion[kv.Key] = n; }
+        foreach (var k in cases.cases)
+        {
+            o.Restore(new ThomasOutfit.SaveData { items = k.items, zipped = k.zipped, hoodUp = k.hood }); var why = new List<string>(); var on = smr.Where(r => r.gameObject.activeSelf).ToList(); if (!on.Select(r => r.name).OrderBy(x => x, StringComparer.Ordinal).SequenceEqual(k.visible)) why.Add("malhas " + List(on.Select(r => r.name).Except(k.visible).Concat(k.visible.Except(on.Select(r => r.name)))));
+            foreach (var m in regions.Keys.Where(k.visible.Contains)) { var h = k.hidden.FirstOrDefault(x => x.mesh == m); int want = perRegion[m].Where((n, i) => h == null || i >= regions[m].Length || !h.regions.Contains(regions[m][i])).Sum(); if (Tri(T[m].GetComponent<SkinnedMeshRenderer>()) != want) why.Add($"{m} com {Tri(T[m].GetComponent<SkinnedMeshRenderer>())} triangulos, esperado {want}"); }
+            why.AddRange(k.shapes.Where(x => Mathf.Abs(W(x.mesh, x.shape) - x.weight) > .01f).Select(x => x.mesh + "." + x.shape)); if (W(o.hair, "Hat_Compress") != (k.hairCompressed ? 100 : 0)) why.Add("cabelo");
+            if (why.Count > 0) { wrong++; if (first == "") first = string.Join("+", k.items) + ": " + string.Join("; ", why); }
+        }
+        Ok(wrong == 0 && cases.cases.Length > 0, $"{cases.cases.Length} combinacoes de roupa iguais as regras de garments.json, {wrong} erradas {first}");
+        o.ApplyPreset("Base"); int full = Tri(body); o.ApplyPreset(pre.defaultPreset); int less = Tri(body); Ok(less < full, $"corpo coberto {full} -> {less} triangulos");
+        foreach (var i in cat.items) { o.ApplyPreset("Base"); o.Equip(i.id); var rival = o.Equipped.Where(e => i.incompatibleItems.Contains(e)).ToList(); Ok(o.IsEquipped(i.id) && rival.Count == 0 && o.CanZip == i.supportsZipper && o.CanHood == i.supportsHood, $"vestir {i.id} [{string.Join(" ", i.capabilities)}]"); foreach (var x in i.incompatibleItems) { o.Equip(x); if (o.IsEquipped(i.id)) Ok(false, x + " deveria tirar " + i.id); o.Equip(i.id); } }
+        Ok(cat.headMeshes.All(o.IsHeadMesh) && !o.IsHeadMesh("Thomas_Body"), "malhas da cabeca");
+        foreach (var i in cat.items.Where(i => i.supportsHood)) { o.ApplyPreset("Base"); o.Equip(i.id); foreach (bool up in new[] { true, false }) { o.SetHood(up); Ok(i.variants.Where(v => v.when.StartsWith("hood.")).All(v => T[v.mesh].gameObject.activeSelf == (v.when == (up ? "hood.up" : "hood.down"))), $"{i.id}: capuz {(up ? "levantado" : "abaixado")}"); } }
+        foreach (var i in cat.items.Where(i => i.supportsZipper)) { o.ApplyPreset("Base"); o.Equip(i.id); o.SetZipped(false); bool open = W(i.meshName, i.zipperBlendShape) == 100; o.SetZipped(true); Ok(open && W(i.meshName, i.zipperBlendShape) == 0, i.id + ": ziper abre e fecha"); }
+        o.ApplyPreset(pre.defaultPreset); o.SetHood(true); o.SetZipped(false); var worn0 = o.Equipped.ToList(); var sv = JsonUtility.FromJson<ThomasOutfit.SaveData>(JsonUtility.ToJson(o.Save())); o.ApplyPreset("Base"); o.Restore(sv); Ok(o.Equipped.SequenceEqual(worn0) && o.jacketHoodUp && !o.jacketZipped, "salvar/carregar");
+        o.ApplyPreset(pre.defaultPreset); foreach (var sl in cat.slots) o.Unequip(sl.id); Ok(o.Equipped.Count == 0 && cat.items.All(i => !T[i.meshName].gameObject.activeInHierarchy) && Tri(body) == cat.bodyTriangles, "corpo-base sem pecas, malha completa"); o.keepUnderwear = true; o.Refresh(); Ok(o.Equipped.Count == 1 && cat.items.First(i => i.id == o.Equipped[0]).slot == "Underwear", "opcao keepUnderwear"); o.keepUnderwear = false; Ok(!smr.Any(r => r.name.Contains("Genital")), "sem malha intima no pacote");
         Shots(g, o, a);
         // salvar a cena com roupa e reabrir, duas vezes
         o.ApplyPreset("Exploration"); int worn = o.Equipped.Count; const string sp = "Assets/TestOnly/SaveTest.unity"; g.transform.root.name = "Player";
@@ -87,32 +137,30 @@ public static class ThomasTest
         }
         AssetDatabase.ExportPackage("Assets/Thomas", "Thomas_Unity.unitypackage", ExportPackageOptions.Recurse); Ok(File.Exists("Thomas_Unity.unitypackage"), "unitypackage");
     }
-    [Serializable] class FD { public BP[] baseParts; public HB[] humanoid; public AT[] attachments; public SK[] skeleton; } [Serializable] class BP { public string mesh, material; } [Serializable] class HB { public string human, bone; } [Serializable] class AT { public string name, bone; } [Serializable] class SK { public string bone, parent; }
     static AnimationClip ClipOf(string n) => AssetDatabase.LoadAllAssetsAtPath("Assets/Thomas/Animations/" + n + ".fbx").OfType<AnimationClip>().First(x => !x.name.StartsWith("__"));
     static void Foundation(GameObject g, ThomasOutfit o, Dictionary<string, Transform> T, SkinnedMeshRenderer[] smr)
     {
-        var f = JsonUtility.FromJson<FD>(File.ReadAllText("Assets/TestOnly/CharacterFoundation.json"));
-        Ok(f.baseParts.All(p => T.ContainsKey(p.mesh) && T[p.mesh].GetComponent<SkinnedMeshRenderer>().sharedMaterial.name == p.material), "partes da base com o material certo"); Ok(f.skeleton.All(b => T.ContainsKey(b.bone) && (b.parent == "" || T[b.bone].parent.name == b.parent)), "hierarquia de " + f.skeleton.Length + " ossos");
-        o.ApplyPreset("Base"); bool On(string m) => T[m].gameObject.activeSelf; Ok(f.baseParts.All(p => On(p.mesh)), "partes visiveis"); o.hair = ""; o.Refresh(); Ok(!On("Thomas_Hair") && On("Thomas_Beard") && On("Thomas_Eyebrows"), "cabelo sai sozinho"); o.hair = "Thomas_Hair"; o.beard = ""; o.Refresh(); Ok(On("Thomas_Hair") && !On("Thomas_Beard"), "barba sai sozinha"); o.beard = "Thomas_Beard"; o.Refresh();
+        var f = fo; Ok(f.skeleton.All(b => T.ContainsKey(b.bone) && (b.parent == "" || T[b.bone].parent.name == b.parent)), "hierarquia de " + f.skeleton.Length + " ossos");
+        o.ApplyPreset("Base"); bool On(string m) => T[m].gameObject.activeSelf; Ok(f.baseParts.All(p => On(p.mesh) == p.isDefault), "partes visiveis"); foreach (var v in f.baseParts.Where(p => !p.isDefault && (p.part == "Hair" || p.part == "Beard"))) { if (v.part == "Hair") o.hair = v.mesh; else o.beard = v.mesh; o.Refresh(); Ok(On(v.mesh) && f.baseParts.Where(p => p.part == v.part).Count(p => On(p.mesh)) == 1, "variante " + v.mesh); o.hair = "Thomas_Hair"; o.beard = "Thomas_Beard"; } o.hair = ""; o.Refresh(); Ok(!On("Thomas_Hair") && On("Thomas_Beard") && On("Thomas_Eyebrows"), "cabelo sai sozinho"); o.hair = "Thomas_Hair"; o.beard = ""; o.Refresh(); Ok(On("Thomas_Hair") && !On("Thomas_Beard"), "barba sai sozinha"); o.beard = "Thomas_Beard"; o.Refresh();
         Ok(smr.All(r => r.sharedMesh.uv.Length == r.sharedMesh.vertexCount && r.sharedMesh.uv2.Length == r.sharedMesh.vertexCount && r.sharedMesh.uv3.Length == r.sharedMesh.vertexCount), "3 canais UV em todas as malhas");
-        var png = new Texture2D(2, 2); png.LoadImage(File.ReadAllBytes("Assets/Thomas/Textures/Head/T_Thomas_Hair.png")); var hm = T["Thomas_Hair"].GetComponent<SkinnedMeshRenderer>().sharedMaterial; Ok(hm.IsKeywordEnabled("_ALPHATEST_ON") && png.GetPixels32().Any(c => c.a == 0) && png.GetPixels32().Any(c => c.a == 255), "cabelo com recorte por alfa");
+        foreach (var m in f.materials) { var png = new Texture2D(2, 2); png.LoadImage(File.ReadAllBytes(A3 + m.texture)); var hm = AssetDatabase.LoadAssetAtPath<Material>(A3 + "Materials/" + m.name + ".mat"); var px = png.GetPixels32(); Ok(hm.IsKeywordEnabled("_ALPHATEST_ON") == m.alphaClip && (!m.alphaClip || px.Any(c => c.a == 0) && px.Any(c => c.a == 255)), m.name + ": recorte por alfa " + m.alphaClip); }
         // attachments
         ClipOf("Idle").SampleAnimation(g, 0); Vector3 P(string n) => T[n].position;
-        Ok(f.attachments.Length == 9 && f.attachments.All(a => T.ContainsKey(a.name) && T[a.name].parent.name == a.bone && Mathf.Abs(T[a.name].lossyScale.x - 1) < .01f), "9 encaixes no osso certo, escala 1");
+        Same(f.attachments.Select(x => x.name), g.GetComponentsInChildren<Transform>(true).Select(x => x.name).Where(x => x.StartsWith("Attach_")), "encaixes"); Ok(f.attachments.All(a => T.ContainsKey(a.name) && T[a.name].parent.name == a.bone && Mathf.Abs(T[a.name].lossyScale.x - 1) < .01f), "encaixes no osso certo, escala 1");
         Ok(T["Attach_Chest"].forward.z > .8f && T["Attach_Back"].forward.z < -.8f && T["Attach_Head"].forward.z > .8f && T["Attach_Chest"].up.y > .8f && T["Attach_Waist_L"].forward.x < -.8f && T["Attach_Waist_R"].forward.x > .8f, "encaixes do tronco e da cabeca apontam para fora");
         foreach (var s in new[] { "L", "R" }) { var h = T["Attach_Hand_" + s]; Ok(Vector3.Dot(h.forward, (P("Middle_01_" + s) - P("Hand_" + s)).normalized) > .9f && Vector3.Dot(h.up, P("Thumb_02_" + s) - P("Hand_" + s)) > 0 && (h.position - P("Hand_" + s)).magnitude < .12f, "encaixe da mao " + s + " alinhado aos dedos e ao polegar"); }
         Ok(P("Attach_Chest").z > P("UpperChest").z + .05f && P("Attach_Back").z < P("UpperChest").z - .05f && P("Attach_Waist_L").x < -.1f, $"encaixes na superficie (peito {P("Attach_Chest")}, costas {P("Attach_Back")})");
         // a garment from its own FBX, bound to this skeleton, must match the built-in one
-        string sep = "Assets/TestOnly/Thomas_Tshirt_Gray.fbx"; var src = ((GameObject)AssetDatabase.LoadAssetAtPath<GameObject>(sep)).GetComponentInChildren<SkinnedMeshRenderer>(); var tmp = Object.Instantiate(src.transform.root.gameObject); var s2 = tmp.GetComponentInChildren<SkinnedMeshRenderer>(); s2.name = "Thomas_Hair_Teste";
-        o.Equip("Tshirt_Gray"); var add = o.AddMesh(s2); o.hair = "Thomas_Hair_Teste"; o.Refresh(); ClipOf("Run_Forward").SampleAnimation(g, .15f); float err = 9; if (add) { Mesh a1 = new Mesh(), a2 = new Mesh(); var own = T["Thomas_Tshirt_Gray"].GetComponent<SkinnedMeshRenderer>(); own.BakeMesh(a1, true); add.BakeMesh(a2, true); Vector3[] V(SkinnedMeshRenderer r, Mesh m) => m.vertices.Select(v => r.transform.TransformPoint(v)).Distinct().ToArray(); Vector3[] q1 = V(own, a1), q2 = V(add, a2); float Far(Vector3[] x, Vector3[] y) => x.Max(v => y.Min(w => (w - v).magnitude)); err = Mathf.Max(Far(q1, q2), Far(q2, q1)); }
+        string sep = Directory.GetFiles("Assets/TestOnly", "Thomas_*.fbx").Single(); var part = cat.items.First(i => i.meshName == Path.GetFileNameWithoutExtension(sep)); var src = ((GameObject)AssetDatabase.LoadAssetAtPath<GameObject>(sep)).GetComponentInChildren<SkinnedMeshRenderer>(); var tmp = Object.Instantiate(src.transform.root.gameObject); var s2 = tmp.GetComponentInChildren<SkinnedMeshRenderer>(); s2.name = "Thomas_Hair_DeOutroFbx";
+        o.Equip(part.id); var add = o.AddMesh(s2); o.hair = "Thomas_Hair_DeOutroFbx"; o.Refresh(); ClipOf("Run_Forward").SampleAnimation(g, .15f); float err = 9; if (add) { Mesh a1 = new Mesh(), a2 = new Mesh(); var own = T[part.meshName].GetComponent<SkinnedMeshRenderer>(); own.BakeMesh(a1, true); add.BakeMesh(a2, true); Vector3[] V(SkinnedMeshRenderer r, Mesh m) => m.vertices.Select(v => r.transform.TransformPoint(v)).Distinct().ToArray(); Vector3[] q1 = V(own, a1), q2 = V(add, a2); float Far(Vector3[] x, Vector3[] y) => x.Max(v => y.Min(w => (w - v).magnitude)); err = Mathf.Max(Far(q1, q2), Far(q2, q1)); }
         Ok(err < .001f && add.gameObject.activeSelf && !On("Thomas_Hair"), $"malha de outro FBX ligada ao esqueleto e trocada em jogo (maior diferenca entre pontos {err * 1000:F2} mm)"); o.hair = "Thomas_Hair"; o.Refresh(); Object.DestroyImmediate(tmp); if (add) add.gameObject.SetActive(false);
         // layers: arms from one clip over legs from another, using a mask
         var ctl = new UnityEditor.Animations.AnimatorController(); ctl.AddLayer("Base"); ctl.AddLayer("Cima"); ctl.layers[0].stateMachine.AddState("w").motion = ClipOf("Crouch_Idle"); var L = ctl.layers; var um = new AvatarMask(); var mt = g.GetComponentsInChildren<Transform>(true).Where(x => x != g.transform).ToArray(); um.transformCount = mt.Length;
         for (int i = 0; i < mt.Length; i++) { string mp = AnimationUtility.CalculateTransformPath(mt[i], g.transform); um.SetTransformPath(i, mp); um.SetTransformActive(i, (mp + "/").Contains("/Spine/")); }
         L[1].avatarMask = um; L[1].defaultWeight = 1; L[1].stateMachine.AddState("i").motion = ClipOf("Jump_Land"); ctl.layers = L;
         var an = g.GetComponent<Animator>(); var keep = an.runtimeAnimatorController; Vector3 Rel(string b, string r) => T[r].InverseTransformPoint(T[b].position);
-        Vector3 A(string clip, float t, string b, string r) { ClipOf(clip).SampleAnimation(g, t); return Rel(b, r); }
-        float ti = 22f / 30; var knee = A("Crouch_Idle", ti, "Foot_L", "Hips"); var hand = A("Jump_Land", ti, "Hand_R", "Spine"); var handLow = A("Crouch_Idle", ti, "Hand_R", "Spine");
+        Vector3 Pose(string clip, float t, string b, string r) { ClipOf(clip).SampleAnimation(g, t); return Rel(b, r); }
+        float ti = 22f / 30; var knee = Pose("Crouch_Idle", ti, "Foot_L", "Hips"); var hand = Pose("Jump_Land", ti, "Hand_R", "Spine"); var handLow = Pose("Crouch_Idle", ti, "Hand_R", "Spine");
         an.runtimeAnimatorController = ctl; an.Rebind(); an.Update(0); for (int i = 0; i < 22; i++) an.Update(1 / 30f);
         Ok((Rel("Foot_L", "Hips") - knee).magnitude < .03f && (Rel("Hand_R", "Spine") - hand).magnitude < .03f && (hand - handLow).magnitude > .08f, $"mascara: pernas de uma animacao ({(Rel("Foot_L", "Hips") - knee).magnitude * 1000:F0} mm), braco de outra ({(Rel("Hand_R", "Spine") - hand).magnitude * 1000:F0} mm)");
         L = ctl.layers; L[1].blendingMode = UnityEditor.Animations.AnimatorLayerBlendingMode.Additive; ctl.layers = L; an.Rebind(); an.Update(0); for (int i = 0; i < 22; i++) an.Update(1 / 30f); Ok((Rel("Hand_R", "Spine") - handLow).magnitude > .03f && (Rel("Foot_L", "Hips") - knee).magnitude < .03f, "camada aditiva"); an.runtimeAnimatorController = keep; an.Rebind();
@@ -120,7 +168,6 @@ public static class ThomasTest
         var hg = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Thomas/Models/Thomas_Modular.fbx")); hg.name = "H"; var hd = new HumanDescription { human = f.humanoid.Select(h => new HumanBone { humanName = h.human, boneName = h.bone, limit = new HumanLimit { useDefaultValues = true } }).ToArray(), skeleton = hg.GetComponentsInChildren<Transform>(true).Select(t => new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale }).ToArray(), upperArmTwist = .5f, lowerArmTwist = .5f, upperLegTwist = .5f, lowerLegTwist = .5f, armStretch = .05f, legStretch = .05f };
         var av = AvatarBuilder.BuildHumanAvatar(hg, hd); Ok(av.isValid && av.isHuman, "avatar Humanoid valido com o mapa de ossos"); Object.DestroyImmediate(hg); ClipOf("Idle").SampleAnimation(g, 0);
     }
-    [Serializable] class AF { public A[] animations; } [Serializable] class A { public string id; public float duration; public bool loop; }
     static void Shots(GameObject g, ThomasOutfit o, Animator a)
     {
         var l = new GameObject("L").AddComponent<Light>(); l.type = LightType.Directional; l.intensity = 1.3f; l.transform.rotation = Quaternion.Euler(35, 160, 0); RenderSettings.ambientMode = AmbientMode.Flat; RenderSettings.ambientLight = new Color(.45f, .45f, .5f);

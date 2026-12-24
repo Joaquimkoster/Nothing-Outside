@@ -18,11 +18,12 @@ Como o Thomas está montado e como acrescentar coisas sem refazer nada.
 - A pele embaixo do cabelo, da barba e das sobrancelhas está limpa.
 - A cabeça tem pálpebras, uma boca que abre (com interior escuro) e uma linha extra na testa.
 - Cada roupa tem malha, material e textura próprios.
-- Coleções no Blender: Body, Head, Eyes, Eyebrows, Hair, Beard, Clothing, Accessories, Armature, AttachmentPoints, OutfitPresets, Preview.
+- Coleções no Blender: Body, Head, Eyes, Eyebrows, Hair, Beard, Clothing, Accessories, Armature, AttachmentPoints, Preview.
+- Peças, conjuntos e animações são declarados em `Metadata/`, não no `.blend`.
 
 ## 2. Esqueleto
 
-53 ossos exportados, travados em `Scripts/skeleton_lock.json`. O validador acusa se algum mudar de nome, pai ou posição.
+53 ossos exportados, travados em `Metadata/skeleton_lock.json`. O validador acusa se algum mudar de nome, pai ou posição.
 
 ```
 Root
@@ -35,7 +36,7 @@ Root
 ```
 
 - Os 8 ossos `IK_*` são controles do Blender e não vão para o Unity.
-- **Pode** acrescentar ossos no fim de um ramo. Nomes reservados: `Jaw`, `Eye_L`, `Eye_R`. As animações atuais continuam valendo, porque cada curva procura o osso pelo caminho.
+- **Pode** acrescentar ossos no fim de um ramo. Nomes reservados: `Jaw`, `Eye_L`, `Eye_R`. Declare o osso novo em `extraBones`, no `character.json`. As animações atuais continuam valendo, porque cada curva procura o osso pelo caminho.
 - **Não pode** renomear, mover nem trocar o pai de um osso existente.
 - Pesos: no máximo 4 ossos por vértice, somando 1.
 
@@ -84,17 +85,30 @@ O shader ainda não existe; só os dados que ele vai usar.
 
 1. No Blender, crie a Action com o `Thomas_Armature`, a 30 FPS e começando no quadro 1.
 2. Ligue o escudo (Fake User).
-3. Na Action, crie a propriedade personalizada `loop` (verdadeiro ou falso). É ela que inclui a animação na exportação. A propriedade `purpose` é opcional e guarda a descrição.
+3. Acrescente uma linha em `Metadata/animations.json`:
+```json
+{"id": "Wave", "displayName": "Acenar", "loop": false}
+```
 4. Salve e rode `Scripts/make_unity.sh`.
 5. No Unity, ligue o clipe ao Animator Controller. O loop é configurado sozinho.
 
+Opcionais: `purpose`, `transitionDuration`, `naturalSpeed` (m/s) e `direction` (graus). Clipes `Walk_`, `Run_` e `Crouch_` com `naturalSpeed` entram sozinhos na mistura de direções.
+
 Cada animação sai em um FBX só com o esqueleto. Personagem e roupas não mudam.
+
+**Canais exportados.** A rotação sai em todos os ossos. Posição sai só em `Root` e `Hips`, e escala em nenhum. Se a animação precisar de mais (rosto, mola, interação), diga em quais ossos:
+```json
+{"id": "Talk", "displayName": "Falar", "loop": true, "export": {"translation": ["Jaw"], "scale": ["Eye_L", "Eye_R"]}}
+```
+- `["*"]` vale para todos os ossos. Os ossos do padrão continuam incluídos.
+- Se a Action mover ou escalar um osso que não está na lista, a validação para e mostra o osso e o quadro.
+- `"rootMotion": true` mantém o deslocamento do `Root`. Sem isso, ele fica parado na origem.
 
 **Camadas:** crie um Avatar Mask com os ossos da camada. Exemplo: atirar andando = máscara a partir de `Spine`, em uma camada sobre a de movimento.
 
 **IK:** use o pacote Animation Rigging (não está instalado no projeto) com Two Bone IK em `UpperArm/LowerArm/Hand` e `UpperLeg/LowerLeg/Foot`.
 
-**Humanoid:** o projeto usa Generic. O mapa de ossos para Humanoid está em `HUMAN`, no `Scripts/tf_foundation.py`.
+**Humanoid:** o projeto usa Generic. O mapa de ossos para Humanoid está em `humanoid`, no `Metadata/character.json`.
 
 ## 6. Cabelo ou barba nova
 
@@ -102,13 +116,20 @@ Cada animação sai em um FBX só com o esqueleto. Personagem e roupas não muda
 2. Prenda ao `Thomas_Armature`, com peso no osso `Head` (e `Neck` perto da nuca).
 3. Use `M_Thomas_Hair`, ou um material próprio chamado `M_Thomas_Hair_<Nome>`.
 4. Para cabelo, crie a forma `Hat_Compress`, achatada para caber em gorro e capuz.
-5. No Console Python: `exec(open(".../Scripts/tf_foundation.py").read())` e depois `prepare_mesh('Thomas_Hair_<Nome>')`.
-6. Para ver no Blender, troque o nome em `base_parts`, nas propriedades do `Thomas_Armature`.
-7. No Unity: `outfit.hair = "Thomas_Hair_<Nome>"; outfit.Refresh();`. Texto vazio tira a peça.
+5. Registre em `baseParts`, no `Metadata/character.json`:
+```json
+{"part": "Hair", "mesh": "Thomas_Hair_<Nome>", "material": "M_Thomas_Hair", "default": false, "shapeKeys": ["Hat_Compress"]}
+```
+   Um material próprio também entra em `materials`, no mesmo arquivo.
+6. No Console Python, rode as duas linhas da seção 10 e depois `prepare_mesh('Thomas_Hair_<Nome>')`.
+7. Para ver no Blender, troque o nome em `base_parts`, nas propriedades do `Thomas_Armature`.
+8. No Unity: `outfit.hair = "Thomas_Hair_<Nome>"; outfit.Refresh();`. Texto vazio tira a peça.
 
 O couro cabeludo e o rosto por baixo já são pele limpa.
 
 ## 7. Expressões e formas do corpo
+
+Toda forma nova precisa entrar em `shapeKeys` da malha, no `character.json` ou no `garments.json`, na mesma ordem do Blender. A validação para se faltar.
 
 **Rosto:** crie a forma na cabeça com o nome `Face_<Nome>` e copie para o que acompanha:
 ```python
@@ -145,22 +166,71 @@ São objetos vazios presos aos ossos. Entram no FBX do personagem, mas não nas 
 
 ## 9. Roupa nova
 
-1. Modele sobre o corpo com o nome `Thomas_<Item>`, preso ao `Thomas_Armature`, com um material `M_Thomas_<Item>`.
-2. No objeto, crie as propriedades `slot` (um dos 9 slots) e `display` (nome em português).
-3. Rode `prepare_mesh('Thomas_<Item>')`.
-4. Em `Scripts/visibility_rules.json`, diga o que ela esconde do corpo e das outras roupas.
-5. Para aparecer no painel do Blender, acrescente em `SLOTS`, no texto `Painel_Thomas` e em `tf_panel.py`.
-6. Salve e rode `make_unity.sh`.
+Não é preciso mexer em Python nem em C#.
+
+1. Modele sobre o corpo com o nome `Thomas_<Item>`, preso ao `Thomas_Armature`, com um material `M_Thomas_<Item>` e a textura nele.
+2. No Console Python, rode as duas linhas da seção 10 e depois `prepare_mesh('Thomas_<Item>')`.
+3. Acrescente a peça **no fim** de `garments`, em `Metadata/garments.json`:
+```json
+{
+  "id": "Jeans_Blue", "displayName": "Calça jeans", "mesh": "Thomas_Jeans_Blue", "material": "M_Thomas_Jeans_Blue",
+  "category": "bottom", "slot": "LowerBody", "regions": ["Leg", "Waist", "Cuff"],
+  "hides": [
+    {"target": "body", "regions": ["Pelvis_Underwear", "Legs_Shorts", "Legs_Long"]},
+    {"target": "slot:Underwear", "regions": ["*"]}
+  ]
+}
+```
+4. No painel **Thomas** do Blender, clique em **Recarregar peças** e experimente.
+5. Salve e rode `make_unity.sh`. A peça aparece sozinha no menu do jogo.
+
+### Campos
+
+| Campo | Para quê |
+|---|---|
+| `id` | Identificador permanente. Nunca mude: os salvamentos usam. |
+| `slot`, `layer` | Onde veste. Só uma peça por slot. `layer` é opcional; o padrão é o do slot. |
+| `category` | Grupo livre (`jacket`, `top`, `bag`, `belt`...), usado pelas regras `hides`. |
+| `regions` | Partes que outras peças podem esconder, na ordem do número gravado no `UVRegion`. |
+| `hides` | O que ela esconde. `target`: `body`, `slot:`, `category:` ou `garment:`. `["*"]` esconde a malha toda. `when` limita a um estado. |
+| `compatibility` | `incompatibleWith` tira a outra peça ao vestir. `requiresSlots` é conferido nos conjuntos. |
+| `shapeKeys` | Formas da malha, na ordem do Blender. |
+| `variants` | Outras malhas da mesma peça e quando aparecem (`hood.up`, `hood.down`, `zipper.open`, `zipper.closed`). |
+| `capabilities` | O que ela sabe fazer. O que não estiver aqui não existe na peça. |
+
+### Capacidades
+
+| Capacidade | Exemplo | Efeito |
+|---|---|---|
+| `zipper` | `{"shapeKey": "Jacket_Open", "default": "closed"}` | Abre e fecha por uma forma, na peça e nas variantes. |
+| `hood` | `{"default": "down"}` | Capuz. Precisa de uma variante `hood.up` e outra `hood.down`. |
+| `hairCompression` | `["always"]` ou `["hood.up"]` | Achata o cabelo. |
+| `adaptiveFit` | `{"shapes": [...], "fallback": {"Bare": "No_Jacket"}}` | Bolsa que muda de forma conforme a roupa de baixo. |
+| `fitSurface` | `{"default": "Hood_Down", "states": {"hood.up": "Hood_Up"}}` | Diz às bolsas qual forma usar sobre esta peça. |
+| `buttons` | `{"shapeKey": "..."}` | Só registrado e conferido; o jogo ainda não tem essa ação. |
+
+Uma peça com zíper e capuz tem como modelo a `Jacket_Olive`. Conjuntos prontos ficam em `Metadata/outfits.json`.
 
 Sem refazer o pacote, `outfit.AddMesh(renderer)` liga ao Thomas uma malha de outro FBX que use os mesmos ossos.
 
 ## 10. Conferir
 
+No Console Python do Blender, com o `Thomas.blend` aberto:
 ```python
-exec(open(bpy.path.abspath('//Scripts/tf_foundation.py')).read())
-print(validate())     # lista vazia = tudo certo
+import sys; sys.path.insert(0, bpy.path.abspath('//Scripts'))
+from tf_foundation import *
+validate()
 ```
-Confere peças, UVs, pesos, material, esqueleto, encaixes e animações. O `make_unity.sh` roda isso sozinho e para se houver problema. Se você acrescentar malhas à base, o teste do Unity precisa do novo total: procure `smr.Length` em `Scripts/unity/ThomasTest.cs.txt`.
+No terminal:
+
+| Comando (em `Scripts/`) | O que faz |
+|---|---|
+| `python3 tf_meta.py` | Confere só os arquivos de `Metadata/` |
+| `bash make_unity.sh so-exportar` | Exporta e compara com o `.blend`, sem abrir a Unity |
+| `python3 tests.py` | Testes rápidos das regras, dos processos e da instalação |
+| `python3 tests.py extensao` | Cria roupa, cabelo e animação temporários em uma cópia e testa tudo, sem mudar o jogo |
+
+Os limites da validação e o motivo de cada um estão em `Metadata/validation.json`. O resultado sai em `.build/relatorio.md`.
 
 ## 11. Limitações que ficam
 
@@ -172,4 +242,6 @@ Confere peças, UVs, pesos, material, esqueleto, encaixes e animações. O `make
 
 ## 12. Voltar atrás
 
-Use o histórico do git: `Thomas.blend` e `Assets/Thomas` são versionados juntos.
+Use o histórico do git. Volte `ArtSource/Thomas` e `Assets/Thomas` **juntos**: os metadados de um não servem para o outro.
+
+Se a instalação falhar no meio, os arquivos voltam sozinhos. Se o computador desligar no meio, a próxima execução desfaz o que ficou pela metade.

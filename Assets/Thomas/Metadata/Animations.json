@@ -1,7 +1,9 @@
 {
+ "schemaVersion": 2,
+ "buildId": "80e97362664a7f01",
  "character": "Thomas",
  "count": 32,
- "note": "in place; naturalSpeed in m/s at playback speed 1; direction in degrees, 0 = forward, + = left",
+ "note": "in place unless rootMotion; naturalSpeed in m/s at playback speed 1; direction in degrees, 0 = forward, + = left",
  "animations": [
   {
    "id": "Idle",
@@ -14,7 +16,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.2,
-   "purpose": "Parado"
+   "purpose": "Parado",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_Forward",
@@ -27,7 +34,12 @@
    "naturalSpeed": 2.0,
    "direction": 0,
    "transitionDuration": 0.15,
-   "purpose": "Andar para frente"
+   "purpose": "Andar para frente",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_Backward",
@@ -40,7 +52,12 @@
    "naturalSpeed": 1.9,
    "direction": 180,
    "transitionDuration": 0.15,
-   "purpose": "Andar para trás"
+   "purpose": "Andar para trás",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_Forward",
@@ -53,7 +70,12 @@
    "naturalSpeed": 4.1,
    "direction": 0,
    "transitionDuration": 0.15,
-   "purpose": "Correr para frente"
+   "purpose": "Correr para frente",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_Enter",
@@ -66,7 +88,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.12,
-   "purpose": "Agachar"
+   "purpose": "Agachar",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_Idle",
@@ -79,7 +106,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.15,
-   "purpose": "Agachado parado"
+   "purpose": "Agachado parado",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_Walk",
@@ -92,7 +124,12 @@
    "naturalSpeed": 0.9,
    "direction": 0,
    "transitionDuration": 0.15,
-   "purpose": "Andar agachado para frente"
+   "purpose": "Andar agachado para frente",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_Exit",
@@ -105,7 +142,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.12,
-   "purpose": "Levantar do agachamento"
+   "purpose": "Levantar do agachamento",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Jump_Start",
@@ -118,7 +160,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.05,
-   "purpose": "Pulo: impulso"
+   "purpose": "Pulo: impulso",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Jump_Airborne",
@@ -131,7 +178,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.08,
-   "purpose": "Pulo: no ar"
+   "purpose": "Pulo: no ar",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Jump_Land",
@@ -144,7 +196,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.06,
-   "purpose": "Pulo: aterrissagem"
+   "purpose": "Pulo: aterrissagem",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_Backward",
@@ -157,7 +214,12 @@
    "naturalSpeed": 0.85,
    "direction": 180,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado para trás"
+   "purpose": "Andar agachado para trás",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_BackwardLeft",
@@ -170,7 +232,12 @@
    "naturalSpeed": 0.85,
    "direction": 135,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado na diagonal, trás e esquerda"
+   "purpose": "Andar agachado na diagonal, trás e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_BackwardRight",
@@ -183,7 +250,12 @@
    "naturalSpeed": 0.85,
    "direction": -135,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado na diagonal, trás e direita"
+   "purpose": "Andar agachado na diagonal, trás e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_ForwardLeft",
@@ -196,7 +268,12 @@
    "naturalSpeed": 0.9,
    "direction": 45,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado na diagonal, frente e esquerda"
+   "purpose": "Andar agachado na diagonal, frente e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_ForwardRight",
@@ -209,7 +286,12 @@
    "naturalSpeed": 0.9,
    "direction": -45,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado na diagonal, frente e direita"
+   "purpose": "Andar agachado na diagonal, frente e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_StrafeLeft",
@@ -222,7 +304,12 @@
    "naturalSpeed": 0.9,
    "direction": 90,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado para a esquerda"
+   "purpose": "Andar agachado para a esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Crouch_StrafeRight",
@@ -235,7 +322,12 @@
    "naturalSpeed": 0.9,
    "direction": -90,
    "transitionDuration": 0.12,
-   "purpose": "Andar agachado para a direita"
+   "purpose": "Andar agachado para a direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Fall_Loop",
@@ -248,7 +340,12 @@
    "naturalSpeed": 0,
    "direction": 0,
    "transitionDuration": 0.12,
-   "purpose": "Cair (sem pulo ou de muito alto)"
+   "purpose": "Cair (sem pulo ou de muito alto)",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_Backward",
@@ -261,7 +358,12 @@
    "naturalSpeed": 3.5,
    "direction": 180,
    "transitionDuration": 0.12,
-   "purpose": "Correr para trás"
+   "purpose": "Correr para trás",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_BackwardLeft",
@@ -274,7 +376,12 @@
    "naturalSpeed": 3.5,
    "direction": 135,
    "transitionDuration": 0.12,
-   "purpose": "Correr na diagonal, trás e esquerda"
+   "purpose": "Correr na diagonal, trás e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_BackwardRight",
@@ -287,7 +394,12 @@
    "naturalSpeed": 3.5,
    "direction": -135,
    "transitionDuration": 0.12,
-   "purpose": "Correr na diagonal, trás e direita"
+   "purpose": "Correr na diagonal, trás e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_ForwardLeft",
@@ -300,7 +412,12 @@
    "naturalSpeed": 4.1,
    "direction": 45,
    "transitionDuration": 0.12,
-   "purpose": "Correr na diagonal, frente e esquerda"
+   "purpose": "Correr na diagonal, frente e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_ForwardRight",
@@ -313,7 +430,12 @@
    "naturalSpeed": 4.1,
    "direction": -45,
    "transitionDuration": 0.12,
-   "purpose": "Correr na diagonal, frente e direita"
+   "purpose": "Correr na diagonal, frente e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_StrafeLeft",
@@ -326,7 +448,12 @@
    "naturalSpeed": 4.1,
    "direction": 90,
    "transitionDuration": 0.12,
-   "purpose": "Correr para a esquerda"
+   "purpose": "Correr para a esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Run_StrafeRight",
@@ -339,7 +466,12 @@
    "naturalSpeed": 4.1,
    "direction": -90,
    "transitionDuration": 0.12,
-   "purpose": "Correr para a direita"
+   "purpose": "Correr para a direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_BackwardLeft",
@@ -352,7 +484,12 @@
    "naturalSpeed": 1.9,
    "direction": 135,
    "transitionDuration": 0.12,
-   "purpose": "Andar na diagonal, trás e esquerda"
+   "purpose": "Andar na diagonal, trás e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_BackwardRight",
@@ -365,7 +502,12 @@
    "naturalSpeed": 1.9,
    "direction": -135,
    "transitionDuration": 0.12,
-   "purpose": "Andar na diagonal, trás e direita"
+   "purpose": "Andar na diagonal, trás e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_ForwardLeft",
@@ -378,7 +520,12 @@
    "naturalSpeed": 2.0,
    "direction": 45,
    "transitionDuration": 0.12,
-   "purpose": "Andar na diagonal, frente e esquerda"
+   "purpose": "Andar na diagonal, frente e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_ForwardRight",
@@ -391,7 +538,12 @@
    "naturalSpeed": 2.0,
    "direction": -45,
    "transitionDuration": 0.12,
-   "purpose": "Andar na diagonal, frente e direita"
+   "purpose": "Andar na diagonal, frente e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_StrafeLeft",
@@ -404,7 +556,12 @@
    "naturalSpeed": 2.0,
    "direction": 90,
    "transitionDuration": 0.12,
-   "purpose": "Andar para a esquerda"
+   "purpose": "Andar para a esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   },
   {
    "id": "Walk_StrafeRight",
@@ -417,7 +574,12 @@
    "naturalSpeed": 2.0,
    "direction": -90,
    "transitionDuration": 0.12,
-   "purpose": "Andar para a direita"
+   "purpose": "Andar para a direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
   }
  ]
 }

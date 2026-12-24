@@ -7,9 +7,9 @@ using UnityEngine;
 public class ThomasImport : AssetPostprocessor
 {
     public const string Root = "Assets/Thomas/";
-    static readonly string[] Loops = { "Idle", "Walk_Forward", "Walk_Backward", "Run_Forward", "Crouch_Idle", "Crouch_Walk", "Jump_Airborne" };
+    const string Clips = Root + "Metadata/Animations.json";
 
-    public override uint GetVersion() => 3;
+    public override uint GetVersion() => 4;
 
     void OnPreprocessTexture()
     {
@@ -41,19 +41,30 @@ public class ThomasImport : AssetPostprocessor
     }
 
     [System.Serializable] class ClipFile { public ClipInfo[] animations; }
-    [System.Serializable] class ClipInfo { public string id; public bool loop; }
-    // animacao nova: basta estar com loop = true em Metadata/Animations.json
-    static bool LoopInCatalog(string n)
+    [System.Serializable] class ClipInfo { public string id; public bool loop; public string[] scaleBones; }
+    // loop e canais vem de Metadata/Animations.json; mudar o arquivo reimporta as animacoes
+    static ClipInfo Info(string n)
     {
-        string p = Root + "Metadata/Animations.json"; if (!File.Exists(p)) return false;
-        return JsonUtility.FromJson<ClipFile>(File.ReadAllText(p)).animations.Any(a => a.id == n && a.loop);
+        var a = File.Exists(Clips) ? JsonUtility.FromJson<ClipFile>(File.ReadAllText(Clips)).animations.FirstOrDefault(x => x.id == n) : null;
+        if (a == null) Debug.LogWarning("Thomas: animacao sem registro em " + Clips + ": " + n);
+        return a;
+    }
+
+    // o FBX traz escala em todos os ossos; so fica a dos ossos declarados (o resto e 1 com ruido)
+    void OnPostprocessAnimation(GameObject root, AnimationClip clip)
+    {
+        if (!assetPath.StartsWith(Root + "Animations/")) return;
+        var keep = Info(Path.GetFileNameWithoutExtension(assetPath))?.scaleBones; if (keep == null) return;
+        var drop = AnimationUtility.GetCurveBindings(clip).Where(b => b.propertyName.StartsWith("m_LocalScale") && !keep.Contains(b.path.Split('/').Last())).ToArray();
+        if (drop.Length > 0) AnimationUtility.SetEditorCurves(clip, drop, new AnimationCurve[drop.Length]);
     }
 
     void OnPreprocessAnimation()
     {
         if (!assetPath.StartsWith(Root + "Animations/")) return;
+        context.DependsOnSourceAsset(Clips);
         var m = (ModelImporter)assetImporter; string n = Path.GetFileNameWithoutExtension(assetPath);
         var clips = m.defaultClipAnimations.Take(1).ToArray(); if (clips.Length == 0) return;
-        clips[0].name = n; clips[0].loopTime = Loops.Contains(n) || LoopInCatalog(n); clips[0].loopPose = false; m.clipAnimations = clips;
+        clips[0].name = n; clips[0].loopTime = (Info(n)?.loop ?? false); clips[0].loopPose = false; m.clipAnimations = clips;
     }
 }

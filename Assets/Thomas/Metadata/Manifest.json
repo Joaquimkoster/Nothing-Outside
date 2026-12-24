@@ -1,0 +1,341 @@
+{
+ "schemaVersion": 2,
+ "character": "Thomas",
+ "buildId": "80e97362664a7f01",
+ "inputFingerprint": "408bd3dab9e8d5228640653fa1aaee8cfb519d6a83e42061119c83882b154c8d",
+ "unity": "6000.7.1f1",
+ "files": {
+  "Animations/Crouch_Backward.fbx": {
+   "sha256": "efcfda95454b7ebcbd978f8cb5d83411da2c98f4dd505b792f92f1942981610f",
+   "guid": "7ea199631360722aaa997d9cd85acf7b"
+  },
+  "Animations/Crouch_BackwardLeft.fbx": {
+   "sha256": "d0adc17104b9d4b6a7392ff6c8ef8348be06500bd6c3416ef9e38308bc9d9a88",
+   "guid": "7bfdc49412e40c3dab58da6afec8f24f"
+  },
+  "Animations/Crouch_BackwardRight.fbx": {
+   "sha256": "b487bdc0e29c252064481291fb5ebde7410527a00f38e0fa19b6a5c52b6b595e",
+   "guid": "ab441bbdba8a1da0e9a7d90c6dedd584"
+  },
+  "Animations/Crouch_Enter.fbx": {
+   "sha256": "cea372a36c996c8fad7ae8b99b9eaaac573d0299928d47b6e45de14d2779a4a2",
+   "guid": "6567352f68f29c2b58fe9cb85ebcc042"
+  },
+  "Animations/Crouch_Exit.fbx": {
+   "sha256": "c9dbe9574f63e3d10117d7581892db4d5259904645440f8b99381d80a934f48f",
+   "guid": "4f8e48d4ddb4ac6b6892db277d79ca03"
+  },
+  "Animations/Crouch_ForwardLeft.fbx": {
+   "sha256": "1f6dfbc63ea1568f60b99e99e80cec67dc0f76485ad3f2af5f231fd397299e3d",
+   "guid": "3f7d8991b90bb8e9e926be5bb11b6e31"
+  },
+  "Animations/Crouch_ForwardRight.fbx": {
+   "sha256": "3a47f6e7ae50c0ff7c7ee4714b9740c387ef91da6c449a2be53337704ecc5952",
+   "guid": "bdbde1ccba5a2df0d9dc7c1e796df87c"
+  },
+  "Animations/Crouch_Idle.fbx": {
+   "sha256": "f6df8b58af5bad0543048a960b39410b89b76ff0a48c3cbadfdcb39366e277a3",
+   "guid": "e7a150a5046257eb199df152a40e9517"
+  },
+  "Animations/Crouch_StrafeLeft.fbx": {
+   "sha256": "53483d73be05f637e3e19971e59692e6611e69486c7f3b8e0e9d9d9cdbe98dd5",
+   "guid": "ebd057df64010176c909668b9a2d4e10"
+  },
+  "Animations/Crouch_StrafeRight.fbx": {
+   "sha256": "9ace8a0490c18dd0d54b1851f3c8e52bcdacfdb07900574bd970cdd3a541b69a",
+   "guid": "6d739a4552f8cd3b2bd04bf37b1e2e81"
+  },
+  "Animations/Crouch_Walk.fbx": {
+   "sha256": "a115d57ae8131e347b21e95c873231ed91a54d5537165542969a7a1a4515b548",
+   "guid": "5f2ddf30ce3bda419b731afc735c4417"
+  },
+  "Animations/Fall_Loop.fbx": {
+   "sha256": "4686b32e18baa773acf5353bc4d20cee22562998680a90b5ca94e18cee2050e4",
+   "guid": "af278e505c07a1259a83a5dcc279ab2c"
+  },
+  "Animations/Idle.fbx": {
+   "sha256": "869700dfbcf5a8dda1ba4f56be8652f68d20a8387af551ec9b4792ee644d313a",
+   "guid": "09bd3cc97392885e082d6532066cc647"
+  },
+  "Animations/Jump_Airborne.fbx": {
+   "sha256": "31db8288518c3609f8add95142259a4603adc9d3c8405f89b3add291c12af1e4",
+   "guid": "be9626fab68c01b59bcd8c2bf73e9252"
+  },
+  "Animations/Jump_Land.fbx": {
+   "sha256": "d8060ed5a161d2d57ca020b7c3e779cd03b5b8bac05b19879a530234bccaeb7f",
+   "guid": "00bf8b99ccb263447aa1fe0be9527bad"
+  },
+  "Animations/Jump_Start.fbx": {
+   "sha256": "3db6deb0839256c4e08f3c6b906b22792682e6f0378b96c4e94a515e0c3d5f83",
+   "guid": "335a98485269411728284e9b5bbdc1ad"
+  },
+  "Animations/Run_Backward.fbx": {
+   "sha256": "40515dda39c457f91182838adc46d6e2ef42389674fbf7e813932967b256e490",
+   "guid": "32253848e268e95048f6b191c789e0f0"
+  },
+  "Animations/Run_BackwardLeft.fbx": {
+   "sha256": "9785b2e4b8e424b9835e74d80504b243261668adbac53bf2b04ee7149e15573f",
+   "guid": "4f1c2819c1a8cd06c8ea972a78f0fc9d"
+  },
+  "Animations/Run_BackwardRight.fbx": {
+   "sha256": "c45a19b2ba720149da7f606a54b9d4ae5bd9cd1bdddcaa8cf4968386f8943e23",
+   "guid": "b28f5ce55851dcade9fcda5bbdd5fb41"
+  },
+  "Animations/Run_Forward.fbx": {
+   "sha256": "1db896f6fa58bc05ee38dcfc5dfc5e41514ca9c75730ca16373c8aba98e902e0",
+   "guid": "1ae84bed65c9d723090c9f83c4c4c93e"
+  },
+  "Animations/Run_ForwardLeft.fbx": {
+   "sha256": "aba4084f228cefc6a0ae890b1752ce080c09577ea39f2aff2805b9165133e3d0",
+   "guid": "7cbfac566cba917d48d511c08188ea2e"
+  },
+  "Animations/Run_ForwardRight.fbx": {
+   "sha256": "4a737f2151fe91e26e5be3bbeb68316df57d56511092d41a4f3d9c640b27a2f0",
+   "guid": "9434880d50585dac6ae1cac4321b4dad"
+  },
+  "Animations/Run_StrafeLeft.fbx": {
+   "sha256": "7fdd93e336558ced0a421832077e87b517fff7ed008402e35e8ad50bda79de72",
+   "guid": "b3334d8498a6f4e288a1832054eea1d7"
+  },
+  "Animations/Run_StrafeRight.fbx": {
+   "sha256": "5f1d24e7d79982368e471040d957bcce6b7852b9d028c08fd0bff004a57fe116",
+   "guid": "6374eb49a0c60f1c6a2ced30e1c6c19a"
+  },
+  "Animations/Thomas_Animator.controller": {
+   "sha256": "0e627438a10f3f1030eba80fbedf1300608935674872571efa8833ce164536c6",
+   "guid": "42cc27a4238a028759955010f65e1e1c"
+  },
+  "Animations/Walk_Backward.fbx": {
+   "sha256": "30e340da085341b8736d0752517470468ff8f4dc0c6cf5ec646d40cfb6eda5ad",
+   "guid": "0fa666dbae4f95819b818d2c96fe8fd0"
+  },
+  "Animations/Walk_BackwardLeft.fbx": {
+   "sha256": "7bdc72e5072120928e08ab2474f6d8eef28e8ce6cca2613f076d0b2f829b1c95",
+   "guid": "cf90dffc53cbf2d84869318740975223"
+  },
+  "Animations/Walk_BackwardRight.fbx": {
+   "sha256": "c6de3790655f1a310f8765b8acf31240ad93adafda553fea5ad2a176199e6f04",
+   "guid": "55420b512ccfe85e181fdc1052549381"
+  },
+  "Animations/Walk_Forward.fbx": {
+   "sha256": "9ede0268bd1dc0eb0c76639ec0e7df1a323222e6722b8b903a4af0b33aeefbdf",
+   "guid": "cc537438aef7e645e8eb7765ec09e3c9"
+  },
+  "Animations/Walk_ForwardLeft.fbx": {
+   "sha256": "f50d59f811f178b390ee76489b963c3069b081ea9355c0ac31eec87095ad4fbd",
+   "guid": "bf85f3c825dc5ce12b07ce077630e22a"
+  },
+  "Animations/Walk_ForwardRight.fbx": {
+   "sha256": "04c282b8f6bb3461218a79ed249a6bc209ebfca5e1df9b43aafb3b840db066b1",
+   "guid": "95f60a4d2c78f34e7961147f32606a52"
+  },
+  "Animations/Walk_StrafeLeft.fbx": {
+   "sha256": "18a81a2bdeea1a53fc0c757cc1326595b5abc8f27868bbd512fb9abe8da1d525",
+   "guid": "96f7ba2f967f2bae681b8b51c8a3a300"
+  },
+  "Animations/Walk_StrafeRight.fbx": {
+   "sha256": "ea9766ed9b3aa4b958d7e3fad0e2a9dd596b5b257738d38ba333297d404cdfbc",
+   "guid": "5dd53c9ab3ef7b4daa557540671e865d"
+  },
+  "Materials/M_Thomas_Backpack_Small.mat": {
+   "sha256": "5c37ae1545f76343d134e6970a835cb878c7be6fe2379572acd1ead0e8067c80",
+   "guid": "6cf8cf7036ad31334af5fb2796a9f757"
+  },
+  "Materials/M_Thomas_Bag_Crossbody.mat": {
+   "sha256": "22ffa6fda6a3022bddaa1188a0c42586110823c893eef967140565f8e3added7",
+   "guid": "8a2702cd836d6e6b3934363bc084241f"
+  },
+  "Materials/M_Thomas_Beanie_Dark.mat": {
+   "sha256": "aba5eb386c7c5e1c02b43e6ca158c5fa4db04362be6324f714e5733ce878a726",
+   "guid": "0094b8ed8bcf958b0b7a9f61445a91bf"
+  },
+  "Materials/M_Thomas_Belt_Leather.mat": {
+   "sha256": "ec2e13942569bcbbc6c9b5bfa0be84e039a93ddeef1f47757421b30af8c69889",
+   "guid": "70d07144f5eaff6c8bb583400a3f2359"
+  },
+  "Materials/M_Thomas_Body.mat": {
+   "sha256": "6bdc02f1b0929a35b45d520d7f797be7872ebd763e9ca1759a89c1703beb4280",
+   "guid": "eb1e75e95967f78e881480216d823da7"
+  },
+  "Materials/M_Thomas_Boots_Leather.mat": {
+   "sha256": "3c3bdc2e4268244857bf39b0682ab5a1cb390349f34e6b7798489ca7c6f79814",
+   "guid": "bf567f5e979f82f538d0e92c073e69da"
+  },
+  "Materials/M_Thomas_Gloves_Work.mat": {
+   "sha256": "66760332358ad10ba11139490c0fc5488501ad7f12743bcd4dcc4f26c3465f02",
+   "guid": "d331543ae0b3a0df0a47cc880ad77ea5"
+  },
+  "Materials/M_Thomas_Hair.mat": {
+   "sha256": "d2f6b2d120b80bd576592a826fe8dd0f67933dd536239f7592fcb47aed0aa60a",
+   "guid": "71e9921340e22e198951236b97a5141f"
+  },
+  "Materials/M_Thomas_Head.mat": {
+   "sha256": "ccd1dcaa77cdbcbd377672bb887ae7f34af7c148236a74b78dfb2e15a92e3ae8",
+   "guid": "cc2c1a2010baf381cae0da66101e9c3d"
+  },
+  "Materials/M_Thomas_Jacket_Brown.mat": {
+   "sha256": "cb047573634a1141ea743478a58da1f940f939d984dda7b8fe8a5e5b5362ef05",
+   "guid": "4e196453fc5d5ed32a2d3b8825de2c18"
+  },
+  "Materials/M_Thomas_Jacket_Olive.mat": {
+   "sha256": "d693e294bbd66190b9c95b17ece8e1ae8bc0466caca16a1b4074251485d0841c",
+   "guid": "e923c708bf120f6f19e4d98dee33b38f"
+  },
+  "Materials/M_Thomas_LongSleeve_Dark.mat": {
+   "sha256": "89a0c9e0514bd0ac2b630f579797e5d58440508072191d760242ae12242f6dd2",
+   "guid": "9f63bac93cd38a31aa8cd5e8a050b65e"
+  },
+  "Materials/M_Thomas_Pajama_Trousers.mat": {
+   "sha256": "53d4a13ba736c45ae9a53d733229ef3d12c6edec36870444e8fe7e2a8faae22f",
+   "guid": "92d7dc21776e4bce6803a6c86796d9b4"
+  },
+  "Materials/M_Thomas_Shorts_Dark.mat": {
+   "sha256": "012a13c994608aea8247cbd41c19217f8b058fa406be699697f6f64743ad67d3",
+   "guid": "cfaeee5da425354b0835e43f5b677902"
+  },
+  "Materials/M_Thomas_Slippers_Indoor.mat": {
+   "sha256": "e8985dce6294ea0f79d10a4061ea0ffcca395698a8d88162cac93b103ad3b3ee",
+   "guid": "c2e48cf34315ba10ca85d3f7862f9473"
+  },
+  "Materials/M_Thomas_Sneakers_Worn.mat": {
+   "sha256": "d8ac99f1c3650872a6f6741e846bea43c9f9698fee603c43cc659b4df0c279a0",
+   "guid": "6781f1e0afe1e17b1a2b89e558d120fb"
+  },
+  "Materials/M_Thomas_Sweatpants_Gray.mat": {
+   "sha256": "84a3a9dee43d5ea5ed5e3b3f27416640109c3bdacc1c81fc420ee57607003ad7",
+   "guid": "a46a7c6fc24d07d24a1a0e2b5e5556fa"
+  },
+  "Materials/M_Thomas_TankTop_White.mat": {
+   "sha256": "69b89ddce89cc944a67d503ed568a083c36893d1695e134337d37718bdbad320",
+   "guid": "d4a3dfa7a9d83b3a1abeb75e5d93bd57"
+  },
+  "Materials/M_Thomas_Trousers_Cargo.mat": {
+   "sha256": "81f6c15656fde70dd3e29cb5cd7868e2a7efb79e8413e0d6a33bc72099461f8e",
+   "guid": "db431c2ea2e7a0654acd06789fa1879c"
+  },
+  "Materials/M_Thomas_Tshirt_Gray.mat": {
+   "sha256": "9896a00637cfd1768b9cabfabfa4827ebc35d7ce4df24f9bbb1557de80622347",
+   "guid": "6c7269527a5bcf004a599e04856f088e"
+  },
+  "Materials/M_Thomas_Underwear_Boxers.mat": {
+   "sha256": "cd458896b0d4cd21a264bfcf0269b7b2952948ae303e991227f3af128352bc65",
+   "guid": "c7a3a1e12e54b3a99a7e86a076804b0d"
+  },
+  "Materials/M_Thomas_Waist_Pack.mat": {
+   "sha256": "76690a376ea027f0db9434aeee5154639a6890d28208e5fbfd300ef57b5348c3",
+   "guid": "eb0c1245e1576d03387e98dd104cc3f6"
+  },
+  "Metadata/Animations.json": {
+   "sha256": "895fe4e6b29519eb357b1fc1a30a71cc4fe6a1ccb01d1db6e585a785c6068067",
+   "guid": "a55c48d825c95d000a3badebafb50fb0"
+  },
+  "Metadata/CharacterFoundation.json": {
+   "sha256": "2fb31e46446787a664ef2bf3a59cf2110427fdef904fd67657ae58bd09f29e17",
+   "guid": "d45e575df3b5afbdeb2d71bbdd51f10a"
+  },
+  "Metadata/ClothingCatalog.json": {
+   "sha256": "d78f8539293e5eaba3f87503ecdbd4e4c70d822342e84220bf9b95d41bfd7135",
+   "guid": "bc1e5f0ab8ece6c059b32476c8394eee"
+  },
+  "Metadata/OutfitPresets.json": {
+   "sha256": "0004d3137b71826afb65f3532b061da11e7066d96d8c7d00ce0e8321b8b17c2d",
+   "guid": "22cc011ed1c507b95b64c9de930de272"
+  },
+  "Models/Thomas_Modular.fbx": {
+   "sha256": "123ddf29ba04448a2b6ec9ca92404417677423fd3d882629920f01389e7f9fb9",
+   "guid": "4fe39948ed607575687d169ae5da2e3f"
+  },
+  "Prefabs/Thomas.prefab": {
+   "sha256": "c1b51e8553794f470c6c1e3c4d73f779508cff510ab9245d7c68341b2f301582",
+   "guid": "2249da50a167d6ed58cbc65b523276ab"
+  },
+  "Textures/Accessories/T_Thomas_Backpack_Small.png": {
+   "sha256": "8d4ab41a77aefc6085aed29f74ea7b9bbf3fc062226b11f134f21b3718269623",
+   "guid": "7ec6cf65079597404b6aa1db393ecdcc"
+  },
+  "Textures/Accessories/T_Thomas_Bag_Crossbody.png": {
+   "sha256": "bd1f9744bd64a7317f6a9c8410f4d9af2f3c0d11a9c2f2525e0339d169bc84f8",
+   "guid": "bb532f97c215e87bfac6bcfde3cc024f"
+  },
+  "Textures/Accessories/T_Thomas_Beanie_Dark.png": {
+   "sha256": "1cc33b73adb66e66af08a410c7b25ff05934acdf700884ba4fd60feb260bfb04",
+   "guid": "ce0679c13655559d2b0fb7d5fd688cfa"
+  },
+  "Textures/Accessories/T_Thomas_Belt_Leather.png": {
+   "sha256": "439652455b628c9dcc67b46fb6572d9ccdc2efe80519c3e773c6471a970d46bd",
+   "guid": "ac30ff80bf1b27b77862809f709bd121"
+  },
+  "Textures/Accessories/T_Thomas_Gloves_Work.png": {
+   "sha256": "2f981c691893745d2b347d5ab2a9b4b1160234ca6bfa07bed58e8bcba5182396",
+   "guid": "dd90c02ee018f1c0492ab94b100e1bb4"
+  },
+  "Textures/Accessories/T_Thomas_Waist_Pack.png": {
+   "sha256": "24fb1d59d010282d922f39548c85516fae8cf93aa8985ba8bd340225d9548d8a",
+   "guid": "b4a4179ca95b6993ebb3470595861049"
+  },
+  "Textures/Body/T_Thomas_Body.png": {
+   "sha256": "c7112138d286b0125f7c1fcf04052abf2912fbac15250ddbe95b6de17fc45132",
+   "guid": "551e3b8e649c3fb03acf19ad47c02e37"
+  },
+  "Textures/Clothing/T_Thomas_Boots_Leather.png": {
+   "sha256": "c2e2518d05986906397b3bc565ad4b40f01d439f8613047611391a5d31e01d67",
+   "guid": "b2bf814c440bd1052b5437db06037222"
+  },
+  "Textures/Clothing/T_Thomas_Jacket_Brown.png": {
+   "sha256": "d976856f28d102f5f2195d7698f86251d1cbdb4bcf3dfddeb456051142a25632",
+   "guid": "ca655e1244d57cc9bb7ccbbbcd44300a"
+  },
+  "Textures/Clothing/T_Thomas_Jacket_Olive.png": {
+   "sha256": "1c4153b4c74190b94bd81dd5171b4365882a109d5970a7968292e3c61b431a0c",
+   "guid": "646385ba41373dd0a8eed005335629ae"
+  },
+  "Textures/Clothing/T_Thomas_LongSleeve_Dark.png": {
+   "sha256": "cef04f4029279099de6e3641683d4f26a55c2099b3a5523db1805ea79227d09b",
+   "guid": "124921084ec1fc6198fdf89263c9d405"
+  },
+  "Textures/Clothing/T_Thomas_Pajama_Trousers.png": {
+   "sha256": "81dc2fb35c3f744fa8526a3770d174ad329c738e4fdb981d001b27bc66b776d8",
+   "guid": "289bae447c5acaa2c864a8d7769ca114"
+  },
+  "Textures/Clothing/T_Thomas_Shorts_Dark.png": {
+   "sha256": "ac5f593ef755ce656af35c7fef76c9fe820c2b8c0a84941851e31baff93e55e3",
+   "guid": "f6e4d20503b50ef16a2c3703eb465b7a"
+  },
+  "Textures/Clothing/T_Thomas_Slippers_Indoor.png": {
+   "sha256": "5de43e216ab551acc340c33b9d56054d7866056276c44df5595d9f1784907c1c",
+   "guid": "11811dd9049e5f08a89693e276865a22"
+  },
+  "Textures/Clothing/T_Thomas_Sneakers_Worn.png": {
+   "sha256": "d635792de96021f72ec7c1cb9adac26c56a71336fb06bf4c144f6fa1dcbdd2ff",
+   "guid": "2bde1a73fedb1381a92f1adf9db5e44f"
+  },
+  "Textures/Clothing/T_Thomas_Sweatpants_Gray.png": {
+   "sha256": "85180ce5ea59599b3f461104bbbd67ff85b5e5f4d2dec91a1fae7c8458fecdb9",
+   "guid": "f94fabcc226f1f954ace03ba84af62d2"
+  },
+  "Textures/Clothing/T_Thomas_TankTop_White.png": {
+   "sha256": "f3a331ad550d80fd37433bb6401ddaa1b11b64d9710f21b66c951d9b99171800",
+   "guid": "f7de3263f7d45b0e18ecacccaa99426d"
+  },
+  "Textures/Clothing/T_Thomas_Trousers_Cargo.png": {
+   "sha256": "2fdc77a9ee344c474dd49f19147bde44af138eb8c99a20fd96dafc30b2a07aab",
+   "guid": "40ed54ff62aa1d5bb96c7ff2603ecedd"
+  },
+  "Textures/Clothing/T_Thomas_Tshirt_Gray.png": {
+   "sha256": "f0dd399b67538e8beb1d6d2248bde549197ce1d439b52c547e4ca2d7b8cbf064",
+   "guid": "143b88c0c68a0343fa37265a6104c2f1"
+  },
+  "Textures/Clothing/T_Thomas_Underwear_Boxers.png": {
+   "sha256": "12b74e870b9cec5713fb57970f4591d87d3cecf8338f5f433613179a6a08da0f",
+   "guid": "90ae776536b55b7e1b5baf158236bac2"
+  },
+  "Textures/Head/T_Thomas_Hair.png": {
+   "sha256": "30d3a696c6ad04f0abbdd8e0bab2ede4779aab3898cea40a19b9063c38c67c38",
+   "guid": "0105ed2d46f6b67e6b688b85b9be4cac"
+  },
+  "Textures/Head/T_Thomas_Head.png": {
+   "sha256": "d9f052877f03eb65aa5c192616c788439ac73170798cd2734e4b9a0d4ebffe4d",
+   "guid": "8ee15c19c48f98f2cbf45de96a7f3947"
+  }
+ }
+}

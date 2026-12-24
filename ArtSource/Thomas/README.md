@@ -5,18 +5,62 @@ Aqui fica o personagem editável. A Unity não importa esta pasta; o que o jogo 
 | Item | Conteúdo |
 |---|---|
 | `Thomas.blend` | Personagem, 19 roupas, 32 animações e texturas |
-| `Scripts/` | Exportação, testes e regras das roupas |
+| `Metadata/` | O que existe e como se comporta: peças, conjuntos, animações, limites |
+| `Scripts/` | Exportação, validação, testes e instalação |
 | `Guia.md` | Como criar roupa, cabelo, animação ou expressão |
+| `CHANGELOG.md` | O que mudou, o que foi testado e o que ainda falta |
 | `.build/` | Exportações e projeto de teste. Temporário, fora do git; pode ser apagado |
 
 ## Depois de mudar o personagem
 1. Salve o `Thomas.blend`.
 2. Na raiz do projeto, rode `bash ArtSource/Thomas/Scripts/make_unity.sh`.
 
-Ele exporta, testa em um projeto Unity separado e, se tudo passar, atualiza `Assets/Thomas`. Se algo falhar, o jogo não é alterado. Com `so-testar`, ele só testa.
+Ele confere, exporta, compara os FBX com o `.blend`, testa em um projeto Unity separado e, se tudo passar, atualiza `Assets/Thomas`. Se algo falhar, o jogo fica como estava.
 
-A primeira vez demora mais e ocupa cerca de 1,3 GB em `.build`. Precisa do Blender 5.3 e da versão da Unity usada no projeto.
+| Opção | Efeito |
+|---|---|
+| `so-testar` | Faz tudo, menos mudar o jogo |
+| `so-exportar` | Para depois de validar os FBX; não abre a Unity |
+| `so-unity` | Repete o teste com a última exportação validada |
+| `-j N` | Blenders ao mesmo tempo. Padrão: 1 com menos de 12 GB de RAM; até 4 nos outros |
+| `--sequencial` | Um de cada vez |
+| `--pouca-memoria` | Um de cada vez, animações em grupos pequenos, espera haver memória livre |
+| `--recursos` | Mostra tempo e memória de cada etapa |
+| `--aceitar-conflitos` | Substitui arquivos gerados que foram editados à mão |
+| `--limpar` | Apaga `.build` no fim; a próxima vez demora mais |
+
+**Códigos de saída:** 0 certo, 1 programa falhou, 2 validação crítica, 3 conflito, 4 teste da Unity, 5 instalação desfeita, 130 interrompido.
+
+A primeira vez demora mais e ocupa cerca de 1,5 GB em `.build`. Precisa do Blender 5.3, do Python 3 e da versão da Unity usada no projeto.
 
 **No Blender:** o painel **Thomas** fica na barra lateral (tecla N). Se não aparecer, abra a aba Scripting, escolha o texto `Painel_Thomas` e clique em Executar.
+
+## Metadados
+
+Cada assunto tem um só arquivo de origem. Os de `Assets/Thomas/Metadata` são gerados; não edite.
+
+| Origem (`Metadata/`) | Assunto | Gera para o jogo |
+|---|---|---|
+| `garments.json` | Slots, peças, regras e capacidades | `ClothingCatalog.json` |
+| `outfits.json` | Conjuntos | `OutfitPresets.json` |
+| `animations.json` | Animações e canais exportados | `Animations.json` |
+| `character.json` | Partes da base, materiais, regiões, encaixes, mapa Humanoid | `CharacterFoundation.json` |
+| `skeleton_lock.json` | Ossos travados | só a hierarquia, em `CharacterFoundation.json` |
+| `validation.json` | Limites da validação e seus motivos | não vai |
+| `schema.json` | Formato dos arquivos acima | não vai |
+
+| Em `Assets/Thomas/Metadata` | Quem usa |
+|---|---|
+| `ClothingCatalog.json`, `OutfitPresets.json` | O jogo rodando (`ThomasOutfit`) |
+| `Animations.json`, `CharacterFoundation.json` | O editor da Unity: importação e montagem do prefab |
+| `Manifest.json` | A instalação: lista, SHA-256 e GUID de cada arquivo gerado |
+
+Todos levam `schemaVersion` (formato) e `buildId` (de qual exportação vieram). Arquivos de exportações diferentes são recusados na instalação, na montagem do prefab e no jogo.
+
+## O que a instalação pode mudar
+
+Só estes arquivos de `Assets/Thomas`: `Models/Thomas_Modular.fbx`, `Animations/*.fbx`, `Animations/Thomas_Animator.controller`, `Textures/*/T_Thomas_*.png`, `Materials/M_Thomas_*.mat`, `Prefabs/Thomas.prefab` e `Metadata/*.json`. Scripts, cenas e qualquer outro arquivo ficam intocados.
+
+Se um deles foi editado à mão, a instalação para e diz qual (código 3). Mudanças permanentes no prefab ou no Animator vão em `ThomasBuilder.cs`, ou em um Prefab Variant fora da lista.
 
 Visão geral do jogo: `docs/Personagem_Camera_Roupas.md`.

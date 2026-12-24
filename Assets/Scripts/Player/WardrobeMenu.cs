@@ -20,13 +20,6 @@ public class WardrobeMenu : MonoBehaviour
         public Action<int> change;
     }
 
-    static readonly (string slot, string label)[] Slots =
-    {
-        ("Headwear", "Cabeça"), ("Outerwear", "Casaco"), ("UpperBody", "Camisa"),
-        ("LowerBody", "Calça"), ("Footwear", "Calçado"), ("Hands", "Mãos"),
-        ("Waist", "Cintura"), ("Back", "Costas"), ("Underwear", "Cueca")
-    };
-
     public Canvas Canvas { get; private set; }
 
     private ThirdPersonView view;
@@ -112,8 +105,9 @@ public class WardrobeMenu : MonoBehaviour
             }
         });
 
-        foreach (var (slot, label) in Slots)
+        foreach (var info in outfit.Slots)
         {
+            string slot = info.id;
             var options = outfit.Items.Where(i => i.slot == slot).ToList();
             if (options.Count == 0)
                 continue;
@@ -122,7 +116,7 @@ public class WardrobeMenu : MonoBehaviour
 
             rows.Add(new Row
             {
-                label = label,
+                label = info.displayName,
                 value = () => Current() < 0 ? "Nada" : options[Current()].displayName,
                 change = step =>
                 {
@@ -134,11 +128,11 @@ public class WardrobeMenu : MonoBehaviour
             });
         }
 
-        if (outfit.IsEquipped("Jacket_Olive"))
-        {
+        if (outfit.CanZip)
             rows.Add(new Row { label = "Zíper", value = () => outfit.jacketZipped ? "Fechado" : "Aberto", change = _ => outfit.SetZipped(!outfit.jacketZipped) });
+
+        if (outfit.CanHood)
             rows.Add(new Row { label = "Capuz", value = () => outfit.jacketHoodUp ? "Levantado" : "Abaixado", change = _ => outfit.SetHood(!outfit.jacketHoodUp) });
-        }
     }
 
     static int Wrap(int i, int count) => (i % count + count) % count;
@@ -146,8 +140,8 @@ public class WardrobeMenu : MonoBehaviour
     bool IsWearing(ThomasOutfit.Preset p) =>
         outfit.Equipped.Count == p.items.Length &&
         p.items.All(outfit.IsEquipped) &&
-        (!outfit.IsEquipped("Jacket_Olive") ||
-         outfit.jacketZipped == p.jacketZipped && outfit.jacketHoodUp == p.jacketHoodUp);
+        (!outfit.CanZip || outfit.jacketZipped == p.jacketZipped) &&
+        (!outfit.CanHood || outfit.jacketHoodUp == p.jacketHoodUp);
 
     // ========================================
     // SCREEN

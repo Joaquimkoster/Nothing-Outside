@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "slots": [
+    {"id": "Underwear", "displayName": "Cueca", "layer": 1, "menuOrder": 9, "textureFolder": "Clothing"},
+    {"id": "LowerBody", "displayName": "Calça", "layer": 2, "menuOrder": 4, "textureFolder": "Clothing"},
+    {"id": "UpperBody", "displayName": "Camisa", "layer": 3, "menuOrder": 3, "textureFolder": "Clothing", "fitSurface": "No_Jacket"},
+    {"id": "Footwear", "displayName": "Calçado", "layer": 4, "menuOrder": 5, "textureFolder": "Clothing"},
+    {"id": "Waist", "displayName": "Cintura", "layer": 5, "menuOrder": 7, "textureFolder": "Accessories"},
+    {"id": "Outerwear", "displayName": "Casaco", "layer": 6, "menuOrder": 2, "textureFolder": "Clothing", "fitSurface": "Jacket"},
+    {"id": "Hands", "displayName": "Mãos", "layer": 7, "menuOrder": 6, "textureFolder": "Accessories"},
+    {"id": "Back", "displayName": "Costas", "layer": 8, "menuOrder": 8, "textureFolder": "Accessories"},
+    {"id": "Headwear", "displayName": "Cabeça", "layer": 9, "menuOrder": 1, "textureFolder": "Accessories", "onHead": true}
+  ],
+  "garments": [
+    {
+      "id": "Backpack_Small",
+      "displayName": "Mochila",
+      "mesh": "Thomas_Backpack_Small",
+      "material": "M_Thomas_Backpack_Small",
+      "category": "bag",
+      "slot": "Back",
+      "shapeKeys": ["No_Jacket", "Tank_Top", "Hood_Down", "Hood_Up", "Bare"],
+      "capabilities": {"adaptiveFit": {"shapes": ["No_Jacket", "Tank_Top", "Hood_Down", "Hood_Up", "Bare"], "fallback": {"Bare": "No_Jacket"}}}
+    },
+    {
+      "id": "Beanie_Dark",
+      "displayName": "Gorro escuro",
+      "mesh": "Thomas_Beanie_Dark",
+      "material": "M_Thomas_Beanie_Dark",
+      "category": "hat",
+      "slot": "Headwear",
+      "capabilities": {"hairCompression": ["always"]}
+    },
+    {
+      "id": "Belt_Leather",
+      "displayName": "Cinto de couro",
+      "mesh": "Thomas_Belt_Leather",
+      "material": "M_Thomas_Belt_Leather",
+      "category": "belt",
+      "slot": "Waist",
+      "compatibility": {"requiresSlots": ["LowerBody"]}
+    },
+    {
+      "id": "Boots_Leather",
+      "displayName": "Botas de couro marrom",
+      "mesh": "Thomas_Boots_Leather",
+      "material": "M_Thomas_Boots_Leather",
+      "category": "shoes",
+      "slot": "Footwear",
+      "hides": [
+        {"target": "body", "regions": ["Feet_Slipper", "Feet_Shoe", "Feet_Boot"]},
+        {"target": "slot:LowerBody", "regions": ["Cuff"]}
+      ]
+    },
+    {
+      "id": "Gloves_Work",
+      "displayName": "Luvas de trabalho marrons",
+      "mesh": "Thomas_Gloves_Work",
+      "material": "M_Thomas_Gloves_Work",
+      "category": "gloves",
+      "slot": "Hands",
+      "hides": [{"target": "body", "regions": ["Hands_Glove"]}]
+    },
+    {
+      "id": "Jacket_Brown",
+      "displayName": "Jaqueta marrom-escura",
+      "mesh": "Thomas_Jacket_Brown",
+      "material": "M_Thomas_Jacket_Brown",
+      "category": "jacket",
+      "slot": "Outerwear",
+      "hides": [
+        {"target": "body", "regions": ["Torso_Tank", "Torso_Shirt", "Arms_LongSleeve", "Torso_Tank_Back", "Torso_Shirt_Back"]},
+        {"target": "slot:UpperBody", "regions": ["Front", "Core"]},
+        {"target": "slot:LowerBody", "regions": ["Waist"]}
+      ]
+    },
+    {
+      "id": "Jacket_Olive",
+      "displayName": "Jaqueta verde-oliva",
+      "mesh": "Thomas_Jacket_Olive",
+      "material": "M_Thomas_Jacket_Olive",
+      "category": "jacket",
+      "slot": "Outerwear",
+      "shapeKeys": ["Jacket_Open"],
+      "variants": [
+        {"mesh": "Thomas_Jacket_Olive_HoodDown", "when": "hood.down"},
+        {"mesh": "Thomas_Jacket_Olive_HoodUp", "when": "hood.up"}
+      ],
+      "hides": [
+        {
+          "target": "body",
+          "regions": ["Torso_Tank", "Torso_Shirt", "Arms_LongSleeve", "Torso_Tank_Back", "Torso_Shirt_Back"],
+          "when": "zipper.closed"
+        },
+        {"target": "slot:UpperBody", "regions": ["Front", "Core"], "when": "zipper.closed"},
+        {"target": "slot:LowerBody", "regions": ["Waist"], "when": "zipper.closed"},
+        {"target": "body", "regions": ["Arms_LongSleeve", "Torso_Tank_Back", "Torso_Shirt_Back"], "when": "zipper.open"},
+        {"target": "slot:UpperBody", "regions": ["Core"], "when": "zipper.open"},
+        {"target": "slot:LowerBody", "regions": ["Waist"], "when": "zipper.open"}
+      ],
+      "capabilities": {
+        "zipper": {"shapeKey": "Jacket_Open", "default": "closed"},
+        "hood": {"default": "down"},
+        "hairCompression": ["hood.up"],
+        "fitSurface": {"default": "Hood_Down", "states": {"hood.up": "Hood_Up"}}
+      }
+    },
+    {
+      "id": "LongSleeve_Dark",
+      "displayName": "Camisa manga longa escura",
+      "mesh": "Thomas_LongSleeve_Dark",
+      "material": "M_Thomas_LongSleeve_Dark",
+      "category": "top",
+      "slot": "UpperBody",
+      "regions": ["Edge", "Front", "Core"],
+      "hides": [
+        {"target": "body", "regions": ["Torso_Tank", "Torso_Shirt", "Arms_LongSleeve", "Torso_Tank_Back", "Torso_Shirt_Back"]},
+        {"target": "slot:LowerBody", "regions": ["Waist"]},
+        {"target": "category:belt", "regions": ["*"]}
+      ]
+    },
+    {
+      "id": "Pajama_Trousers",
+      "displayName": "Calça de pijama",
+      "mesh": "Thomas_Pajama_Trousers",
+      "material": "M_Thomas_Pajama_Trousers",
+      "category": "bottom",
+      "slot": "LowerBody",
+      "regions": ["Leg", "Waist", "Cuff"],
+      "hides": [
+        {"target": "body", "regions": ["Pelvis_Underwear", "Legs_Shorts", "Legs_Long"]},
+        {"target": "slot:Underwear", "regions": ["*"]}
+      ]
+    },
+    {
+      "id": "Shorts_Dark",
+      "displayName": "Bermuda escura",
+      "mesh": "Thomas_Shorts_Dark",
+      "material": "M_Thomas_Shorts_Dark",
+      "category": "bottom",
+      "slot": "LowerBody",
+      "regions": ["Leg", "Waist", "Cuff"],
+      "hides": [
+        {"target": "body", "regions": ["Pelvis_Underwear", "Legs_Shorts"]},
+        {"target": "slot:Underwear", "regions": ["*"]}
+      ]
+    },
+    {
+      "id": "Slippers_Indoor",
+      "displayName": "Chinelo de casa",
+      "mesh": "Thomas_Slippers_Indoor",
+      "material": "M_Thomas_Slippers_Indoor",
+      "category": "shoes",
+      "slot": "Footwear",
+      "hides": [{"target": "body", "regions": ["Feet_Slipper"]}]
+    },
+    {
+      "id": "Sneakers_Worn",
+      "displayName": "Tênis gasto",
+      "mesh": "Thomas_Sneakers_Worn",
+      "material": "M_Thomas_Sneakers_Worn",
+      "category": "shoes",
+      "slot": "Footwear",
+      "hides": [{"target": "body", "regions": ["Feet_Slipper", "Feet_Shoe"]}]
+    },
+    {
+      "id": "Sweatpants_Gray",
+      "displayName": "Calça moletom cinza",
+      "mesh": "Thomas_Sweatpants_Gray",
+      "material": "M_Thomas_Sweatpants_Gray",
+      "category": "bottom",
+      "slot": "LowerBody",
+      "regions": ["Leg", "Waist", "Cuff"],
+      "hides": [
+        {"target": "body", "regions": ["Pelvis_Underwear", "Legs_Shorts", "Legs_Long"]},
+        {"target": "slot:Underwear", "regions": ["*"]}
+      ]
+    },
+    {
+      "id": "TankTop_White",
+      "displayName": "Regata branca",
+      "mesh": "Thomas_TankTop_White",
+      "material": "M_Thomas_TankTop_White",
+      "category": "top",
+      "slot": "UpperBody",
+      "regions": ["Edge", "Front", "Core"],
+      "hides": [
+        {"target": "body", "regions": ["Torso_Tank", "Torso_Tank_Back"]},
+        {"target": "slot:LowerBody", "regions": ["Waist"]},
+        {"target": "category:belt", "regions": ["*"]}
+      ],
+      "capabilities": {"fitSurface": {"default": "Tank_Top"}}
+    },
+    {
+      "id": "Trousers_Cargo",
+      "displayName": "Calça cargo escura",
+      "mesh": "Thomas_Trousers_Cargo",
+      "material": "M_Thomas_Trousers_Cargo",
+      "category": "bottom",
+      "slot": "LowerBody",
+      "regions": ["Leg", "Waist", "Cuff"],
+      "hides": [
+        {"target": "body", "regions": ["Pelvis_Underwear", "Legs_Shorts", "Legs_Long"]},
+        {"target": "slot:Underwear", "regions": ["*"]}
+      ]
+    },
+    {
+      "id": "Tshirt_Gray",
+      "displayName": "Camiseta cinza",
+      "mesh": "Thomas_Tshirt_Gray",
+      "material": "M_Thomas_Tshirt_Gray",
+      "category": "top",
+      "slot": "UpperBody",
+      "regions": ["Edge", "Front", "Core"],
+      "hides": [
+        {"target": "body", "regions": ["Torso_Tank", "Torso_Shirt", "Torso_Tank_Back", "Torso_Shirt_Back"]},
+        {"target": "slot:LowerBody", "regions": ["Waist"]},
+        {"target": "category:belt", "regions": ["*"]}
+      ]
+    },
+    {
+      "id": "Underwear_Boxers",
+      "displayName": "Cueca boxer cinza-escura",
+      "mesh": "Thomas_Underwear_Boxers",
+      "material": "M_Thomas_Underwear_Boxers",
+      "category": "underwear",
+      "slot": "Underwear",
+      "hides": [{"target": "body", "regions": ["Pelvis_Underwear"]}]
+    },
+    {
+      "id": "Bag_Crossbody",
+      "displayName": "Bolsa transversal",
+      "mesh": "Thomas_Bag_Crossbody",
+      "material": "M_Thomas_Bag_Crossbody",
+      "category": "bag",
+      "slot": "Back",
+      "shapeKeys": ["No_Jacket", "Tank_Top", "Hood_Down", "Hood_Up", "Bare"],
+      "capabilities": {"adaptiveFit": {"shapes": ["No_Jacket", "Tank_Top", "Hood_Down", "Hood_Up", "Bare"], "fallback": {"Bare": "No_Jacket"}}}
+    },
+    {
+      "id": "Waist_Pack",
+      "displayName": "Pochete",
+      "mesh": "Thomas_Waist_Pack",
+      "material": "M_Thomas_Waist_Pack",
+      "category": "bag",
+      "slot": "Waist",
+      "shapeKeys": ["No_Jacket", "Tank_Top", "Bare"],
+      "capabilities": {"adaptiveFit": {"shapes": ["No_Jacket", "Tank_Top", "Bare"], "fallback": {"Bare": "No_Jacket"}}}
+    }
+  ]
+}

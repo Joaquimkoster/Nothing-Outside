@@ -14,12 +14,18 @@ public static class ThomasBuilder
     [MenuItem("Thomas/Montar prefab")]
     public static void Build()
     {
-        var mats = Materials(); var ctl = Controller();
+        var f = JsonUtility.FromJson<Foundation>(File.ReadAllText(R + "Metadata/CharacterFoundation.json")); var c = JsonUtility.FromJson<Catalog>(File.ReadAllText(R + "Metadata/ClothingCatalog.json"));
+        if (f.schemaVersion != ThomasOutfit.SchemaVersion || f.buildId != c.buildId) throw new Exception("Thomas: metadados de exportacoes diferentes; rode make_unity.sh");
+        var mats = Materials(f.materials.Concat(c.items.Select(i => new MaterialInfo { name = i.material, texture = i.texture }))); var ctl = Controller();
+        // qual material cada malha usa: vem do catalogo, nao do nome
+        var use = f.baseParts.ToDictionary(p => p.mesh, p => p.material);
+        foreach (var i in c.items) { use[i.meshName] = i.material; foreach (var v in i.variants) use[v.mesh] = i.material; }
         var model = AssetDatabase.LoadAssetAtPath<GameObject>(R + "Models/Thomas_Modular.fbx");
         var go = (GameObject)PrefabUtility.InstantiatePrefab(model); go.name = "Thomas";
         foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>(true))
         {
-            r.sharedMaterial = mats[MaterialOf(r.name, mats)]; r.quality = SkinQuality.Bone4;
+            if (!use.TryGetValue(r.name, out var mat)) throw new Exception("Thomas: malha sem registro nos metadados: " + r.name);
+            r.sharedMaterial = mats[mat]; r.quality = SkinQuality.Bone4;
             r.localBounds = new Bounds(r.localBounds.center, Vector3.one * 2.5f);   // nao some da camera em primeira pessoa
         }
         var a = go.GetComponent<Animator>(); if (a == null) a = go.AddComponent<Animator>();
@@ -33,28 +39,25 @@ public static class ThomasBuilder
         AssetDatabase.SaveAssets(); Debug.Log("Thomas: prefab pronto em " + R + "Prefabs/Thomas.prefab");
     }
 
-    // material proprio, se existir; senao o compartilhado da parte
-    static string MaterialOf(string mesh, Dictionary<string, Material> mats)
-    {
-        string n = mesh.Substring(7); if (mats.ContainsKey(n)) return n;
-        if (n.StartsWith("Jacket_Olive")) return "Jacket_Olive";
-        if (n.StartsWith("Hair") || n.StartsWith("Beard") || n.StartsWith("Eyebrows")) return "Hair";
-        return n.StartsWith("Eyes") ? "Head" : n;
-    }
+    [Serializable] class Foundation { public int schemaVersion; public string buildId; public Part[] baseParts; public MaterialInfo[] materials; }
+    [Serializable] class Part { public string mesh, material; }
+    [Serializable] class MaterialInfo { public string name, texture; public bool alphaClip; }
+    [Serializable] class Catalog { public string buildId; public ThomasOutfit.Item[] items; }
 
-    static Dictionary<string, Material> Materials()
+    static Dictionary<string, Material> Materials(IEnumerable<MaterialInfo> list)
     {
         Directory.CreateDirectory(R + "Materials"); var d = new Dictionary<string, Material>(); var sh = Shader.Find("Universal Render Pipeline/Lit");
-        foreach (var g in AssetDatabase.FindAssets("t:Texture2D", new[] { R + "Textures" }))
+        foreach (var i in list)
         {
-            string p = AssetDatabase.GUIDToAssetPath(g), n = Path.GetFileNameWithoutExtension(p).Replace("T_Thomas_", ""), mp = R + "Materials/M_Thomas_" + n + ".mat";
+            string mp = R + "Materials/" + i.name + ".mat"; var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(R + i.texture);
+            if (tex == null) throw new Exception("Thomas: textura ausente: " + i.texture);
             var m = AssetDatabase.LoadAssetAtPath<Material>(mp);
             if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, mp); }
-            m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(p)); m.SetColor("_BaseColor", Color.white); m.SetFloat("_Smoothness", 0); m.SetFloat("_Metallic", 0);
+            m.SetTexture("_BaseMap", tex); m.SetColor("_BaseColor", Color.white); m.SetFloat("_Smoothness", 0); m.SetFloat("_Metallic", 0);
             m.SetFloat("_SpecularHighlights", 0); m.EnableKeyword("_SPECULARHIGHLIGHTS_OFF"); m.SetFloat("_EnvironmentReflections", 0); m.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
-            if (n.StartsWith("Hair") || n.StartsWith("Beard") || n.StartsWith("Eyebrows"))   // recorte por alfa, sem transparencia
+            if (i.alphaClip)   // recorte por alfa, sem transparencia
             { m.SetFloat("_AlphaClip", 1); m.SetFloat("_Cutoff", .5f); m.EnableKeyword("_ALPHATEST_ON"); m.SetOverrideTag("RenderType", "TransparentCutout"); m.renderQueue = 2450; }
-            EditorUtility.SetDirty(m); d[n] = m;
+            EditorUtility.SetDirty(m); d[i.name] = m;
         }
         return d;
     }

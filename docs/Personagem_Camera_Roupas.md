@@ -1,6 +1,6 @@
 # Nothing Outside: personagem, animações, câmera e roupas
 
-Documento de passagem para outra pessoa ou IA. Descreve o que existe no projeto em 23/12/2026, como funciona e o que ainda falta.
+Documento de passagem para outra pessoa ou IA. Descreve o que existe no projeto em 24/12/2026, como funciona e o que ainda falta.
 
 - **Motor:** Unity 6000.7.1f1, URP 17.7.0, Input System 6.7.0 (só o sistema novo; a API `Input` antiga não funciona).
 - **Jogo:** terror psicológico e sobrevivência em primeira pessoa, visual low-poly PSX/PS2.
@@ -32,9 +32,11 @@ Assets/
     Animations/*.fbx                32 animações, uma por arquivo
     Animations/Thomas_Animator.controller
     Materials/, Textures/           um par por peça
-    Metadata/ClothingCatalog.json   itens, slots e o que cada roupa esconde
+    Metadata/ClothingCatalog.json   itens, slots, capacidades e o que cada roupa esconde
     Metadata/OutfitPresets.json     os 5 conjuntos
-    Metadata/Animations.json        duração e loop
+    Metadata/Animations.json        duração, loop e canais
+    Metadata/CharacterFoundation.json  partes da base, materiais, ossos e encaixes
+    Metadata/Manifest.json          lista e SHA-256 dos arquivos gerados
     Scripts/ThomasOutfit.cs         sistema de roupas
     Scripts/ThomasMoveDirection.cs  direção do movimento e queda para o Animator
     Scripts/Editor/ThomasImport.cs  configura a importação sozinho
@@ -80,7 +82,7 @@ As teclas são lidas direto de `Keyboard.current` e `Mouse.current`. O arquivo `
 - `hideHead` está **desligado** na cena. Ligado, ele encolhe o osso `Head` a cada `LateUpdate`, e a cabeça some também na sombra.
 
 ### Ajustes de primeira pessoa feitos pelo `ThirdPersonView`
-- **Rosto:** com `hideFaceInFirstPerson`, cabeça, olhos, cabelo, barba, gorro e capuz levantado ficam em `ShadowsOnly`: não aparecem na câmera, mas a sombra continua inteira.
+- **Rosto:** com `hideFaceInFirstPerson`, cabeça, olhos, cabelo, barba, peças do slot Headwear e capuz levantado (`outfit.IsHeadMesh`) ficam em `ShadowsOnly`: não aparecem na câmera, mas a sombra continua inteira.
 - **Gola:** quando o corpo se inclina, o Thomas recua só o necessário para o pescoço ficar `neckDistance` (0,36 m) atrás da câmera. Por isso o Z local dele varia durante o jogo e volta a -0,18 parado.
 
 ### Terceira pessoa (`ThirdPersonView`)
@@ -142,7 +144,9 @@ Um item por slot: vestir tira o anterior do mesmo slot.
    - Mochila, bolsa e pochete: uma forma de ajuste conforme a roupa de baixo (`Hood_Up`, `Hood_Down`, `No_Jacket`, `Tank_Top`, `Bare`).
 5. Dispara o evento `Changed`.
 
-**Jaqueta oliva:** um item com 4 estados (zíper e capuz). O capuz são duas malhas, `_HoodDown` e `_HoodUp`, e só uma aparece. Regras com `state` `open` ou `closed` valem só com o zíper naquele estado.
+**Jaqueta oliva:** um item com 4 estados (zíper e capuz). O capuz são duas malhas, `_HoodDown` e `_HoodUp`, e só uma aparece.
+
+**Nada disso está escrito no código por nome de peça.** O catálogo diz o que cada uma sabe fazer: `supportsZipper`, `supportsHood`, `variants`, `compressesHairWhen`, `fitShapes`, `fitSurface`. O campo `when` limita uma regra a um estado: `zipper.open`, `zipper.closed`, `hood.up` ou `hood.down`.
 
 ### API
 ```csharp
@@ -153,10 +157,12 @@ outfit.Unequip("Back");            // id do item ou nome do slot
 outfit.SetZipped(false);
 outfit.SetHood(true);
 bool on = outfit.IsEquipped("Beanie_Dark");
+bool zip = outfit.CanZip;          // alguma peça vestida tem zíper; CanHood para capuz
 var data = outfit.Save();          // serializável com JsonUtility
 outfit.Restore(data);
 outfit.Changed += AtualizarTela;
-foreach (var item in outfit.Items) { /* id, displayName, slot */ }
+foreach (var item in outfit.Items) { /* id, displayName, slot, capabilities */ }
+foreach (var slot in outfit.Slots) { /* id, displayName, na ordem do menu */ }
 ```
 
 ### Detalhes importantes
@@ -169,8 +175,8 @@ foreach (var item in outfit.Items) { /* id, displayName, slot */ }
 
 ### O menu (`WardrobeMenu`)
 - Monta a tela por código (uGUI) no `Start`; não há Canvas na cena.
-- Linhas: Conjunto, 9 slots e, com a jaqueta oliva, Zíper e Capuz. "Personalizado" aparece quando a roupa não bate com nenhum conjunto.
-- Os itens vêm do catálogo. Uma roupa nova em um slot existente aparece sozinha.
+- Linhas: Conjunto, um slot por linha e, se alguma peça vestida tiver, Zíper e Capuz. "Personalizado" aparece quando a roupa não bate com nenhum conjunto.
+- Slots, nomes, ordem e itens vêm do catálogo. Uma roupa nova aparece sozinha.
 - É provisório: todas as roupas estão sempre liberadas e a escolha **não é salva** ao sair.
 
 ## 7. Personagem
@@ -222,15 +228,15 @@ foreach (var item in outfit.Items) { /* id, displayName, slot */ }
 
 `Assets/Thomas` é gerado a partir de `ArtSource/Thomas`, neste repositório. A Unity não importa essa pasta.
 
-1. O modelo é editado em `ArtSource/Thomas/Thomas.blend`.
-2. `bash ArtSource/Thomas/Scripts/make_unity.sh` exporta os FBX, valida e testa em um projeto Unity separado (`ArtSource/Thomas/.build`, fora do git).
-3. Se tudo passar, o próprio script atualiza `Assets/Thomas`. Os GUIDs são mantidos, então a cena continua ligada.
+1. O modelo é editado em `ArtSource/Thomas/Thomas.blend`; peças, conjuntos e animações são declarados em `ArtSource/Thomas/Metadata`.
+2. `bash ArtSource/Thomas/Scripts/make_unity.sh` exporta os FBX, compara com o `.blend` e testa em um projeto Unity separado (`ArtSource/Thomas/.build`, fora do git).
+3. Se tudo passar, o próprio script atualiza `Assets/Thomas`. Os GUIDs são mantidos, então a cena continua ligada. Se algo falhar no meio, tudo volta ao que era.
 
 Consequências:
-- `Thomas.prefab` e o Animator Controller são **refeitos** a cada exportação por `Editor/ThomasBuilder.cs`. Mudanças permanentes neles vão nesse script, ou em um Prefab Variant e uma cópia do controller fora da pasta.
+- `Thomas.prefab` e o Animator Controller são **refeitos** quando a exportação muda, por `Editor/ThomasBuilder.cs`. Se foram editados à mão, a instalação para e avisa. Mudanças permanentes neles vão nesse script, ou em um Prefab Variant e uma cópia do controller fora da pasta.
 - Os scripts de `Assets/Thomas/Scripts` são os originais: podem ser editados ali, e a exportação os mantém.
 - Scripts do jogo ficam em `Assets/Scripts`.
-- Guia para criar roupa, cabelo, animação ou expressão: `ArtSource/Thomas/Guia.md`.
+- Guia para criar roupa, cabelo, animação ou expressão: `ArtSource/Thomas/Guia.md`. Opções do comando e metadados: `ArtSource/Thomas/README.md`.
 
 ## 10. Testado
 

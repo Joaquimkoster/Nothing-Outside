@@ -1,74 +1,97 @@
-import os,bpy; TF=globals().get('TF') or os.environ.get('THOMAS_SCRIPTS') or bpy.path.abspath('//Scripts/')      # this folder: next to Thomas.blend
-# blender -b Thomas.blend -P job_export.py -- meshes|anims[:i/n]
-import sys
-exec(open(TF+"tf_check.py").read())
-mode=sys.argv[sys.argv.index('--')+1]; FB=BUILD+"/FBX/"; TX=BUILD+"/Textures/"
-A=ARM(); sc=bpy.context.scene; unhide_collections()
-SLOT={i:O('Thomas_'+i)['slot'] for i in ITEMS}
-ACC={'Beanie_Dark','Belt_Leather','Gloves_Work','Backpack_Small','Bag_Crossbody','Waist_Pack'}
-tdir=lambda n:'Body' if n=='Body' else 'Head' if n in('Head','Hair') else 'Accessories' if n in ACC else 'Clothing'
-BASEALL=BASE+sorted(o.name for o in bpy.data.objects if o.type=='MESH' and o.name.startswith(('Thomas_Hair_','Thomas_Beard_','Thomas_Eyebrows_','Thomas_Eyes_')))   # with future variants
-ATT=[o for o in bpy.data.objects if o.name.startswith('Attach_')]
-def tex():
-    done=set()
-    for n in BASEALL+['Thomas_'+i for i in ITEMS]:     # one file per material; parts that share a material share the file
-        m=O(n).data.materials[0]; im=next(x for x in m.node_tree.nodes if x.type=='TEX_IMAGE').image; n=m.name[9:]
-        if n in done: continue
-        done.add(n); p=f"{TX}{'Head' if m.name.startswith(('M_Thomas_Hair','M_Thomas_Beard','M_Thomas_Eye')) else tdir(n)}/T_Thomas_{n}.png"
-        c=bpy.data.images.new('x',*im.size,alpha=n.startswith(('Hair','Beard','Eyebrows'))); c.pixels[:]=im.pixels[:]; c.filepath_raw=p; c.file_format='PNG'; c.save(); bpy.data.images.remove(c)
-        im.unpack(method='REMOVE') if im.packed_file else None; im.source='FILE'; im.filepath=p; im.reload()
+"""blender -b export_src.blend -P job_export.py -- meshes | anims:<i>/<n>     (background copy, never saved)"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tf_core import *
+import datetime, types, io_scene_fbx.export_fbx_bin as fbx
+mode = sys.argv[sys.argv.index('--') + 1]; FB = BUILD + '/FBX/'
+A = ARM(); sc = bpy.context.scene; unhide_collections()
+CONTROL = 'IK_'
+
+# the same source must give the same bytes, so an unchanged asset is not replaced in the game (see also PYTHONHASHSEED in pipeline.py)
+class _Clock(datetime.datetime):
+    @classmethod
+    def now(cls, tz=None): return cls(2000, 1, 1)
+_fixed = types.ModuleType('datetime'); _fixed.__dict__.update(datetime.__dict__, datetime=_Clock)
+fbx.datetime = _fixed
+
+KW = dict(use_selection=True, object_types={'ARMATURE', 'MESH', 'EMPTY'}, apply_unit_scale=True, apply_scale_options='FBX_SCALE_ALL', axis_forward='-Z', axis_up='Y',
+          use_space_transform=True, bake_space_transform=False, add_leaf_bones=False, primary_bone_axis='Y', secondary_bone_axis='X', mesh_smooth_type='FACE',
+          use_mesh_modifiers=False, path_mode='RELATIVE', armature_nodetype='NULL')
+
+
+def textures():
+    """one PNG per material"""
+    path = {m['name']: (m['texture'], m['alphaClip']) for m in CHAR['materials']}; path.update({g['material']: (tf_meta.texture_of(SRC, g), False) for g in GARMENTS})
+    done = set(); original = {n: next(x for x in bpy.data.materials[n].node_tree.nodes if x.type == 'TEX_IMAGE').image.pixels[:] for n in path}
+    for name, (rel, alpha) in path.items():
+        node = next(x for x in bpy.data.materials[name].node_tree.nodes if x.type == 'TEX_IMAGE')
+        if node.image in done: node.image = node.image.copy()       # two materials may start from the same picture
+        im = node.image; done.add(im); p = f'{BUILD}/{rel}'; os.makedirs(os.path.dirname(p), exist_ok=True)
+        c = bpy.data.images.new('x', *im.size, alpha=alpha); c.pixels[:] = original[name]; c.filepath_raw = p; c.file_format = 'PNG'; c.save(); bpy.data.images.remove(c)
+        if im.packed_file: im.unpack(method='REMOVE')
+        im.source = 'FILE'; im.filepath = p; im.reload()
+
+
 def runtime_rig():
-    """strip control bones/constraints from the (background, never saved) copy; the deform skeleton stays under Root"""
-    bpy.context.view_layer.objects.active=A; show(A,True)
+    """drop control bones and constraints; the deform skeleton stays under Root"""
+    bpy.context.view_layer.objects.active = A; show(A, True)
     for p in A.pose.bones:
         for c in list(p.constraints): p.constraints.remove(c)
     bpy.ops.object.mode_set(mode='EDIT')
     for b in list(A.data.edit_bones):
-        if b.name.startswith('IK_'): A.data.edit_bones.remove(b)
+        if b.name.startswith(CONTROL): A.data.edit_bones.remove(b)
     bpy.ops.object.mode_set(mode='OBJECT')
-KW=dict(use_selection=True,object_types={'ARMATURE','MESH','EMPTY'},apply_unit_scale=True,apply_scale_options='FBX_SCALE_ALL',axis_forward='-Z',axis_up='Y',
-  use_space_transform=True,bake_space_transform=False,add_leaf_bones=False,primary_bone_axis='Y',secondary_bone_axis='X',mesh_smooth_type='FACE',use_mesh_modifiers=False,path_mode='RELATIVE',armature_nodetype='NULL')
-def sel(objs):
+
+
+def select(objs):
     for o in bpy.context.selected_objects: o.select_set(False)
-    for o in objs: show(o,True); o.select_set(True)
-    bpy.context.view_layer.objects.active=A
-J='Thomas_Jacket_Olive'
-def parts(i): return [O('Thomas_'+i)]+([O(J+'_HoodDown'),O(J+'_HoodUp')] if i=='Jacket_Olive' else [])
-if mode in('meshes','tex'):
-    tex()
-    if mode=='tex': sys.exit()
-    A.animation_data_clear(); runtime_rig()
+    for o in objs: show(o, True); o.select_set(True)
+    bpy.context.view_layer.objects.active = A
+
+
+def export(path, objs, **kw):
+    os.makedirs(os.path.dirname(path), exist_ok=True); select(objs)
+    if bpy.ops.export_scene.fbx(filepath=path, **{**KW, 'bake_anim': False, **kw}) != {'FINISHED'} or not os.path.getsize(path): raise RuntimeError('FBX nao foi escrito: ' + path)
+
+
+def export_meshes():
+    textures(); A.animation_data_clear(); runtime_rig(); base = [O(n) for n in BASE]; clothes = [O(n) for n in CLOTHES]
+    attach = [O(a['name']) for a in CHAR['attachments']]
     for p in A.pose.bones: p.matrix_basis.identity()
-    nb=len(BASEALL); ms=[O(n) for n in BASEALL]+[o for i in ITEMS for o in parts(i)]
-    for o in ms:
+    for o in base + clothes:
         for m in list(o.modifiers):
-            if m.type!='ARMATURE': o.modifiers.remove(m)
+            if m.type != 'ARMATURE': o.modifiers.remove(m)
         if o.data.shape_keys:
-            for k in o.data.shape_keys.key_blocks: k.value=0
+            for k in o.data.shape_keys.key_blocks: k.value = 0
         for k in list(o.keys()): del o[k]
-    allm=ms
-    sel([A]+allm+ATT); bpy.ops.export_scene.fbx(filepath=FB+"Thomas_Modular.fbx",bake_anim=False,**KW)
-    sel([A]+ms[:nb]+ATT); bpy.ops.export_scene.fbx(filepath=FB+"Thomas_Base.fbx",bake_anim=False,**KW)
-    for i in ITEMS:
-        d=f"{FB}Clothing/{SLOT[i]}"; os.makedirs(d,exist_ok=True); sel([A]+parts(i)); bpy.ops.export_scene.fbx(filepath=f"{d}/Thomas_{i}.fbx",bake_anim=False,**KW)
-else:
-    k,n=map(int,mode.split(':')[1].split('/')); mine=CLIPS[k::n]; show(A,True); B={}
-    names=[b.name for b in A.data.bones if not b.name.startswith('IK_')]
-    for c in mine:   # sample the evaluated rig (IK included)
-        play(c); N=int(bpy.data.actions[c].frame_range[1]); L=[]
-        for f in range(1,N+1):
-            sc.frame_set(f); L.append({b:A.pose.bones[b].matrix.copy() for b in names})
-        B[c]=L
-    runtime_rig(); rest={b:A.data.bones[b].matrix_local.copy() for b in names}; par={b:(A.data.bones[b].parent.name if A.data.bones[b].parent else None) for b in names}
+    export(FB + 'Thomas_Modular.fbx', [A] + base + clothes + attach); export(FB + 'Thomas_Base.fbx', [A] + base + attach)
+    for g in GARMENTS: export(f'{FB}Clothing/{g["slot"]}/{g["mesh"]}.fbx', [A] + [O(n) for n in tf_meta.garment_meshes(g)])
+
+
+def export_clips(mine):
+    """sample the evaluated rig (IK included) and key it on the plain skeleton.
+    Rotation: every bone. Translation and scale: only the bones listed in animations.json (default: Root and Hips, no scale)"""
+    names = [b.name for b in A.data.bones if not b.name.startswith(CONTROL)]; pose = {}
+    for o in [o for o in bpy.data.objects if o.type == 'MESH']: bpy.data.objects.remove(o)      # not exported here; sampling gets much faster
     for c in mine:
-        old=bpy.data.actions[c]; old.name='SRC_'+c; act=bpy.data.actions.new(c); A.animation_data.action=act; prev={}
-        for f,M in enumerate(B[c],1):
+        play(c); pose[c] = []
+        for f in range(1, frames(c) + 1): sc.frame_set(f); pose[c].append({b: A.pose.bones[b].matrix.copy() for b in names})
+    runtime_rig(); rest = {b: A.data.bones[b].matrix_local.copy() for b in names}; parent = {b: A.data.bones[b].parent.name if A.data.bones[b].parent else None for b in names}
+    for c in mine:
+        moves, scales = tf_meta.channels(SRC, c, names); travel = next(a for a in SRC['animations']['animations'] if a['id'] == c).get('rootMotion', False)
+        for p in A.pose.bones: p.matrix_basis.identity()
+        bpy.data.actions[c].name = 'SRC_' + c; A.animation_data.action = bpy.data.actions.new(c); last = {}
+        for f, M in enumerate(pose[c], 1):
             for b in names:
-                q=par[b]; L=rest[b] if q is None else M[q]@rest[q].inverted()@rest[b]; m=L.inverted()@M[b]; pb=A.pose.bones[b]
-                r=m.to_quaternion(); r=-r if b in prev and prev[b].dot(r)<0 else r; prev[b]=r; pb.rotation_quaternion=r; pb.keyframe_insert('rotation_quaternion',frame=f)
-                pb.location=m.translation if b=='Hips' else (0,0,0)
-                if b in('Hips','Root'): pb.keyframe_insert('location',frame=f)
-        sc.frame_start=1; sc.frame_end=len(B[c]); sc.frame_set(1); sel([A])
-        kw=dict(KW,object_types={'ARMATURE'})
-        bpy.ops.export_scene.fbx(filepath=f"{FB}Animations/{c}.fbx",bake_anim=True,bake_anim_use_all_actions=False,bake_anim_use_nla_strips=False,bake_anim_use_all_bones=True,bake_anim_force_startend_keying=True,bake_anim_step=1,bake_anim_simplify_factor=0.0,**kw)
-print('EXPORT OK',mode)
+                q = parent[b]; m = (rest[b] if q is None else M[q] @ rest[q].inverted() @ rest[b]).inverted() @ M[b]; pb = A.pose.bones[b]
+                r = m.to_quaternion(); r = -r if b in last and last[b].dot(r) < 0 else r; last[b] = r; pb.rotation_quaternion = r; pb.keyframe_insert('rotation_quaternion', frame=f)
+                if b in moves: pb.location = m.translation if travel or b != 'Root' else (0, 0, 0); pb.keyframe_insert('location', frame=f)     # in place: Root stays at the origin
+                if b in scales: pb.scale = m.to_scale(); pb.keyframe_insert('scale', frame=f)
+        sc.frame_start = 1; sc.frame_end = len(pose[c]); sc.frame_set(1)
+        export(f'{FB}Animations/{c}.fbx', [A], object_types={'ARMATURE'}, bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=False, bake_anim_use_all_bones=True,
+               bake_anim_force_startend_keying=True, bake_anim_step=1, bake_anim_simplify_factor=0.0)
+
+
+if mode == 'meshes': export_meshes()
+else: i, n = map(int, mode.split(':')[1].split('/')); export_clips(CLIPS[i::n])
+print('EXPORT OK', mode); sys.stdout.flush()

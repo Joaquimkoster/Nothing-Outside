@@ -380,11 +380,7 @@ public class ThirdPersonView : MonoBehaviour
 
         foreach (var part in outfit.GetComponentsInChildren<SkinnedMeshRenderer>(true))
         {
-            string n = part.name;
-
-            if (n == "Thomas_Head" || n.StartsWith("Thomas_Eye") ||
-                n.StartsWith("Thomas_Hair") || n.StartsWith("Thomas_Beard") ||
-                n.StartsWith("Thomas_Beanie") || n.EndsWith("_HoodUp"))
+            if (outfit.IsHeadMesh(part.name))
                 faceRenderers.Add(part);
         }
     }

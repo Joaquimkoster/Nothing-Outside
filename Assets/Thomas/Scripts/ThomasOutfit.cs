@@ -8,18 +8,30 @@ using UnityEngine;
 [ExecuteAlways]
 public class ThomasOutfit : MonoBehaviour
 {
-    [Serializable] public class Hide { public string state; public string mesh; public string[] regions; }
+    /// Versao do formato de Metadata/*.json que este script entende (ArtSource/Thomas/Scripts/tf_meta.py).
+    public const int SchemaVersion = 2;
+
+    // "when": vazio = sempre, ou zipper.open, zipper.closed, hood.up, hood.down
+    [Serializable] public class Hide { public string when; public string mesh; public string[] regions; }
+    [Serializable] public class Variant { public string mesh, when; }
+    [Serializable] public class SurfaceState { public string when, surface; }
+    [Serializable] public class SurfaceShape { public string surface, shape; }
+    [Serializable] public class Slot { public string id, displayName; public int layer, menuOrder; }
     [Serializable] public class Item
     {
-        public string id, displayName, slot, meshName;
-        public string[] meshVariants;
+        public string id, displayName, category, slot, meshName, material, texture, zipperBlendShape, fitSurface;
+        public int layer, triangles;
+        public Variant[] variants;
         public Hide[] hides;
-        public bool defaultZipped, defaultHoodUp;
+        public string[] incompatibleItems, requiresSlots, blendShapes, capabilities, compressesHairWhen, fitShapes;
+        public SurfaceState[] fitSurfaceStates;
+        public SurfaceShape[] fitFallbacks;
+        public bool supportsZipper, supportsHood, defaultZipped, defaultHoodUp;
     }
     [Serializable] public class MeshRegions { public string mesh; public string[] regions; }
-    [Serializable] class Catalog { public Item[] items; public MeshRegions[] meshRegions; }
+    [Serializable] class Catalog { public int schemaVersion; public string buildId; public Slot[] slots; public string[] headMeshes; public Item[] items; public MeshRegions[] meshRegions; }
     [Serializable] public class Preset { public string id, displayName; public string[] items; public bool jacketZipped, jacketHoodUp; }
-    [Serializable] class PresetFile { public Preset[] presets; }
+    [Serializable] class PresetFile { public int schemaVersion; public string buildId; public Preset[] presets; }
     [Serializable] public class SaveData { public string[] items; public bool zipped, hoodUp; public string hair, beard, eyebrows, eyes; }
 
     public TextAsset catalogJson;
@@ -36,21 +48,28 @@ public class ThomasOutfit : MonoBehaviour
     // Malhas originais: as recortadas sao temporarias e nao sobrevivem ao salvar a cena. Preenchido por Thomas > Montar prefab.
     [HideInInspector] public SourceMesh[] sourceMeshes = new SourceMesh[0];
 
-    const string Jacket = "Jacket_Olive";
-    static readonly string[] FitShapes = { "No_Jacket", "Tank_Top", "Bare", "Hood_Down", "Hood_Up" };
-
     Dictionary<string, Item> items;
+    Slot[] slots;
+    HashSet<string> headMeshes;
     Dictionary<string, Preset> presets;
     Dictionary<string, string[]> regionNames;
     Dictionary<string, SkinnedMeshRenderer> renderers;
     readonly Dictionary<string, Mesh> original = new Dictionary<string, Mesh>();
     readonly Dictionary<string, Mesh> cut = new Dictionary<string, Mesh>();
     readonly Dictionary<string, string> cutKey = new Dictionary<string, string>();
+    bool reported;
 
     public event Action Changed;
     public IReadOnlyList<string> Equipped => equipped;
     public IEnumerable<Item> Items { get { Load(); return items.Values; } }
     public IEnumerable<Preset> Presets { get { Load(); return presets.Values; } }
+    /// Slots na ordem do menu.
+    public IEnumerable<Slot> Slots { get { Load(); return slots.OrderBy(s => s.menuOrder); } }
+    /// Alguma peca vestida tem ziper / capuz.
+    public bool CanZip => Load() && equipped.Any(e => items.TryGetValue(e, out var i) && i.supportsZipper);
+    public bool CanHood => Load() && equipped.Any(e => items.TryGetValue(e, out var i) && i.supportsHood);
+    /// Malhas do rosto ou usadas na cabeca: tampariam a camera em primeira pessoa.
+    public bool IsHeadMesh(string mesh) => Load() && headMeshes.Contains(mesh);
 
     void Awake() { if (equipped.Count == 0) ApplyPreset(startPreset); else Refresh(); }
     void OnEnable() { if (equipped.Count > 0) Refresh(); }
@@ -70,10 +89,16 @@ public class ThomasOutfit : MonoBehaviour
     {
         if (items != null) return true;
         if (catalogJson == null || presetsJson == null) return false;
-        var c = JsonUtility.FromJson<Catalog>(catalogJson.text);
+        var c = JsonUtility.FromJson<Catalog>(catalogJson.text); var p = JsonUtility.FromJson<PresetFile>(presetsJson.text);
+        if (c.schemaVersion != SchemaVersion || p.schemaVersion != SchemaVersion || c.buildId != p.buildId)
+        {
+            if (!reported) Debug.LogError("Thomas: ClothingCatalog.json e OutfitPresets.json sao de versoes diferentes; rode ArtSource/Thomas/Scripts/make_unity.sh", this);
+            reported = true; return false;
+        }
+        slots = c.slots; headMeshes = new HashSet<string>(c.headMeshes);
         items = c.items.ToDictionary(i => i.id);
         regionNames = c.meshRegions.ToDictionary(m => m.mesh, m => m.regions);
-        presets = JsonUtility.FromJson<PresetFile>(presetsJson.text).presets.ToDictionary(p => p.id);
+        presets = p.presets.ToDictionary(x => x.id);
         renderers = GetComponentsInChildren<SkinnedMeshRenderer>(true).ToDictionary(r => r.name);
         foreach (var s in sourceMeshes) if (s.renderer != null && s.mesh != null) { original[s.renderer.name] = s.mesh; s.renderer.sharedMesh = s.mesh; }
         return true;
@@ -90,7 +115,7 @@ public class ThomasOutfit : MonoBehaviour
     {
         if (!Load()) return;
         if (!items.TryGetValue(id, out var it)) { Debug.LogWarning("Thomas: item desconhecido: " + id, this); return; }
-        equipped.RemoveAll(e => items[e].slot == it.slot); equipped.Add(id); Refresh();
+        equipped.RemoveAll(e => !items.ContainsKey(e) || items[e].slot == it.slot || it.incompatibleItems.Contains(e)); equipped.Add(id); Refresh();
     }
 
     /// Aceita o id do item ou o nome do slot.
@@ -127,25 +152,41 @@ public class ThomasOutfit : MonoBehaviour
         return r;
     }
 
+    bool Active(string when)
+    {
+        switch (when)
+        {
+            case "zipper.open": return !jacketZipped;
+            case "zipper.closed": return jacketZipped;
+            case "hood.up": return jacketHoodUp;
+            case "hood.down": return !jacketHoodUp;
+            default: return true;   // vazio ou "always"
+        }
+    }
+
     public void Refresh()
     {
         if (!Load()) return;
         equipped.RemoveAll(e => !items.ContainsKey(e));
-        if (keepUnderwear && !equipped.Any(e => items[e].slot == "Underwear")) equipped.Insert(0, "Underwear_Boxers");   // opcional: nunca fica sem roupa de baixo
+        if (keepUnderwear && !equipped.Any(e => items[e].slot == "Underwear"))   // opcional: nunca fica sem roupa de baixo
+        {
+            var first = items.Values.FirstOrDefault(i => i.slot == "Underwear");
+            if (first != null) equipped.Insert(0, first.id);
+        }
+        var worn = equipped.Select(e => items[e]).ToList();
         var visible = new HashSet<string> { "Thomas_Body", "Thomas_Head", hair ?? "", beard ?? "", eyebrows ?? "", eyes ?? "" };
         var hide = new Dictionary<string, HashSet<string>>();
-        foreach (var it in equipped.Select(e => items[e]))
+        foreach (var it in worn)
         {
             visible.Add(it.meshName);
+            foreach (var v in it.variants) if (Active(v.when)) visible.Add(v.mesh);
             foreach (var h in it.hides)
             {
-                if (h.state == "closed" && !jacketZipped || h.state == "open" && jacketZipped) continue;
+                if (!Active(h.when)) continue;
                 if (!hide.TryGetValue(h.mesh, out var set)) hide[h.mesh] = set = new HashSet<string>();
                 set.UnionWith(h.regions);
             }
         }
-        bool olive = equipped.Contains(Jacket);
-        if (olive) visible.Add("Thomas_" + Jacket + (jacketHoodUp ? "_HoodUp" : "_HoodDown"));
         visible.RemoveWhere(m => hide.TryGetValue(m, out var s) && s.Contains("*"));
 
         foreach (var kv in renderers)
@@ -154,18 +195,22 @@ public class ThomasOutfit : MonoBehaviour
             kv.Value.gameObject.SetActive(on);
             if (on && regionNames.TryGetValue(kv.Key, out var names)) CutRegions(kv.Value, names, hide.TryGetValue(kv.Key, out var h) ? h : null);
         }
-        float open = jacketZipped ? 0 : 100;
-        foreach (var n in new[] { "", "_HoodDown", "_HoodUp" }) Shape("Thomas_" + Jacket + n, "Jacket_Open", open);
-        Shape(hair, "Hat_Compress", equipped.Any(e => items[e].slot == "Headwear") || olive && jacketHoodUp ? 100 : 0);
+        Shape(hair, "Hat_Compress", worn.Any(i => i.compressesHairWhen.Any(Active)) ? 100 : 0);
 
-        string fit = olive ? (jacketHoodUp ? "Hood_Up" : "Hood_Down")
-            : equipped.Contains("Jacket_Brown") ? ""
-            : equipped.Contains("TankTop_White") ? "Tank_Top"
-            : equipped.Contains("Tshirt_Gray") || equipped.Contains("LongSleeve_Dark") ? "No_Jacket" : "Bare";
-        foreach (var b in new[] { "Backpack_Small", "Bag_Crossbody", "Waist_Pack" })
+        // bolsas: uma forma de ajuste conforme a peca de cima mais externa
+        var top = worn.Where(i => !string.IsNullOrEmpty(i.fitSurface)).OrderByDescending(i => i.layer).FirstOrDefault();
+        string fit = "Bare";
+        if (top != null) { var s = top.fitSurfaceStates.FirstOrDefault(x => Active(x.when)); fit = s != null ? s.surface : top.fitSurface; }
+        foreach (var it in items.Values)
         {
-            string use = HasShape("Thomas_" + b, fit) ? fit : fit == "Bare" ? "No_Jacket" : "";
-            foreach (var s in FitShapes) Shape("Thomas_" + b, s, s == use ? 100 : 0);
+            if (!string.IsNullOrEmpty(it.zipperBlendShape))
+            {
+                Shape(it.meshName, it.zipperBlendShape, jacketZipped ? 0 : 100);
+                foreach (var v in it.variants) Shape(v.mesh, it.zipperBlendShape, jacketZipped ? 0 : 100);
+            }
+            if (it.fitShapes.Length == 0) continue;
+            string use = it.fitShapes.Contains(fit) ? fit : it.fitFallbacks.FirstOrDefault(f => f.surface == fit)?.shape;
+            foreach (var s in it.fitShapes) Shape(it.meshName, s, s == use ? 100 : 0);
         }
         Changed?.Invoke();
     }

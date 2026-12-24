@@ -1,4 +1,6 @@
 {
+ "schemaVersion": 2,
+ "buildId": "80e97362664a7f01",
  "character": "Thomas",
  "defaultPreset": "Exploration",
  "presets": [

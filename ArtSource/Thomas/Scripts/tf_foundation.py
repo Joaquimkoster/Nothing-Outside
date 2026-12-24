@@ -1,20 +1,19 @@
-import os,bpy; TF=globals().get('TF') or os.environ.get('THOMAS_SCRIPTS') or bpy.path.abspath('//Scripts/')      # this folder: next to Thomas.blend
-# Character foundation: contracts every current and future Thomas mesh must follow, with the tools to apply and check them.
-# In Blender:  exec(open(bpy.path.abspath('//Scripts/tf_foundation.py')).read())
-#   prepare_mesh(O('Thomas_Hair_Long'))       -> UV channels + body-part ids for a new mesh
-#   transfer_shape('Thomas_Body','Weight_Loss',garments()) -> copy a body shape key to the clothes (same for head -> beard)
-#   validate()                                -> list of problems, empty = ok
-import bpy, bmesh, json, math, numpy as np
+"""Character foundation: contracts every current and future Thomas mesh must follow, with the tools to apply and check them.
+In Blender's Python console:
+  import sys, bpy; sys.path.insert(0, bpy.path.abspath('//Scripts')); from tf_foundation import *
+  prepare_mesh('Thomas_Hair_Long')                          UV channels + body-part ids for a new mesh
+  transfer_shape('Thomas_Body', 'Body_WeightLoss', garments())   copy a body shape key to the clothes (same for head -> beard)
+  validate()                                                prints the problems; True = ok
+"""
+import bmesh, json
+from collections import defaultdict
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
-from collections import defaultdict
-O=lambda n:bpy.data.objects[n]; ARM=lambda:bpy.data.objects['Thomas_Armature']
-UV=['UVMap','UVRegion','UVOverlay']          # Unity: uv0, uv1, uv2
-BASE=['Thomas_Body','Thomas_Head','Thomas_Eyes','Thomas_Eyebrows','Thomas_Hair','Thomas_Beard']
-# ids are permanent: append only, never renumber (max 32). Stored in UVRegion.v = (id+0.5)/32
-PARTS=['None','Face','Scalp','Ear_L','Ear_R','Neck','Chest','Abdomen','Back_Upper','Back_Lower','Pelvis','UpperArm_L','UpperArm_R','LowerArm_L','LowerArm_R','Hand_L','Hand_R','UpperLeg_L','UpperLeg_R','LowerLeg_L','LowerLeg_R','Foot_L','Foot_R','Mouth_Inside']
-CONTROL=('IK_',); MAXV=2
-def garments(): return [o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Thomas_') and o.name not in BASE and not o.name.startswith(('Thomas_Hair_','Thomas_Beard_','Thomas_Eyebrows_','Thomas_Eyes_'))]
+from tf_core import *
+UV=[c['name'] for c in CHAR['uvChannels']]          # Unity: uv0, uv1, uv2
+PARTS=CHAR['bodyParts']      # ids are permanent: append only, never renumber (max 32). Stored in UVRegion.v = (id+0.5)/32
+CONTROL=('IK_',)
+def garments(): return [O(n) for n in CLOTHES if n in bpy.data.objects]
 def meshes(): return [o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Thomas_')]
 
 def body_part(o,p,names):
@@ -151,55 +150,71 @@ def make_attachments(col):
     A=ARM(); bo=A.data.bones; body=O('Thomas_Body'); out=[]
     def surf(p,d):
         me=body.data; bv=BVHTree.FromPolygons([v.co for v in me.vertices],[tuple(q.vertices) for q in me.polygons]); h=bv.ray_cast(Vector(p),Vector(d)); assert h[0],p; return h[0]
-    def add(name,bone,pos,fwd,up,note):
+    def add(name,bone,pos,fwd,up):
         z=Vector(fwd).normalized(); y=(Vector(up)-z*Vector(up).dot(z)).normalized(); x=y.cross(z); M=Matrix((x,y,z)).transposed().to_4x4(); M.translation=Vector(pos)
         e=bpy.data.objects.get(name) or bpy.data.objects.new(name,None); e.empty_display_type='ARROWS'; e.empty_display_size=.05; e.show_in_front=True
         for c in list(e.users_collection): c.objects.unlink(e)
         col.objects.link(e); e.parent=A; e.parent_type='BONE'; e.parent_bone=bone; b=bo[bone]; e.matrix_parent_inverse=Matrix(); e.matrix_basis=(b.matrix_local@Matrix.Translation((0,b.length,0))).inverted()@M
-        e['use']=note; e.hide_render=True; out.append(name)
+        e.hide_render=True; out.append(name)
     for s,q in(('L',1),('R',-1)):
         h=bo['Hand_'+s]; d=(h.tail_local-h.head_local).normalized(); th=(bo['Thumb_02_'+s].head_local-h.head_local); th=(th-d*th.dot(d)).normalized(); palm=d.cross(th)
         if palm.x*q>0: palm=-palm                       # palms face the body in the rest pose
-        add('Attach_Hand_'+s,'Hand_'+s,h.head_local.lerp(h.tail_local,.8)+palm*.022,d,th,'tool or weapon grip: +Z along the fingers, +Y thumb side')
-        w=bo['LowerArm_'+s]; add('Attach_Wrist_'+s,'LowerArm_'+s,w.head_local.lerp(w.tail_local,.92)-palm*.027,-palm,(w.tail_local-w.head_local),'watch, bracelet, bandage: +Z out of the back of the wrist, +Y to the hand')
-        add('Attach_Waist_'+s,'Hips',surf((0,.0,1.0),(q,0,0)),(q,0,0),(0,0,1),'holster, tool on the belt: +Z out of the hip')
-    add('Attach_Head','Head',(0,-.088,1.735),(0,-1,0),(0,0,1),'headlamp, mask, glasses: +Z where the face points')
-    add('Attach_Chest','UpperChest',surf((0,0,1.33),(0,-1,0)),(0,-1,0),(0,0,1),'light, radio, strap: +Z out of the chest')
-    add('Attach_Back','UpperChest',surf((0,0,1.33),(0,1,0)),(0,1,0),(0,0,1),'carried weapon or tool: +Z out of the back')
+        add('Attach_Hand_'+s,'Hand_'+s,h.head_local.lerp(h.tail_local,.8)+palm*.022,d,th)
+        w=bo['LowerArm_'+s]; add('Attach_Wrist_'+s,'LowerArm_'+s,w.head_local.lerp(w.tail_local,.92)-palm*.027,-palm,(w.tail_local-w.head_local))
+        add('Attach_Waist_'+s,'Hips',surf((0,.0,1.0),(q,0,0)),(q,0,0),(0,0,1))
+    add('Attach_Head','Head',(0,-.088,1.735),(0,-1,0),(0,0,1))
+    add('Attach_Chest','UpperChest',surf((0,0,1.33),(0,-1,0)),(0,-1,0),(0,0,1))
+    add('Attach_Back','UpperChest',surf((0,0,1.33),(0,1,0)),(0,1,0),(0,0,1))
     return out
 
-HUMAN=dict(Hips='Hips',Spine='Spine',Chest='Chest',UpperChest='UpperChest',Neck='Neck',Head='Head')
-for a,s in(('Left','L'),('Right','R')):
-    HUMAN.update({a+k:v+'_'+s for k,v in dict(Shoulder='Shoulder',UpperArm='UpperArm',LowerArm='LowerArm',Hand='Hand',UpperLeg='UpperLeg',LowerLeg='LowerLeg',Foot='Foot',Toes='Toes').items()})
-    for f in('Thumb','Index','Middle','Ring','Little'):
-        for i,k in enumerate(('Proximal','Intermediate','Distal'),1): HUMAN[f'{a} {f} {k}']=f'{f}_0{i}_{s}'
-
-def validate():
-    """structural contract; returns the list of problems"""
-    E=[]; A=ARM(); deform={b.name for b in A.data.bones if b.use_deform}; seen=defaultdict(list)
-    for n in BASE:
-        if n not in bpy.data.objects: E.append('missing '+n)
-    for o in meshes():
-        me=o.data; n=o.name; names={g.index:g.name for g in o.vertex_groups}
-        if [u.name for u in me.uv_layers]!=UV: E.append(f'{n}: uv {[u.name for u in me.uv_layers]}')
-        elif uv_overlap(me,'UVOverlay')>.02: E.append(f'{n}: UVOverlay overlaps {uv_overlap(me,"UVOverlay"):.2f}')
-        if len(me.materials)!=1 or not me.materials[0] or not me.materials[0].name.startswith('M_Thomas_'): E.append(f'{n}: material')
-        if o.parent is not A or not any(m.type=='ARMATURE' and m.object is A for m in o.modifiers): E.append(f'{n}: not on the master skeleton')
-        if any(abs(x-y)>1e-5 for r,q in zip(o.matrix_world,Matrix()) for x,y in zip(r,q)): E.append(f'{n}: transform not applied')
-        for v in me.vertices:
-            w=[(names[g.group],g.weight) for g in v.groups if g.weight>0]
-            if len(w)>4 or not w or abs(sum(q for _,q in w)-1)>.01 or any(b not in deform for b,_ in w): E.append(f'{n}: weights of vertex {v.index} {w[:5]}'); break
-        if me.shape_keys and me.shape_keys.key_blocks[0].name!='Basis': E.append(f'{n}: first key must be Basis')
-    for a in ('Attach_Hand_L','Attach_Hand_R','Attach_Head','Attach_Back','Attach_Chest','Attach_Waist_L','Attach_Waist_R','Attach_Wrist_L','Attach_Wrist_R'):
-        e=bpy.data.objects.get(a)
-        if not e or e.parent is not A or e.parent_type!='BONE': E.append('attachment '+a)
-    ref=json.load(open(TF+'skeleton_lock.json'))
-    now=skeleton()
-    for b,v in ref.items():
-        if b not in now: E.append('bone missing '+b)
-        elif now[b]['parent']!=v['parent'] or max(abs(x-y) for x,y in zip(now[b]['matrix'],v['matrix']))>1e-4: E.append('bone changed '+b)
-    for a in bpy.data.actions:
-        if not a.use_fake_user: E.append('action without fake user '+a.name)
-    return E
 def skeleton():
     return {b.name:dict(parent=b.parent.name if b.parent else None,matrix=[round(x,6) for r in b.matrix_local for x in r]) for b in ARM().data.bones if not b.name.startswith(CONTROL)}
+
+def inspect(rep):
+    """the .blend against Metadata/: parts, clothes, shapes, regions, weights, skeleton, attachments and clips"""
+    A=ARM(); deform={b.name for b in A.data.bones if b.use_deform}; known=BASE+CLOTHES; have={o.name for o in meshes()}
+    for n in known: rep.ok(n in have,f'{n}: declarada em Metadata, mas nao existe no Thomas.blend')
+    for n in sorted(have-set(known)): rep.ok(False,f'{n}: malha sem registro em Metadata; nao sera exportada',critical=False)
+    for n in known:
+        if n not in have: continue
+        o=O(n); me=o.data; names={g.index:g.name for g in o.vertex_groups}; uvs=[u.name for u in me.uv_layers]
+        if rep.ok(uvs==UV,f'{n}: canais UV {uvs}, esperado {UV}'):
+            uv=np.empty(len(me.loops)*2); finite=True
+            for u in UV: me.uv_layers[u].data.foreach_get('uv',uv); finite&=bool(np.isfinite(uv).all())
+            rep.ok(finite,f'{n}: UV com numero invalido'); rep.limit('uvOverlayOverlap',uv_overlap(me,'UVOverlay'),n)
+            me.uv_layers['UVRegion'].data.foreach_get('uv',uv); top=int(np.floor(uv[0::2]*16).max()); part=int(np.floor(uv[1::2]*32).max())
+            rep.ok(n not in REGIONS or top<len(REGIONS[n]),f'{n}: usa a regiao {top}, mas so {len(REGIONS.get(n,[]))} estao declaradas'); rep.ok(part<len(PARTS),f'{n}: parte do corpo {part} nao declarada')
+        mats=[m.name if m else None for m in me.materials]; rep.ok(mats==[MATERIAL[n]],f'{n}: material {mats}, esperado {MATERIAL[n]}')
+        rep.ok(all(m and m.node_tree and any(x.type=='TEX_IMAGE' and x.image and x.image.has_data or x.type=='TEX_IMAGE' and x.image and x.image.size[0]>0 for x in m.node_tree.nodes) for m in me.materials),f'{n}: material sem textura')
+        rep.ok(o.parent is A and any(m.type=='ARMATURE' and m.object is A for m in o.modifiers),f'{n}: nao esta preso ao Thomas_Armature')
+        rep.limit('objectScale',max(abs(x-y) for r,q in zip(o.matrix_world,Matrix()) for x,y in zip(r,q)),n+' (transformacao nao aplicada)')
+        most=worst=0; lost=set()
+        for v in me.vertices:
+            w=[(names[g.group],g.weight) for g in v.groups if g.weight>0]; most=max(most,len(w)); worst=max(worst,abs(sum(q for _,q in w)-1)); lost|={b for b,_ in w}-deform
+        rep.limit('boneInfluences',most,n); rep.limit('weightSum',worst,n); rep.ok(not lost,f'{n}: pesos em ossos que nao existem {sorted(lost)}')
+        keys=[k.name for k in me.shape_keys.key_blocks] if me.shape_keys else ['Basis']; rep.ok(keys[0]=='Basis',f'{n}: a primeira forma precisa ser Basis')
+        if n in SHAPES: rep.ok(keys[1:]==SHAPES[n],f'{n}: formas {keys[1:]}, declaradas {SHAPES[n]}')
+    for g in GARMENTS:
+        z=g.get('capabilities',{}).get('zipper')
+        for v in g.get('variants',[]) if z else []:
+            kb=O(v['mesh']).data.shape_keys if v['mesh'] in have else None; rep.ok(kb and z['shapeKey'] in kb.key_blocks,f'{v["mesh"]}: sem a forma {z["shapeKey"]} do ziper')
+    for a in CHAR['attachments']:
+        e=bpy.data.objects.get(a['name']); rep.ok(e and e.parent is A and e.parent_type=='BONE' and e.parent_bone==a['bone'],f'encaixe {a["name"]}: precisa estar no osso {a["bone"]}')
+    for e in bpy.data.objects:
+        if e.name.startswith('Attach_'): rep.ok(e.name in {a['name'] for a in CHAR['attachments']},f'encaixe {e.name} sem registro em character.json',critical=False)
+    now=skeleton()
+    for b,v in LOCK.items():
+        if rep.ok(b in now,'osso ausente '+b): rep.ok(now[b]['parent']==v['parent'],f'osso {b}: pai {now[b]["parent"]}, travado em {v["parent"]}'); rep.limit('restMatrix',max(abs(x-y) for x,y in zip(now[b]['matrix'],v['matrix'])),b)
+    for b in sorted(set(now)-set(LOCK)): rep.ok(b in CHAR.get('extraBones',[]),f'osso {b} nao esta no skeleton_lock nem em character.extraBones')
+    sc=bpy.context.scene; fps=sc.render.fps/sc.render.fps_base; rep.ok(abs(fps-SRC['animations']['fps'])<1e-6,f'cena a {fps} FPS')
+    for c in CLIPS:
+        a=bpy.data.actions.get(c)
+        if rep.ok(a,f'animacao {c}: declarada em animations.json, mas nao existe no Thomas.blend'): rep.ok(a.use_fake_user,f'animacao {c}: ligue o escudo (Fake User)'); rep.ok(abs(a.frame_range[0]-1)<1e-4 and a.frame_range[1]>1,f'animacao {c}: precisa comecar no quadro 1 e ter mais de um quadro')
+    for a in bpy.data.actions:
+        if a.name not in CLIPS: rep.ok(False,f'animacao {a.name} sem registro em animations.json; nao sera exportada',critical=False)
+
+def validate():
+    rep=tf_meta.Report('fonte',LIMITS); inspect(rep)
+    for t in rep.fails: print('CRITICO',t)
+    for t in rep.warns: print('AVISO',t)
+    print(f'{rep.count} checagens, {len(rep.fails)} criticas, {len(rep.warns)} avisos'); return not rep.fails
