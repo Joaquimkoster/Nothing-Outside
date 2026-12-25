@@ -30,7 +30,7 @@
   {
    "name": "M_Kate_Hair",
    "texture": "Textures/Head/T_Kate_Hair.png",
-   "alphaClip": true
+   "alphaClip": true, "doubleSided": true
   }
  ],
  "regions": {

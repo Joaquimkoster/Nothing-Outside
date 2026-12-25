@@ -1,0 +1,36 @@
+{
+    "name": "Controls",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a01",
+            "actions": [
+                { "name": "Move", "type": "Value", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a02", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Run", "type": "Button", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a03", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Crouch", "type": "Button", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a04", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Jump", "type": "Button", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a05", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Look", "type": "Value", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a06", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "SwitchView", "type": "Button", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a07", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Zoom", "type": "Value", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a08", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "FreeLook", "type": "Button", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a09", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Use", "type": "Button", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1a0a", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "WASD", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b01", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": true, "isPartOfComposite": false },
+                { "name": "up", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b02", "path": "<Keyboard>/w", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "down", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b03", "path": "<Keyboard>/s", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "left", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b04", "path": "<Keyboard>/a", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "right", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b05", "path": "<Keyboard>/d", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b06", "path": "<Keyboard>/leftShift", "interactions": "", "processors": "", "groups": "", "action": "Run", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b07", "path": "<Keyboard>/leftCtrl", "interactions": "", "processors": "", "groups": "", "action": "Crouch", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b08", "path": "<Keyboard>/space", "interactions": "", "processors": "", "groups": "", "action": "Jump", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b09", "path": "<Mouse>/delta", "interactions": "", "processors": "", "groups": "", "action": "Look", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b0a", "path": "<Keyboard>/m", "interactions": "", "processors": "", "groups": "", "action": "SwitchView", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b0b", "path": "<Mouse>/scroll/y", "interactions": "", "processors": "", "groups": "", "action": "Zoom", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b0c", "path": "<Mouse>/rightButton", "interactions": "", "processors": "", "groups": "", "action": "FreeLook", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5b0c5a0e-7d0a-4b51-9d1c-0f6a5f0d1b0d", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "action": "Use", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

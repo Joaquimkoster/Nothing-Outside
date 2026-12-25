@@ -112,3 +112,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Python and the exports of Tools/CharacterPipeline
+__pycache__/
+*.pyc
+/ArtSource/*/.build/

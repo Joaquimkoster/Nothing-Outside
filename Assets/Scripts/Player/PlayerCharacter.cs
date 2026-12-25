@@ -1,89 +1,63 @@
+using System.Collections.Generic;
+using NothingOutside.Characters;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-/// Who the player is: Thomas or Kate. Both stay under the Player and only the chosen one is active.
-/// The choice and the clothes are in the Inspector of this component (Editor/PlayerCharacterEditor.cs).
-[DefaultExecutionOrder(-100)]
-[DisallowMultipleComponent]
-[RequireComponent(typeof(PlayerController))]
-public class PlayerCharacter : MonoBehaviour
+namespace NothingOutside.Player
 {
-    public enum Who { Thomas, Kate }
-
-    [SerializeField] private Who character = Who.Thomas;
-    public ThomasOutfit thomas;
-    public KateOutfit kate;
-
-    // Kate's own values, used only in Play while she is the player. Thomas uses the ones in the PlayerController.
-    // Her Animator plays the clips at these speeds (blendStates in Metadata/animations.json): far from them, the feet slide
-    [Tooltip("m/s")] public float kateWalkSpeed = 1.8f;
-    [Tooltip("m/s")] public float kateRunSpeed = 4f;
-    [Tooltip("m/s")] public float kateCrouchSpeed = 1f;
-    [Tooltip("She is shorter: her first person camera is this much lower (m)")] public float kateEyesLower = 0.14f;
-
-    private float[] original;
-
-    public Who Character => character;
-
-    // Before the PlayerController starts, so it already finds the right body
-    void Awake() => Choose(character);
-
-    public void Choose(Who who)
+    /// Who the player controls. Every character is independent and keeps their own clothes, position and state.
+    /// The choice and the clothes are in the Inspector of this component (Editor/PlayerCharacterEditor.cs).
+    [DefaultExecutionOrder(-90)]
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(PlayerController))]
+    public class PlayerCharacter : MonoBehaviour
     {
-        Component chosen = who == Who.Thomas ? (Component)thomas : kate;
+        [SerializeField] List<Character> characters = new List<Character>();
+        [SerializeField, FormerlySerializedAs("character")] int chosen;
+        [Tooltip("On: only the controlled character is in the scene, and switching puts the other one in the same place.\nOff: everybody stays where they are and keeps living")]
+        [SerializeField] bool hideOthers = true;
 
-        if (chosen == null)
+        public IReadOnlyList<Character> Characters => characters;
+        public int Chosen => chosen;
+        public Character Current => chosen >= 0 && chosen < characters.Count ? characters[chosen] : null;
+        public bool HideOthers { get => hideOthers; set { hideOthers = value; ShowOnlyWhoShould(); } }
+
+        void Awake() => Choose(chosen);
+
+        public void Choose(Character character) => Choose(characters.IndexOf(character));
+
+        public void Choose(int index)
         {
-            Debug.LogError("PlayerCharacter: " + who + " is not assigned", this);
-            return;
+            if (index < 0 || index >= characters.Count || characters[index] == null)
+            {
+                Debug.LogError("PlayerCharacter: there is no character " + index, this);
+                return;
+            }
+
+            var previous = Current;
+            chosen = index;
+            ShowOnlyWhoShould();
+            if (!Application.isPlaying) return;
+
+            if (hideOthers && previous != null && previous != Current)
+                Current.Mover.Teleport(previous.transform.position, previous.transform.rotation);
+            GetComponent<PlayerController>().Take(Current);
         }
 
-        character = who;
-        if (thomas != null) thomas.gameObject.SetActive(who == Who.Thomas);
-        if (kate != null) kate.gameObject.SetActive(who == Who.Kate);
-
-        var player = GetComponent<PlayerController>();
-        player.animator = chosen.GetComponent<Animator>();
-        player.animator.applyRootMotion = false;
-        player.headBone = FindBone(chosen.transform, "Head");
-
-        // The values in the PlayerController are only changed in Play, never in the scene
-        if (Application.isPlaying)
-            Adjust(player, who == Who.Kate);
-    }
-
-    void Adjust(PlayerController player, bool forKate)
-    {
-        if (forKate == (original != null))
-            return;
-
-        if (forKate)
+        public void Add(Character character)
         {
-            original = new[] { player.walkSpeed, player.runSpeed, player.crouchSpeed, player.standingCameraHeight, player.crouchingCameraHeight };
-            player.walkSpeed = kateWalkSpeed;
-            player.runSpeed = kateRunSpeed;
-            player.crouchSpeed = kateCrouchSpeed;
-            player.standingCameraHeight -= kateEyesLower;
-            player.crouchingCameraHeight -= kateEyesLower;
-        }
-        else
-        {
-            player.walkSpeed = original[0];
-            player.runSpeed = original[1];
-            player.crouchSpeed = original[2];
-            player.standingCameraHeight = original[3];
-            player.crouchingCameraHeight = original[4];
-            original = null;
-        }
-    }
-
-    static Transform FindBone(Transform body, string bone)
-    {
-        foreach (Transform t in body.GetComponentsInChildren<Transform>(true))
-        {
-            if (t.name == bone)
-                return t;
+            if (character == null || characters.Contains(character)) return;
+            characters.Add(character);
+            ShowOnlyWhoShould();
         }
 
-        return null;
+        void ShowOnlyWhoShould()
+        {
+            // the controlled one first: the camera is inside whoever is being hidden
+            foreach (var c in characters)
+                if (c != null && c == Current) c.gameObject.SetActive(true);
+            foreach (var c in characters)
+                if (c != null && c != Current) c.gameObject.SetActive(!hideOthers);
+        }
     }
 }

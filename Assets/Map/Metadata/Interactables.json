@@ -1,0 +1,2611 @@
+{
+ "items": [
+  {
+   "name": "Alcapao_Porao",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "-105.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    },
+    {
+     "key": "hidden_by",
+     "value": "Tapete_Queimado"
+    }
+   ]
+  },
+  {
+   "name": "Bateria_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "battery"
+    },
+    {
+     "key": "capacity",
+     "value": "100.0"
+    },
+    {
+     "key": "charge",
+     "value": "80.0"
+    }
+   ]
+  },
+  {
+   "name": "Bateria_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "battery"
+    },
+    {
+     "key": "capacity",
+     "value": "100.0"
+    },
+    {
+     "key": "charge",
+     "value": "65.0"
+    }
+   ]
+  },
+  {
+   "name": "Bateria_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "battery"
+    },
+    {
+     "key": "capacity",
+     "value": "100.0"
+    },
+    {
+     "key": "charge",
+     "value": "72.0"
+    }
+   ]
+  },
+  {
+   "name": "Bateria_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "battery"
+    },
+    {
+     "key": "capacity",
+     "value": "100.0"
+    },
+    {
+     "key": "charge",
+     "value": "15.0"
+    }
+   ]
+  },
+  {
+   "name": "Bateria_5",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "battery"
+    },
+    {
+     "key": "capacity",
+     "value": "100.0"
+    },
+    {
+     "key": "charge",
+     "value": "90.0"
+    }
+   ]
+  },
+  {
+   "name": "Bateria_6",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "battery"
+    },
+    {
+     "key": "capacity",
+     "value": "100.0"
+    },
+    {
+     "key": "charge",
+     "value": "0.0"
+    }
+   ]
+  },
+  {
+   "name": "Baterias_Prateleira",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "container"
+    },
+    {
+     "key": "slots",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "name": "Cabo_Eletrico_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "repair"
+    },
+    {
+     "key": "item",
+     "value": "cable"
+    },
+    {
+     "key": "state",
+     "value": "intact"
+    }
+   ]
+  },
+  {
+   "name": "Cabo_Eletrico_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "repair"
+    },
+    {
+     "key": "item",
+     "value": "cable"
+    },
+    {
+     "key": "state",
+     "value": "intact"
+    }
+   ]
+  },
+  {
+   "name": "Cabo_Eletrico_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "repair"
+    },
+    {
+     "key": "item",
+     "value": "cable"
+    },
+    {
+     "key": "state",
+     "value": "intact"
+    }
+   ]
+  },
+  {
+   "name": "Cabo_Eletrico_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "repair"
+    },
+    {
+     "key": "item",
+     "value": "cable"
+    },
+    {
+     "key": "state",
+     "value": "intact"
+    }
+   ]
+  },
+  {
+   "name": "Cerca_Corrente",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "unlock"
+    },
+    {
+     "key": "needs",
+     "value": "gate_key"
+    }
+   ]
+  },
+  {
+   "name": "Cerca_Portao_D",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-95.0"
+    },
+    {
+     "key": "locked",
+     "value": "True"
+    },
+    {
+     "key": "key",
+     "value": "Cerca_Corrente"
+    }
+   ]
+  },
+  {
+   "name": "Cerca_Portao_E",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "True"
+    },
+    {
+     "key": "key",
+     "value": "Cerca_Corrente"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_CaixaFerramentas",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "container"
+    },
+    {
+     "key": "slots",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_CaixaFerramentas_Tampa",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "angle",
+     "value": "-85.0"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Janela",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "angle",
+     "value": "-80.0"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Lata_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "nails"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Lata_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "paint_can"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Lata_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "nails"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Lata_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "paint_can"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Deposito_Prateleira",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "container"
+    },
+    {
+     "key": "slots",
+     "value": "12"
+    }
+   ]
+  },
+  {
+   "name": "Estufa_Claraboia_D2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "-35.0"
+    }
+   ]
+  },
+  {
+   "name": "Estufa_Claraboia_D4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "-35.0"
+    }
+   ]
+  },
+  {
+   "name": "Estufa_Claraboia_E2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "35.0"
+    }
+   ]
+  },
+  {
+   "name": "Estufa_Claraboia_E4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "35.0"
+    }
+   ]
+  },
+  {
+   "name": "Estufa_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-100.0"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Axe",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "axe"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Crowbar",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "crowbar"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Hammer",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "hammer"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Hoe",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "hoe"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Pitchfork",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "pitchfork"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Rake",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "rake"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Saw",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "saw"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Shovel",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "shovel"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Ferramenta_Wrench",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "wrench"
+    },
+    {
+     "key": "durability",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Galinheiro_Ninhos_Tampa",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "-70.0"
+    }
+   ]
+  },
+  {
+   "name": "Galinheiro_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "70.0"
+    }
+   ]
+  },
+  {
+   "name": "Galinheiro_Portao",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    }
+   ]
+  },
+  {
+   "name": "Galinheiro_Portinhola",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "slide"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "distance",
+     "value": "-0.45"
+    }
+   ]
+  },
+  {
+   "name": "Garagem_Bancada",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "craft"
+    }
+   ]
+  },
+  {
+   "name": "Garagem_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-95.0"
+    }
+   ]
+  },
+  {
+   "name": "Garagem_Portao_D",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-75.0"
+    }
+   ]
+  },
+  {
+   "name": "Garagem_Portao_E",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "75.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Cabos",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "repair"
+    },
+    {
+     "key": "item",
+     "value": "cable"
+    },
+    {
+     "key": "state",
+     "value": "intact"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Chave",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "angle",
+     "value": "30.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Escape",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "effect"
+    },
+    {
+     "key": "effect",
+     "value": "smoke"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Galao_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "fuel_can"
+    },
+    {
+     "key": "amount",
+     "value": "20.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Galao_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "fuel_can"
+    },
+    {
+     "key": "amount",
+     "value": "8.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Galao_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "fuel_can"
+    },
+    {
+     "key": "amount",
+     "value": "0.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Janela",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "80.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Motor",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "use"
+    },
+    {
+     "key": "state",
+     "value": "off"
+    },
+    {
+     "key": "fuel",
+     "value": "0.35"
+    },
+    {
+     "key": "noise_radius",
+     "value": "30.0"
+    },
+    {
+     "key": "powers",
+     "value": "Quadro_Gerador"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Partida",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pull"
+    },
+    {
+     "key": "axis",
+     "value": "-X"
+    },
+    {
+     "key": "distance",
+     "value": "0.5"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Tambor",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "container"
+    },
+    {
+     "key": "item",
+     "value": "fuel"
+    },
+    {
+     "key": "capacity",
+     "value": "200.0"
+    },
+    {
+     "key": "amount",
+     "value": "60.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Tampa",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "180.0"
+    }
+   ]
+  },
+  {
+   "name": "Gerador_Tanque",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "refuel"
+    },
+    {
+     "key": "item",
+     "value": "fuel"
+    },
+    {
+     "key": "capacity",
+     "value": "15.0"
+    }
+   ]
+  },
+  {
+   "name": "Horta_Portao",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-95.0"
+    }
+   ]
+  },
+  {
+   "name": "Lixo_Geladeira_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-115.0"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Andar2_20",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Andar2_21",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Andar2_22",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Andar2_24",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Andar2_25",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Andar2_26",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_01",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_02",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_03",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_04",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_05",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_06",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_07",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Porao_08",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_5",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_6",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_7",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Rua_8",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "100.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Terreo_11",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Terreo_12",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "-95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Terreo_14",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Terreo_15",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Porta_Terreo_17",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "95.0"
+    },
+    {
+     "key": "locked",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "power_box"
+    },
+    {
+     "key": "feeds",
+     "value": "kitchen,living,bedrooms,basement,attic,porch,greenhouse"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Chave_Geral",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "angle",
+     "value": "60.0"
+    },
+    {
+     "key": "circuit",
+     "value": "0"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "1"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "2"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "3"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "4"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_5",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "5"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_6",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "6"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_7",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "7"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Disjuntor_8",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "8"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Casa_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "110.0"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "power_box"
+    },
+    {
+     "key": "feeds",
+     "value": "garage"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Chave_Geral",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "angle",
+     "value": "60.0"
+    },
+    {
+     "key": "circuit",
+     "value": "0"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "1"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "2"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "3"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "4"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_5",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "5"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_6",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "6"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_7",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "7"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Disjuntor_8",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "8"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Garagem_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "110.0"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "power_box"
+    },
+    {
+     "key": "feeds",
+     "value": "house,well,water_tower,radio"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Chave_Geral",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "angle",
+     "value": "60.0"
+    },
+    {
+     "key": "circuit",
+     "value": "0"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "1"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "2"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_3",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "3"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_4",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "4"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_5",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "5"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_6",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "6"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_7",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "7"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Disjuntor_8",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "25.0"
+    },
+    {
+     "key": "circuit",
+     "value": "8"
+    },
+    {
+     "key": "on",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Quadro_Gerador_Porta",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "open"
+    },
+    {
+     "key": "axis",
+     "value": "Z"
+    },
+    {
+     "key": "angle",
+     "value": "110.0"
+    }
+   ]
+  },
+  {
+   "name": "Solar_Cabos",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "repair"
+    },
+    {
+     "key": "item",
+     "value": "cable"
+    },
+    {
+     "key": "state",
+     "value": "intact"
+    }
+   ]
+  },
+  {
+   "name": "Solar_Controlador",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "inspect"
+    },
+    {
+     "key": "input",
+     "value": "solar"
+    },
+    {
+     "key": "output",
+     "value": "battery"
+    }
+   ]
+  },
+  {
+   "name": "Solar_Inversor",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "use"
+    },
+    {
+     "key": "input",
+     "value": "battery"
+    },
+    {
+     "key": "powers",
+     "value": "Quadro_Gerador"
+    },
+    {
+     "key": "state",
+     "value": "off"
+    }
+   ]
+  },
+  {
+   "name": "Solar_Inversor_Chave",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "toggle"
+    },
+    {
+     "key": "axis",
+     "value": "Y"
+    },
+    {
+     "key": "angle",
+     "value": "30.0"
+    },
+    {
+     "key": "on",
+     "value": "False"
+    }
+   ]
+  },
+  {
+   "name": "Tapete_Queimado",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "move"
+    },
+    {
+     "key": "axis",
+     "value": "X"
+    },
+    {
+     "key": "distance",
+     "value": "1.75"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Calca",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "trousers"
+    },
+    {
+     "key": "wet",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Camisa",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "shirt"
+    },
+    {
+     "key": "wet",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Camisa_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "shirt"
+    },
+    {
+     "key": "wet",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Cesto",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "container"
+    },
+    {
+     "key": "slots",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Corda_1",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "hang"
+    },
+    {
+     "key": "slots",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Corda_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "hang"
+    },
+    {
+     "key": "slots",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Lencol",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "sheet"
+    },
+    {
+     "key": "wet",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Lencol_2",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "sheet"
+    },
+    {
+     "key": "wet",
+     "value": "True"
+    }
+   ]
+  },
+  {
+   "name": "Varal_Toalha",
+   "properties": [
+    {
+     "key": "interaction",
+     "value": "pickup"
+    },
+    {
+     "key": "item",
+     "value": "towel"
+    },
+    {
+     "key": "wet",
+     "value": "True"
+    }
+   ]
+  }
+ ],
+ "held": []
+}

@@ -1,0 +1,7 @@
+{
+    "name": "NothingOutside.Editor",
+    "rootNamespace": "NothingOutside.EditorTools",
+    "references": ["NothingOutside", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

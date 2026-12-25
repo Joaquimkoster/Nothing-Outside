@@ -101,7 +101,7 @@ The radio serves as a connection to the outside world, providing information, un
 
 ## Character Development
 
-Both characters are original low-poly models designed for the game's retro visual identity, and either one can be played. They share the same technical base but are fully independent: each has its own model, clothes, animations and scripts. Clothing is modular: every garment follows the character's skeleton and can be changed at any time.
+Both characters are original low-poly models designed for the game's retro visual identity, and either one can be played. They share the same scripts and tools but are fully independent: each has its own model, clothes, animations and state, and both can be in the scene at once. Clothing is modular: every garment follows the character's skeleton and can be changed at any time.
 
 ### Thomas William Carter
 
@@ -151,6 +151,7 @@ The playable character and the clothes are chosen in the Inspector of the `Playe
 | Left Ctrl | Crouch (hold) |
 | Space | Jump |
 | Mouse | Look around |
+| E | Use (doors, gates, hatch) |
 | M | First / third person |
 | Mouse wheel | Zoom (third person) |
 | Right mouse button | Look around freely while walking (third person) |
@@ -355,24 +356,39 @@ Unity `.meta` files must be preserved in version control.
 ## Project Structure
 
     Nothing Outside/
-    ├── ArtSource/
-    │   ├── Kate/
-    │   └── Thomas/
+    ├── ArtSource/              Blender sources (not imported by Unity)
+    │   ├── Kate/  Thomas/      .blend + Metadata (clothes, outfits, clips)
+    │   └── Map/                Map.blend + export_map.py
+    ├── Tools/
+    │   └── CharacterPipeline/  export, validation, tests and installation, shared by every character
     ├── Assets/
-    │   ├── Kate/
-    │   ├── Scenes/
-    │   ├── Scripts/
-    │   ├── Settings/
-    │   └── Thomas/
-    ├── Packages/
-    ├── ProjectSettings/
+    │   ├── Kate/  Thomas/      one package per character: config, prefab, model, clips, textures
+    │   ├── Map/                generated map
+    │   ├── Scenes/  Settings/
+    │   └── Scripts/
+    │       ├── Characters/     movement, clothes, configuration
+    │       ├── Player/         input, control, cameras
+    │       ├── Map/            draw distances, doors, interaction
+    │       ├── Editor/
+    │       └── Tests/
+    ├── Packages/  ProjectSettings/
     ├── docs/
-    │   └── images/
-    ├── .gitignore
-    ├── .gitattributes
+    ├── CHANGELOG.md
     └── README.md
 
-Additional folders will be created as development progresses.
+### Setup
+
+1. Install Git LFS (`git lfs install`), then clone. Models, textures and `.blend` files come through LFS.
+2. Open the folder with Unity 6000.7.1f1 and the scene `Assets/Scenes/Prototype.unity`.
+3. Only to change models: Blender 5.x and Python 3.
+
+| To | Run |
+|---|---|
+| Update a character after editing the `.blend` | `bash Tools/CharacterPipeline/make_unity.sh Kate` |
+| Export the map | `blender -b ArtSource/Map/Map.blend --python ArtSource/Map/export_map.py`, then **Map > Build** in Unity |
+| Test | **Window > General > Test Runner**, and `python3 Tools/CharacterPipeline/tests.py` |
+
+Technical details, in Portuguese: `docs/Personagem_Camera_Roupas.md`.
 
 ---
 

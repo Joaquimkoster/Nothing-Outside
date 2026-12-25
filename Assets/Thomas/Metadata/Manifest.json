@@ -101,8 +101,8 @@
    "sha256": "5f1d24e7d79982368e471040d957bcce6b7852b9d028c08fd0bff004a57fe116",
    "guid": "6374eb49a0c60f1c6a2ced30e1c6c19a"
   },
-  "Animations/Thomas_Animator.controller": {
-   "sha256": "27c6438d39659065fee589456400dfce91e9d0e4ea3adaa8518ecfcae67d8ca3",
+  "Animations/Thomas.controller": {
+   "sha256": "0664b241e5bf626a1e0b4b29371a95877711edbaf455299d4895b8f47acc593c",
    "guid": "42cc27a4238a028759955010f65e1e1c"
   },
   "Animations/Walk_Backward.fbx": {
@@ -250,7 +250,7 @@
    "guid": "4fe39948ed607575687d169ae5da2e3f"
   },
   "Prefabs/Thomas.prefab": {
-   "sha256": "bd6ef1b2f96f2112069e873bd76ef74775f79aaf77801b44537d88f02200a16c",
+   "sha256": "ce0a7c23643d79f4259a28d36b215466176c224904f3ed0b0044725cea93dfe2",
    "guid": "2249da50a167d6ed58cbc65b523276ab"
   },
   "Textures/Accessories/T_Thomas_Backpack_Small.png": {

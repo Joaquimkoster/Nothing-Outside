@@ -6,7 +6,7 @@ Personagem do Nothing Outside. É independente: arquivos, scripts, prefab, Anima
 |---|---|
 | `Kate.blend` | Personagem, 19 roupas, 32 animações e texturas. É o arquivo para editar |
 | `Metadata/` | O que existe e como se comporta: peças, aparência, conjuntos, animações, limites |
-| `Scripts/` | Exportação, validação e testes |
+| `Scripts/` | Só o atalho do painel do Blender; as ferramentas, comuns a todos, estão em `Tools/CharacterPipeline` |
 | `CHANGELOG.md` | O que mudou |
 | `.build/` | Exportações e projeto de teste. Temporário, fora do git; pode ser apagado |
 
@@ -15,7 +15,7 @@ A Unity não importa esta pasta. O que o jogo usa está em `Assets/Kate`, e a es
 ## Depois de mudar a Kate
 
 1. Salve o `Kate.blend`.
-2. Na raiz do projeto, rode `bash ArtSource/Kate/Scripts/make_unity.sh`.
+2. Na raiz do projeto, rode `bash Tools/CharacterPipeline/make_unity.sh Kate`.
 
 Ele exporta, compara os FBX com o `.blend`, testa em um projeto Unity separado, junto com o Thomas, e só então atualiza `Assets/Kate`. Se algo falhar, o jogo fica como estava.
 
@@ -40,7 +40,7 @@ No Blender, o painel **Kate** fica na barra lateral (tecla N).
 Arraste `Kate/Prefabs/Kate.prefab` para a cena. Ela não lê teclado: qualquer coisa que a mova (NavMeshAgent, script, cena) já faz as pernas andarem.
 
 ```csharp
-var roupa = kate.GetComponent<KateOutfit>();
+var roupa = kate.GetComponent<CharacterOutfit>();
 roupa.ApplyPreset("Summer");                          // Exploration, Indoor, Sleeping, Summer, Base
 var r = roupa.Equip("Belt_Woven");                    // if (!r) r.reason diz por que foi recusado
 roupa.Unequip("Jacket_Denim");
@@ -128,7 +128,7 @@ O shader ainda não existe; só os dados que ele vai usar.
 ```json
 {"id": "Wave", "displayName": "Acenar", "loop": false}
 ```
-4. Salve e rode `bash ArtSource/Kate/Scripts/make_unity.sh`.
+4. Salve e rode `bash Tools/CharacterPipeline/make_unity.sh Kate`.
 5. No Unity, ligue o clipe ao `Kate.controller` à mão, se quiser: **a exportação completa esse arquivo, nunca o refaz**, e o que você criou ali fica. O loop é configurado sozinho.
 
 Para a exportação cuidar também do estado, declare-o em `controller`, no mesmo arquivo:
@@ -239,7 +239,7 @@ São objetos vazios presos aos ossos. Entram no FBX do personagem, mas não nas 
 
 ## 9. Roupa nova
 
-Não é preciso mexer em Python nem em C#. `python3 ArtSource/Kate/Scripts/tests.py extensao` testa exatamente isto.
+Não é preciso mexer em Python nem em C#. `python3 Tools/CharacterPipeline/tests.py extensao` testa exatamente isto.
 
 1. Modele sobre o corpo com o nome `Kate_<Item>`, preso ao `Kate_Armature`, com um material `M_Kate_<Item>` e a textura nele.
 2. No Console Python, rode as duas linhas da seção 10 e depois `prepare_mesh('Kate_<Item>')`.
@@ -255,7 +255,7 @@ Não é preciso mexer em Python nem em C#. `python3 ArtSource/Kate/Scripts/tests
 }
 ```
 4. No painel **Kate** do Blender, clique em **Recarregar peças** e experimente.
-5. Salve e rode `bash ArtSource/Kate/Scripts/make_unity.sh`. A peça entra sozinha no catálogo.
+5. Salve e rode `bash Tools/CharacterPipeline/make_unity.sh Kate`. A peça entra sozinha no catálogo.
 
 ### Campos
 
@@ -326,18 +326,18 @@ Sem refazer o pacote, `outfit.AddMesh(renderer)` liga à Kate uma malha de outro
 
 No Console Python do Blender, com o `Kate.blend` aberto:
 ```python
-import sys; sys.path.insert(0, bpy.path.abspath('//Scripts'))
-from cc_foundation import *
+import sys; sys.path.insert(0, bpy.path.abspath('//../../Tools/CharacterPipeline'))
+from foundation import *
 validate()
 ```
 No terminal:
 
 | Comando | O que faz |
 |---|---|
-| `python3 ArtSource/Kate/Scripts/cc_meta.py` | Confere só os arquivos de `Metadata/` |
-| `python3 ArtSource/Kate/Scripts/tests.py` | Testes rápidos das regras, dos processos e da instalação |
-| `python3 ArtSource/Kate/Scripts/tests.py extensao` | Cria roupa, cabelo e animação temporários em uma cópia e testa tudo |
-| `python3 ArtSource/Kate/Scripts/tests.py animator` | Em uma cópia: edita o Animator à mão, exporta de novo e confere que nada se perdeu |
+| `python3 Tools/CharacterPipeline/meta.py ArtSource/Kate/Metadata` | Confere só os arquivos de `Metadata/` |
+| `python3 Tools/CharacterPipeline/tests.py` | Testes rápidos das regras, dos processos e da instalação |
+| `python3 Tools/CharacterPipeline/tests.py extensao` | Cria roupa, cabelo e animação temporários em uma cópia e testa tudo |
+| `python3 Tools/CharacterPipeline/tests.py animator` | Em uma cópia: edita o Animator à mão, exporta de novo e confere que nada se perdeu |
 
 Os limites da validação e o motivo de cada um estão em `Metadata/validation.json`. O resultado sai em `.build/relatorio.md`.
 

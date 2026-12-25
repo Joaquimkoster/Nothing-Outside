@@ -6,14 +6,14 @@ Aqui fica o personagem editável. A Unity não importa esta pasta; o que o jogo 
 |---|---|
 | `Thomas.blend` | Personagem, 19 roupas, 32 animações e texturas |
 | `Metadata/` | O que existe e como se comporta: peças, aparência, conjuntos, animações, limites |
-| `Scripts/` | Exportação, validação, testes e instalação |
+| `Scripts/` | Só o atalho do painel do Blender; as ferramentas, comuns a todos, estão em `Tools/CharacterPipeline` |
 | `Guia.md` | Como criar roupa, cabelo, animação ou expressão |
 | `CHANGELOG.md` | O que mudou, o que foi testado e o que ainda falta |
 | `.build/` | Exportações e projeto de teste. Temporário, fora do git; pode ser apagado |
 
 ## Depois de mudar o personagem
 1. Salve o `Thomas.blend`.
-2. Na raiz do projeto, rode `bash ArtSource/Thomas/Scripts/make_unity.sh`.
+2. Na raiz do projeto, rode `bash Tools/CharacterPipeline/make_unity.sh Thomas`.
 
 Ele confere, exporta, compara os FBX com o `.blend`, testa em um projeto Unity separado e, se tudo passar, atualiza `Assets/Thomas`. Se algo falhar, o jogo fica como estava.
 
@@ -48,11 +48,10 @@ Cada assunto tem um só arquivo de origem. Os de `Assets/Thomas/Metadata` são g
 | `character.json` | Corpo e cabeça, materiais, regiões, encaixes, mapa Humanoid | `CharacterFoundation.json` |
 | `skeleton_lock.json` | Ossos travados | só a hierarquia, em `CharacterFoundation.json` |
 | `validation.json` | Limites da validação e seus motivos | não vai |
-| `schema.json` | Formato dos arquivos acima | não vai |
 
 | Em `Assets/Thomas/Metadata` | Quem usa |
 |---|---|
-| `ClothingCatalog.json`, `OutfitPresets.json`, `AppearanceCatalog.json` | O jogo rodando (`ThomasOutfit`) |
+| `ClothingCatalog.json`, `OutfitPresets.json`, `AppearanceCatalog.json` | O jogo rodando (`CharacterOutfit`) |
 | `Animations.json`, `CharacterFoundation.json` | O editor da Unity: importação e montagem do prefab |
 | `Manifest.json` | A instalação: lista, SHA-256 e GUID de cada arquivo gerado |
 
@@ -60,9 +59,9 @@ Todos levam `schemaVersion` (formato) e `buildId` (de qual exportação vieram).
 
 ## O que a instalação pode mudar
 
-Só estes arquivos de `Assets/Thomas`: `Models/Thomas_Modular.fbx`, `Animations/*.fbx`, `Animations/Thomas_Animator.controller`, `Textures/*/T_Thomas_*.png`, `Materials/M_Thomas_*.mat`, `Prefabs/Thomas.prefab` e `Metadata/*.json`. Scripts, cenas e qualquer outro arquivo ficam intocados.
+Só estes arquivos de `Assets/Thomas`: `Models/Thomas_Modular.fbx`, `Animations/*.fbx`, `Animations/Thomas.controller`, `Textures/*/T_Thomas_*.png`, `Materials/M_Thomas_*.mat`, `Prefabs/Thomas.prefab` e `Metadata/*.json`. Scripts, cenas e qualquer outro arquivo ficam intocados.
 
-Se um deles foi editado à mão, a instalação para e diz qual (código 3). Mudanças permanentes no prefab vão em `ThomasBuilder.cs`, ou em um Prefab Variant fora da lista.
+Se um deles foi editado à mão, a instalação para e diz qual (código 3). Mudanças permanentes no prefab vão em `CharacterBuilder.cs`, ou em um Prefab Variant fora da lista.
 
 **O Animator é a exceção:** pode ser editado à vontade no Unity. A exportação só completa o que está em `controller`, no `animations.json`, e confere antes de instalar que nenhum estado, camada, parâmetro ou ligação sumiu. Se você o editar enquanto o teste roda, a instalação para e pede para rodar de novo. Detalhes na seção 5 do `Guia.md`.
 

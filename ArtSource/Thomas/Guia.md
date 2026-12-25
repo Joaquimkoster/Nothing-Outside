@@ -90,8 +90,8 @@ O shader ainda não existe; só os dados que ele vai usar.
 ```json
 {"id": "Wave", "displayName": "Acenar", "loop": false}
 ```
-4. Salve e rode `Scripts/make_unity.sh`.
-5. No Unity, ligue o clipe ao `Thomas_Animator` à mão, se quiser: **a exportação completa esse arquivo, nunca o refaz**, e o que você criou ali fica. O loop é configurado sozinho.
+4. Salve e rode `bash Tools/CharacterPipeline/make_unity.sh Thomas`.
+5. No Unity, ligue o clipe ao `Thomas.controller` à mão, se quiser: **a exportação completa esse arquivo, nunca o refaz**, e o que você criou ali fica. O loop é configurado sozinho.
 
 Para a exportação cuidar também do estado, declare-o em `controller`, no mesmo arquivo:
 ```json
@@ -286,17 +286,16 @@ Sem refazer o pacote, `outfit.AddMesh(renderer)` liga ao Thomas uma malha de out
 
 No Console Python do Blender, com o `Thomas.blend` aberto:
 ```python
-import sys; sys.path.insert(0, bpy.path.abspath('//Scripts'))
-from tf_foundation import *
+import sys; sys.path.insert(0, bpy.path.abspath('//../../Tools/CharacterPipeline'))
+from foundation import *
 validate()
 ```
 No terminal:
 
-| Comando (em `Scripts/`) | O que faz |
+| Comando (em `Tools/CharacterPipeline/`) | O que faz |
 |---|---|
-| `python3 tf_meta.py` | Confere só os arquivos de `Metadata/` |
-| `python3 tf_meta.py migrar [pasta]` | Passa arquivos de `Metadata/` da versão 2 para a 3 |
-| `bash make_unity.sh so-exportar` | Exporta e compara com o `.blend`, sem abrir a Unity |
+| `python3 meta.py ArtSource/Thomas/Metadata` | Confere só os arquivos de `Metadata/` |
+| `bash make_unity.sh Thomas so-exportar` | Exporta e compara com o `.blend`, sem abrir a Unity |
 | `python3 tests.py` | Testes rápidos das regras, dos processos e da instalação |
 | `python3 tests.py extensao` | Cria roupa, cabelo e animação temporários em uma cópia e testa tudo, sem mudar o jogo |
 | `python3 tests.py animator` | Em uma cópia do projeto: edita o Animator à mão, exporta e instala de novo, e confere que nada se perdeu |
@@ -324,7 +323,6 @@ Se a instalação falhar no meio, os arquivos voltam sozinhos. Se o computador d
 | Salvamento com `zipped` e `hoodUp` | `states`, por peça | `Restore` converte. O valor vai para a peça vestida que tem zíper ou capuz; sem nenhuma, para todas que têm. |
 | Salvamento com `hair`, `beard`... (nome da malha) | `appearance`, por id | `Restore` converte, também por `formerMeshes`. |
 | Cena ou prefab com `jacketZipped`, `hair`... | Listas `states` e `appearance` | Sozinho, ao abrir. |
-| `outfits.json` com `jacketZipped`; `requiresSlots`; cabelo em `baseParts` | `states`; `requires`; `appearance.json` | `python3 tf_meta.py migrar` |
 
 `Save()` ainda escreve os campos antigos, então a versão anterior do jogo lê um salvamento novo (sem o estado separado por peça).
 

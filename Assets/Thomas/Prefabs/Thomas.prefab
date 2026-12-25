@@ -760,9 +760,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7513170863909136001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f99a0d331174bdbdc8d9e516c45fe7e5, type: 3}
+  m_Script: {fileID: 11500000, guid: 7de9859c10064460e8b3032d72d09d7d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThomasOutfit
+  m_EditorClassIdentifier: NothingOutside::NothingOutside.Characters.CharacterOutfit
   catalogJson: {fileID: 4900000, guid: bc1e5f0ab8ece6c059b32476c8394eee, type: 3}
   presetsJson: {fileID: 4900000, guid: 22cc011ed1c507b95b64c9de930de272, type: 3}
   appearanceJson: {fileID: 4900000, guid: fb16da7acec9e1a26b094b1525c614e9, type: 3}
@@ -841,9 +841,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7513170863909136001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11ec2651ff3fc7f089e3dc3d0dbf1c03, type: 3}
+  m_Script: {fileID: 11500000, guid: 2afcd8fe9cc75346cbb197c1fa8b9284, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThomasMoveDirection
+  m_EditorClassIdentifier: NothingOutside::NothingOutside.Characters.CharacterMotion
   source: {fileID: 0}
   animator: {fileID: 3886564010854966849}
   damping: 0.1

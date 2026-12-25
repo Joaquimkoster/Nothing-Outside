@@ -131,5 +131,7 @@
     "bodyShapes": "Body_<Name>, same name on Body and every garment",
     "variants": "Thomas_Hair_<Name>, Thomas_Beard_<Name>, Thomas_Eyebrows_<Name>, Thomas_Eyes_<Name>",
     "textures": {"_OverlayMask": "R blood, G dirt, B wetness, A damage; on uv2", "_BodyPartMask": "32 x 1 strength per body part, sampled with uv1.y"}
-  }
+  },
+  "bodyPartRules": {"earBox": [0.0765, -0.001, 0.0285, 1.632, 1.684]},
+  "core": {"maxTextureSize": 256, "keepUnderwear": false, "followHierarchy": false}
 }
