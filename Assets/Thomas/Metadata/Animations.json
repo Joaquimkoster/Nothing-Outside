@@ -1,9 +1,306 @@
 {
- "schemaVersion": 2,
- "buildId": "80e97362664a7f01",
+ "schemaVersion": 3,
+ "buildId": "db71c73953a339e4",
  "character": "Thomas",
  "count": 32,
  "note": "in place unless rootMotion; naturalSpeed in m/s at playback speed 1; direction in degrees, 0 = forward, + = left",
+ "controller": {
+  "layer": "Base Layer",
+  "parameters": [
+   {
+    "name": "Speed",
+    "type": "float"
+   },
+   {
+    "name": "MoveX",
+    "type": "float"
+   },
+   {
+    "name": "MoveY",
+    "type": "float"
+   },
+   {
+    "name": "IsCrouching",
+    "type": "bool"
+   },
+   {
+    "name": "IsGrounded",
+    "type": "bool",
+    "default": true
+   },
+   {
+    "name": "IsFalling",
+    "type": "bool"
+   },
+   {
+    "name": "IsLongFall",
+    "type": "bool"
+   },
+   {
+    "name": "JumpTrigger",
+    "type": "trigger"
+   }
+  ],
+  "blendStates": [
+   {
+    "name": "Standing",
+    "default": true,
+    "position": [
+     300,
+     0
+    ],
+    "parameterX": "MoveX",
+    "parameterY": "MoveY",
+    "idle": "Idle",
+    "sets": [
+     {
+      "prefix": "Walk_",
+      "speed": 3
+     },
+     {
+      "prefix": "Run_",
+      "speed": 5.5
+     }
+    ]
+   },
+   {
+    "name": "Crouching",
+    "position": [
+     300,
+     240
+    ],
+    "parameterX": "MoveX",
+    "parameterY": "MoveY",
+    "idle": "Crouch_Idle",
+    "sets": [
+     {
+      "prefix": "Crouch_",
+      "speed": 1.5
+     }
+    ]
+   }
+  ],
+  "states": [
+   {
+    "name": "Crouch_Enter",
+    "clip": "Crouch_Enter",
+    "speed": 1.6,
+    "position": [
+     160,
+     120
+    ]
+   },
+   {
+    "name": "Crouch_Exit",
+    "clip": "Crouch_Exit",
+    "speed": 1.6,
+    "position": [
+     440,
+     120
+    ]
+   },
+   {
+    "name": "Jump_Start",
+    "clip": "Jump_Start",
+    "speed": 2,
+    "position": [
+     700,
+     -80
+    ]
+   },
+   {
+    "name": "Jump_Airborne",
+    "clip": "Jump_Airborne",
+    "speed": 1,
+    "position": [
+     940,
+     0
+    ]
+   },
+   {
+    "name": "Jump_Land",
+    "clip": "Jump_Land",
+    "speed": 1.3,
+    "position": [
+     700,
+     80
+    ]
+   },
+   {
+    "name": "Fall_Loop",
+    "clip": "Fall_Loop",
+    "speed": 1,
+    "position": [
+     700,
+     240
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "from": "Standing",
+    "to": "Crouch_Enter",
+    "duration": 0.08,
+    "when": [
+     "IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Enter",
+    "to": "Crouch_Exit",
+    "duration": 0.1,
+    "when": [
+     "!IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Enter",
+    "to": "Crouching",
+    "duration": 0.1,
+    "exitTime": 0.85
+   },
+   {
+    "from": "Crouching",
+    "to": "Crouch_Exit",
+    "duration": 0.08,
+    "when": [
+     "!IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Crouch_Enter",
+    "duration": 0.1,
+    "when": [
+     "IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Standing",
+    "duration": 0.1,
+    "exitTime": 0.85
+   },
+   {
+    "from": "Standing",
+    "to": "Jump_Start",
+    "duration": 0.05,
+    "when": [
+     "JumpTrigger"
+    ]
+   },
+   {
+    "from": "Jump_Start",
+    "to": "Jump_Airborne",
+    "duration": 0.08,
+    "exitTime": 0.9
+   },
+   {
+    "from": "Jump_Airborne",
+    "to": "Jump_Land",
+    "duration": 0.06,
+    "when": [
+     "IsGrounded"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Standing",
+    "duration": 0.15,
+    "exitTime": 0.25,
+    "when": [
+     "Speed>0.5"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Standing",
+    "duration": 0.12,
+    "exitTime": 0.9
+   },
+   {
+    "from": "Standing",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Crouching",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Crouch_Enter",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Jump_Airborne",
+    "to": "Fall_Loop",
+    "duration": 0.25,
+    "when": [
+     "IsLongFall"
+    ]
+   },
+   {
+    "from": "Fall_Loop",
+    "to": "Crouching",
+    "duration": 0.15,
+    "when": [
+     "IsGrounded",
+     "IsCrouching"
+    ]
+   },
+   {
+    "from": "Fall_Loop",
+    "to": "Jump_Land",
+    "duration": 0.06,
+    "when": [
+     "IsGrounded"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Jump_Start",
+    "duration": 0.05,
+    "when": [
+     "JumpTrigger"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Jump_Start",
+    "duration": 0.05,
+    "when": [
+     "JumpTrigger"
+    ]
+   }
+  ]
+ },
  "animations": [
   {
    "id": "Idle",

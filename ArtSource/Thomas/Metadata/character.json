@@ -1,14 +1,10 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "character": "Thomas",
   "units": "meters",
   "baseParts": [
     {"part": "Body", "mesh": "Thomas_Body", "material": "M_Thomas_Body", "default": true},
-    {"part": "Head", "mesh": "Thomas_Head", "material": "M_Thomas_Head", "default": true},
-    {"part": "Eyes", "mesh": "Thomas_Eyes", "material": "M_Thomas_Head", "default": true},
-    {"part": "Eyebrows", "mesh": "Thomas_Eyebrows", "material": "M_Thomas_Hair", "default": true},
-    {"part": "Hair", "mesh": "Thomas_Hair", "material": "M_Thomas_Hair", "default": true, "shapeKeys": ["Hat_Compress"]},
-    {"part": "Beard", "mesh": "Thomas_Beard", "material": "M_Thomas_Hair", "default": true}
+    {"part": "Head", "mesh": "Thomas_Head", "material": "M_Thomas_Head", "default": true}
   ],
   "materials": [
     {"name": "M_Thomas_Body", "texture": "Textures/Body/T_Thomas_Body.png", "alphaClip": false},

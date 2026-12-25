@@ -4,7 +4,7 @@ Documento de passagem para outra pessoa ou IA. Descreve o que existe no projeto 
 
 - **Motor:** Unity 6000.7.1f1, URP 17.7.0, Input System 6.7.0 (só o sistema novo; a API `Input` antiga não funciona).
 - **Jogo:** terror psicológico e sobrevivência em primeira pessoa, visual low-poly PSX/PS2.
-- **Personagem:** Thomas, homem adulto, cerca de 1,80 m.
+- **Personagens:** Thomas William Carter e Kate Victoria Crawford (nos arquivos, `Thomas` e `Kate`). Joga-se com um por vez; a escolha fica no Inspector do `Player`. Cada um tem pasta, scripts, roupas e Animator próprios.
 - **Cena de trabalho:** `Assets/Scenes/Prototype.unity`.
 - **Estado:** protótipo. Existem movimento, primeira e terceira pessoa, animações de locomoção e troca de roupa.
 
@@ -14,8 +14,8 @@ Documento de passagem para outra pessoa ou IA. Descreve o que existe no projeto 
 |---|---|
 | `PlayerController.cs`, cena `Prototype` (chão, cubos, luz) | já existiam; o código do `PlayerController` **não foi alterado** |
 | Personagem antigo (`Nothing_Outside_Survivor_Animated` e `PlayerAnimator.controller`) | **removido**; continua no histórico do git |
-| Tudo em `Assets/Thomas` | gerado a partir do Blender por scripts |
-| `ThirdPersonView.cs`, `WardrobeMenu.cs` | novos, feitos para este projeto |
+| Tudo em `Assets/Thomas` e `Assets/Kate` | gerado a partir do Blender por scripts |
+| `ThirdPersonView.cs`, `PlayerCharacter.cs` | novos, feitos para este projeto |
 
 ## 2. Arquivos
 
@@ -25,7 +25,9 @@ Assets/
   Scripts/Player/
     PlayerController.cs             movimento, pulo, agachar, câmera em 1ª pessoa
     ThirdPersonView.cs              tecla M e a câmera de fora
-    WardrobeMenu.cs                 tecla Tab e o menu de roupas
+    PlayerCharacter.cs              com quem se joga: Thomas ou Kate
+    Editor/PlayerCharacterEditor.cs o Inspector dele: escolha e roupas
+  Kate/                           pacote da Kate, com a mesma organização do Thomas
   Thomas/                           pacote do personagem (gerado; ver seção 9)
     Prefabs/Thomas.prefab
     Models/Thomas_Modular.fbx       esqueleto + 27 malhas + 9 encaixes
@@ -34,27 +36,34 @@ Assets/
     Materials/, Textures/           um par por peça
     Metadata/ClothingCatalog.json   itens, slots, capacidades e o que cada roupa esconde
     Metadata/OutfitPresets.json     os 5 conjuntos
+    Metadata/AppearanceCatalog.json cabelo, barba, sobrancelhas e olhos
     Metadata/Animations.json        duração, loop e canais
     Metadata/CharacterFoundation.json  partes da base, materiais, ossos e encaixes
     Metadata/Manifest.json          lista e SHA-256 dos arquivos gerados
-    Scripts/ThomasOutfit.cs         sistema de roupas
+    Scripts/ModularOutfit.cs        sistema de roupas e aparência, serve a qualquer personagem
+    Scripts/WardrobeRules.cs        o que pode ser usado junto
+    Scripts/ThomasOutfit.cs         o do Thomas: ModularOutfit mais os atalhos antigos
     Scripts/ThomasMoveDirection.cs  direção do movimento e queda para o Animator
     Scripts/Editor/ThomasImport.cs  configura a importação sozinho
     Scripts/Editor/ThomasBuilder.cs menu Thomas > Montar prefab
+    Scripts/Editor/AnimatorMerge.cs completa o Animator sem refazê-lo
 ```
 
 ## 3. Hierarquia na cena
 
 ```
-Player    CharacterController, PlayerController, ThirdPersonView, WardrobeMenu
+Player    CharacterController, PlayerController, PlayerCharacter, ThirdPersonView
 ├ Main Camera                              câmera da primeira pessoa
-└ Thomas  (prefab)                         Animator, ThomasOutfit, ThomasMoveDirection
+├ Thomas  (prefab)                         Animator, ThomasOutfit, ThomasMoveDirection
+└ Kate  (prefab)                         Animator, KateOutfit, KateMotion
 ```
 
-- `Thomas` fica em posição local `(0, -0.08, -0.18)`, rotação 0, escala 1.
+Só o escolhido fica ativo; o outro fica desligado na Hierarchy.
+
+- `Thomas` e `Kate` ficam em posição local `(0, -0.08, -0.18)`, rotação 0, escala 1.
   - **-0.18 em Z:** ao correr, o corpo se inclina. Sem esse recuo a câmera entra na cabeça.
   - **-0.08 em Y:** o `CharacterController` flutua o valor do Skin Width (0,08 m). Isso encosta os pés no chão.
-- No `PlayerController`, `animator` aponta para o Thomas e `headBone` para o osso `Head`.
+- No `PlayerController`, `animator` e `headBone` (osso `Head`) apontam para o escolhido. O `PlayerCharacter` liga isso sozinho.
 - O jogador olha para +Z. A esquerda do personagem é -X.
 
 ## 4. Controles
@@ -66,13 +75,11 @@ Player    CharacterController, PlayerController, ThirdPersonView, WardrobeMenu
 | Ctrl esquerdo | agachar, segurando (1,5 m/s) | PlayerController |
 | Espaço | pular (0,8 m) | PlayerController |
 | Mouse | 1ª pessoa: girar o corpo e olhar. 3ª pessoa: girar a câmera em volta dele | PlayerController / ThirdPersonView |
-| Roda do mouse | zoom na 3ª pessoa e no menu de roupas (0,7 a 5 m) | ThirdPersonView |
+| Roda do mouse | zoom na 3ª pessoa (0,7 a 5 m) | ThirdPersonView |
 | Botão direito | andando na 3ª pessoa: olhar em volta sem mudar de rumo | ThirdPersonView |
 | M | primeira / terceira pessoa | ThirdPersonView |
-| Tab | abrir / fechar roupas | WardrobeMenu |
-| Setas | navegar e trocar, com o menu aberto | WardrobeMenu |
 
-As teclas são lidas direto de `Keyboard.current` e `Mouse.current`. O arquivo `InputSystem_Actions.inputactions` existe, mas nenhum script o usa. O `PlayerController` trava o cursor no início; por isso o menu usa teclas, não cliques.
+As teclas são lidas direto de `Keyboard.current` e `Mouse.current`. O `PlayerController` trava o cursor no início; no editor, Esc solta para mexer no Inspector.
 
 ## 5. Câmera
 
@@ -82,8 +89,10 @@ As teclas são lidas direto de `Keyboard.current` e `Mouse.current`. O arquivo `
 - `hideHead` está **desligado** na cena. Ligado, ele encolhe o osso `Head` a cada `LateUpdate`, e a cabeça some também na sombra.
 
 ### Ajustes de primeira pessoa feitos pelo `ThirdPersonView`
-- **Rosto:** com `hideFaceInFirstPerson`, cabeça, olhos, cabelo, barba, peças do slot Headwear e capuz levantado (`outfit.IsHeadMesh`) ficam em `ShadowsOnly`: não aparecem na câmera, mas a sombra continua inteira.
-- **Gola:** quando o corpo se inclina, o Thomas recua só o necessário para o pescoço ficar `neckDistance` (0,36 m) atrás da câmera. Por isso o Z local dele varia durante o jogo e volta a -0,18 parado.
+- **Rosto:** não é escondido. A câmera fica à frente dele, então ele não entra na imagem.
+- **Altura da Kate:** os olhos dela ficam mais baixos. No Play, a câmera desce `kateEyesLower` (0,14 m, no `PlayerCharacter`) em relação aos valores do `PlayerController`.
+- **Velocidade da Kate:** ela anda a 1,8 m/s, corre a 4 e agachada vai a 1, no Inspector do `PlayerCharacter`. O Animator dela foi feito para esses valores (`blendStates` em `Metadata/animations.json`); mudando muito, os pés deslizam. O Thomas usa os do `PlayerController`.
+- **Gola:** quando o corpo se inclina, o personagem recua só o necessário para o pescoço ficar `neckDistance` (0,36 m) atrás da câmera. Por isso o Z local dele varia durante o jogo e volta a -0,18 parado.
 
 ### Terceira pessoa (`ThirdPersonView`)
 - No `Start`, cria uma **segunda câmera** ("Third Person Camera") copiando a primeira. Só uma fica ligada por vez. A `Main Camera` não é movida, porque o `PlayerController` usa a posição local dela para agachar.
@@ -95,19 +104,21 @@ As teclas são lidas direto de `Keyboard.current` e `Mouse.current`. O arquivo `
 - **Paredes e chão:** `SphereCastAll` com raio 0,2 encurta a distância e ignora o próprio jogador.
 - **Sem espaço:** com menos de `minimumDistance` (0,8 m) livre, mostra a primeira pessoa até haver espaço.
 
-### Vista do guarda-roupa
-- `SetWardrobe(true)` escolhe uma direção com espaço, começando pela frente do personagem, e fixa a câmera desse lado.
-- O mouse na horizontal gira o corpo; na vertical inclina a câmera. A roda aproxima até o rosto.
-- O personagem aparece deslocado para a direita (`wardrobeSideOffset`), porque o menu ocupa a esquerda.
-- Ao fechar, volta para a vista em que estava.
-- **O jogo não pausa** e o jogador ainda pode andar com o menu aberto.
-
-Propriedades públicas: `IsThirdPerson`, `IsWardrobe`, `ViewCamera`.
+Propriedades públicas: `IsThirdPerson`, `ViewCamera`.
 **Atenção:** a `Main Camera` fica desligada na terceira pessoa. Uma mira ou interação por raio deve usar `player.playerCamera` (o Transform continua certo), não `Camera.main`.
 
 ## 6. Troca de roupas
 
-São duas camadas separadas: `ThomasOutfit` sabe vestir; `WardrobeMenu` é só a tela. Um inventário futuro deve chamar o `ThomasOutfit` direto.
+### No Inspector
+Selecione o `Player`. No componente **Player Character**:
+- **Jogar com:** Thomas ou Kate.
+- **Conjunto pronto:** veste um conjunto inteiro.
+- **Roupas:** uma caixa por peça, por grupo. Marcar veste e tira a que estava no mesmo lugar; desmarcar tira. Zíper e capuz aparecem embaixo da peça vestida.
+- Uma peça que não pode ser usada agora (cinto sem calça) é recusada, com o motivo escrito embaixo.
+- Fora do Play, a mudança fica na cena (salve com Ctrl+S) e aceita Ctrl+Z. No Play também funciona, mas volta ao que era quando parar.
+- Não há menu de roupas dentro do jogo. Um inventário futuro deve chamar o `ThomasOutfit` ou o `KateOutfit` direto.
+
+O resto desta seção descreve o Thomas. A Kate segue as mesmas regras, com as peças dela, listadas em `Assets/Kate/Metadata`.
 
 ### Princípio
 Todas as roupas já estão dentro do prefab, com peso nos mesmos ossos. Vestir é **ligar a malha certa e desligar as outras**. Nada é instanciado, e toda roupa acompanha as animações.
@@ -134,7 +145,14 @@ Um item por slot: vestir tira o anterior do mesmo slot.
 | Summer | cueca, camiseta, bermuda, tênis |
 | Base | só a cueca |
 
-### O que `Refresh()` faz a cada mudança
+### Regras de uma troca
+- **Tudo ou nada:** a roupa final é calculada antes. Ou a troca inteira acontece, ou nada muda.
+- **Dependências:** o cinto precisa de uma calça. Tirar a calça tira o cinto junto; trocar por outra calça mantém o cinto; vestir o cinto sem calça é recusado.
+- **Estado por peça:** zíper e capuz são de cada peça e ficam guardados quando ela sai.
+- **Aviso:** `Changed` dispara uma vez por troca, já com o resultado final.
+- `Equip`, `Unequip`, `ApplyPreset`, `Wear`, `SetState`, `SetAppearance` e `Restore` devolvem `Result`: `ok`, `reason`, `added`, `removed`, `notes`.
+
+### O que acontece a cada mudança
 1. Lê os itens vestidos e junta as regras `hides` de cada um no catálogo.
 2. Liga as malhas visíveis: corpo, cabeça, olhos, sobrancelhas, cabelo, barba e roupas vestidas. Uma regra com região `*` esconde a peça inteira. Exemplo: qualquer calça esconde a cueca, e qualquer camisa esconde o cinto. Eles continuam vestidos, só não são desenhados.
 3. **Corta os triângulos cobertos** do corpo, das camisas e das calças, para a pele não atravessar a roupa. Cada triângulo tem um número de região no segundo UV: `região = floor(uv2.x * 16)`. O script cria uma cópia da malha sem as regiões escondidas.
@@ -146,23 +164,26 @@ Um item por slot: vestir tira o anterior do mesmo slot.
 
 **Jaqueta oliva:** um item com 4 estados (zíper e capuz). O capuz são duas malhas, `_HoodDown` e `_HoodUp`, e só uma aparece.
 
-**Nada disso está escrito no código por nome de peça.** O catálogo diz o que cada uma sabe fazer: `supportsZipper`, `supportsHood`, `variants`, `compressesHairWhen`, `fitShapes`, `fitSurface`. O campo `when` limita uma regra a um estado: `zipper.open`, `zipper.closed`, `hood.up` ou `hood.down`.
+**Nada disso está escrito no código por nome de peça.** O catálogo diz o que cada uma sabe fazer: `states`, `requires`, `variants`, `compressesHairWhen`, `fitShapes`, `fitSurface`. O campo `when` limita uma regra a um estado da própria peça: `zipper.open`, `hood.up` etc.
 
 ### API
 ```csharp
-var outfit = player.GetComponentInChildren<ThomasOutfit>();
+player.GetComponent<PlayerCharacter>().Choose(PlayerCharacter.Who.Kate);   // trocar de personagem
+var outfit = player.GetComponentInChildren<ThomasOutfit>();                  // ou KateOutfit
 outfit.ApplyPreset("Summer");
 outfit.Equip("Jacket_Olive");
 outfit.Unequip("Back");            // id do item ou nome do slot
-outfit.SetZipped(false);
-outfit.SetHood(true);
+outfit.SetState("Jacket_Olive", "zipper", "open");      // só esta peça
+string hood = outfit.GetState("Jacket_Olive", "hood");  // null se ela não tem
+outfit.SetAppearance("Beard", "");                      // sem barba; volta com "thomas_beard_default"
+var r = outfit.Equip("Belt_Leather");
+if (!r) Debug.Log(r.reason);
 bool on = outfit.IsEquipped("Beanie_Dark");
-bool zip = outfit.CanZip;          // alguma peça vestida tem zíper; CanHood para capuz
 var data = outfit.Save();          // serializável com JsonUtility
 outfit.Restore(data);
 outfit.Changed += AtualizarTela;
-foreach (var item in outfit.Items) { /* id, displayName, slot, capabilities */ }
-foreach (var slot in outfit.Slots) { /* id, displayName, na ordem do menu */ }
+foreach (var item in outfit.Items) { /* id, displayName, slot, states, requires */ }
+foreach (var slot in outfit.Slots) { /* id, displayName, na ordem do Inspector */ }
 ```
 
 ### Detalhes importantes
@@ -170,14 +191,9 @@ foreach (var slot in outfit.Slots) { /* id, displayName, na ordem do menu */ }
 - As malhas precisam de Read/Write ligado, porque o corte lê os triângulos.
 - O script tem `[ExecuteAlways]`: a roupa também aparece no editor.
 - O corpo-base é liso, estilo manequim. `keepUnderwear` (desligado) impede tirar a cueca.
-- `hair`, `beard`, `eyebrows` e `eyes` guardam o nome da malha de cada parte. Texto vazio tira a parte.
+- Os atalhos antigos continuam: `SetZipped`, `SetHood`, `jacketZipped`, `jacketHoodUp`, `CanZip` e `CanHood` falam da peça vestida mais externa que tem zíper ou capuz; `hair`, `beard`, `eyebrows` e `eyes` usam o nome da malha. Código novo deve usar os ids.
+- Salvamentos e cenas do formato anterior são convertidos sozinhos. Ver seção 13 do `Guia.md`.
 - `AddMesh(renderer)` liga aos ossos do Thomas uma malha vinda de outro FBX.
-
-### O menu (`WardrobeMenu`)
-- Monta a tela por código (uGUI) no `Start`; não há Canvas na cena.
-- Linhas: Conjunto, um slot por linha e, se alguma peça vestida tiver, Zíper e Capuz. "Personalizado" aparece quando a roupa não bate com nenhum conjunto.
-- Slots, nomes, ordem e itens vêm do catálogo. Uma roupa nova aparece sozinha.
-- É provisório: todas as roupas estão sempre liberadas e a escolha **não é salva** ao sair.
 
 ## 7. Personagem
 
@@ -206,7 +222,7 @@ foreach (var slot in outfit.Slots) { /* id, displayName, na ordem do menu */ }
 | Outros em loop | Idle, Crouch_Idle, Jump_Airborne, Fall_Loop |
 | Uma vez | Crouch_Enter, Crouch_Exit, Jump_Start, Jump_Land |
 
-**Pés sem deslizar:** cada clipe traz em `Animations.json` a velocidade real do passo (`naturalSpeed`) e a direção. O `ThomasBuilder` toca o clipe a *velocidade do controle ÷ naturalSpeed*. Se mudar `walkSpeed`, `runSpeed` ou `crouchSpeed` no `PlayerController`, mude também 3, 5,5 e 1,5 no `ThomasBuilder` e rode **Thomas > Montar prefab**.
+**Pés sem deslizar:** cada clipe traz em `Animations.json` a velocidade real do passo (`naturalSpeed`) e a direção. O Animator toca o clipe a *velocidade do controle ÷ naturalSpeed*. Se mudar `walkSpeed`, `runSpeed` ou `crouchSpeed` no `PlayerController`, mude também 3, 5,5 e 1,5 em `controller.blendStates`, no `ArtSource/Thomas/Metadata/animations.json`, e rode a exportação.
 
 ### Parâmetros do Animator
 
@@ -226,14 +242,15 @@ foreach (var slot in outfit.Slots) { /* id, displayName, na ordem do menu */ }
 
 ## 9. De onde vem o pacote e como alterar
 
-`Assets/Thomas` é gerado a partir de `ArtSource/Thomas`, neste repositório. A Unity não importa essa pasta.
+`Assets/Thomas` é gerado a partir de `ArtSource/Thomas`, neste repositório. A Unity não importa essa pasta. A Kate funciona do mesmo jeito: troque `Thomas` por `Kate` nos caminhos abaixo.
 
 1. O modelo é editado em `ArtSource/Thomas/Thomas.blend`; peças, conjuntos e animações são declarados em `ArtSource/Thomas/Metadata`.
 2. `bash ArtSource/Thomas/Scripts/make_unity.sh` exporta os FBX, compara com o `.blend` e testa em um projeto Unity separado (`ArtSource/Thomas/.build`, fora do git).
 3. Se tudo passar, o próprio script atualiza `Assets/Thomas`. Os GUIDs são mantidos, então a cena continua ligada. Se algo falhar no meio, tudo volta ao que era.
 
 Consequências:
-- `Thomas.prefab` e o Animator Controller são **refeitos** quando a exportação muda, por `Editor/ThomasBuilder.cs`. Se foram editados à mão, a instalação para e avisa. Mudanças permanentes neles vão nesse script, ou em um Prefab Variant e uma cópia do controller fora da pasta.
+- `Thomas.prefab` é **refeito** quando a exportação muda, por `Editor/ThomasBuilder.cs`. Se foi editado à mão, a instalação para e avisa. Mudanças permanentes vão nesse script, ou em um Prefab Variant.
+- **`Thomas_Animator.controller` pode ser editado no Unity.** A exportação completa o que falta e mantém o que é seu: estados, transições, camadas, máscaras, parâmetros, behaviours e ajustes. Eventos postos nos clipes também ficam.
 - Os scripts de `Assets/Thomas/Scripts` são os originais: podem ser editados ali, e a exportação os mantém.
 - Scripts do jogo ficam em `Assets/Scripts`.
 - Guia para criar roupa, cabelo, animação ou expressão: `ArtSource/Thomas/Guia.md`. Opções do comando e metadados: `ArtSource/Thomas/README.md`.
@@ -256,7 +273,7 @@ Consequências:
 
 1. Não alterar o `PlayerController` sem o dono do projeto pedir.
 2. Não renomear ossos, malhas, ids de itens, slots nem os números de região.
-3. Em `Assets/Thomas`, editar à mão só os scripts; ver seção 9.
+3. Em `Assets/Thomas`, editar à mão só os scripts e o Animator; ver seção 9.
 4. Usar só o Input System novo.
 5. Novos sistemas devem usar a API do `ThomasOutfit` e os parâmetros do Animator, sem ligar malhas ou tocar clipes direto.
 6. Manter o visual low-poly, com texturas pixeladas.

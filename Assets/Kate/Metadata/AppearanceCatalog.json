@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 3,
+ "buildId": "0faf6935239662a3",
+ "character": "Kate",
+ "bodyMesh": "Kate_Body",
+ "fixedMeshes": [
+  "Kate_Body",
+  "Kate_Head"
+ ],
+ "parts": [
+  {
+   "id": "Hair",
+   "displayName": "Cabelo",
+   "menuOrder": 1,
+   "optional": true,
+   "defaultItem": "kate_hair_default"
+  },
+  {
+   "id": "Eyebrows",
+   "displayName": "Sobrancelhas",
+   "menuOrder": 2,
+   "optional": true,
+   "defaultItem": "kate_eyebrows_default"
+  },
+  {
+   "id": "Eyes",
+   "displayName": "Olhos",
+   "menuOrder": 3,
+   "optional": false,
+   "defaultItem": "kate_eyes_default"
+  }
+ ],
+ "items": [
+  {
+   "id": "kate_eyes_default",
+   "displayName": "Olhos padrão",
+   "part": "Eyes",
+   "meshName": "Kate_Eyes",
+   "material": "M_Kate_Head",
+   "formerMeshes": [],
+   "style": "default",
+   "length": "",
+   "growthStage": -1,
+   "blendShapes": [],
+   "compressionShapes": [],
+   "lengthCm": 0,
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [],
+   "effects": [],
+   "triangles": 48
+  },
+  {
+   "id": "kate_eyebrows_default",
+   "displayName": "Sobrancelhas padrão",
+   "part": "Eyebrows",
+   "meshName": "Kate_Eyebrows",
+   "material": "M_Kate_Hair",
+   "formerMeshes": [],
+   "style": "default",
+   "length": "",
+   "growthStage": -1,
+   "blendShapes": [],
+   "compressionShapes": [],
+   "lengthCm": 0,
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [],
+   "effects": [],
+   "triangles": 12
+  },
+  {
+   "id": "kate_hair_default",
+   "displayName": "Cabelo solto, comprido",
+   "part": "Hair",
+   "meshName": "Kate_Hair",
+   "material": "M_Kate_Hair",
+   "formerMeshes": [
+    "Loose_Long"
+   ],
+   "style": "loose",
+   "length": "long",
+   "growthStage": 4,
+   "blendShapes": [
+    "Hat_Compress",
+    "Over_Jacket"
+   ],
+   "compressionShapes": [
+    "Hat_Compress"
+   ],
+   "lengthCm": 40.0,
+   "fitShapes": [
+    "Over_Jacket"
+   ],
+   "fitFallbacks": [],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [
+    {
+     "id": "brown",
+     "displayName": "Castanho",
+     "material": "M_Kate_Hair"
+    }
+   ],
+   "effects": [],
+   "triangles": 915
+  }
+ ]
+}

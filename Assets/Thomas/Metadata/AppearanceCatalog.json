@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 3,
+ "buildId": "db71c73953a339e4",
+ "character": "Thomas",
+ "bodyMesh": "Thomas_Body",
+ "fixedMeshes": [
+  "Thomas_Body",
+  "Thomas_Head"
+ ],
+ "parts": [
+  {
+   "id": "Hair",
+   "displayName": "Cabelo",
+   "menuOrder": 1,
+   "optional": true,
+   "defaultItem": "thomas_hair_default"
+  },
+  {
+   "id": "Beard",
+   "displayName": "Barba",
+   "menuOrder": 2,
+   "optional": true,
+   "defaultItem": "thomas_beard_default"
+  },
+  {
+   "id": "Eyebrows",
+   "displayName": "Sobrancelhas",
+   "menuOrder": 3,
+   "optional": true,
+   "defaultItem": "thomas_eyebrows_default"
+  },
+  {
+   "id": "Eyes",
+   "displayName": "Olhos",
+   "menuOrder": 4,
+   "optional": false,
+   "defaultItem": "thomas_eyes_default"
+  }
+ ],
+ "items": [
+  {
+   "id": "thomas_eyes_default",
+   "displayName": "Olhos padrão",
+   "part": "Eyes",
+   "meshName": "Thomas_Eyes",
+   "material": "M_Thomas_Head",
+   "formerMeshes": [],
+   "style": "default",
+   "length": "",
+   "growthStage": -1,
+   "blendShapes": [],
+   "compressionShapes": [],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [],
+   "effects": [],
+   "triangles": 4
+  },
+  {
+   "id": "thomas_eyebrows_default",
+   "displayName": "Sobrancelhas padrão",
+   "part": "Eyebrows",
+   "meshName": "Thomas_Eyebrows",
+   "material": "M_Thomas_Hair",
+   "formerMeshes": [],
+   "style": "default",
+   "length": "",
+   "growthStage": -1,
+   "blendShapes": [],
+   "compressionShapes": [],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [],
+   "effects": [],
+   "triangles": 34
+  },
+  {
+   "id": "thomas_hair_default",
+   "displayName": "Cabelo padrão",
+   "part": "Hair",
+   "meshName": "Thomas_Hair",
+   "material": "M_Thomas_Hair",
+   "formerMeshes": [],
+   "style": "default",
+   "length": "medium",
+   "growthStage": -1,
+   "blendShapes": [
+    "Hat_Compress"
+   ],
+   "compressionShapes": [
+    "Hat_Compress"
+   ],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [],
+   "effects": [],
+   "triangles": 857
+  },
+  {
+   "id": "thomas_beard_default",
+   "displayName": "Barba padrão",
+   "part": "Beard",
+   "meshName": "Thomas_Beard",
+   "material": "M_Thomas_Hair",
+   "formerMeshes": [],
+   "style": "default",
+   "length": "short",
+   "growthStage": -1,
+   "blendShapes": [],
+   "compressionShapes": [],
+   "compatibleAccessories": [],
+   "hiddenBy": [],
+   "materialVariants": [],
+   "effects": [],
+   "triangles": 82
+  }
+ ]
+}

@@ -765,15 +765,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThomasOutfit
   catalogJson: {fileID: 4900000, guid: bc1e5f0ab8ece6c059b32476c8394eee, type: 3}
   presetsJson: {fileID: 4900000, guid: 22cc011ed1c507b95b64c9de930de272, type: 3}
+  appearanceJson: {fileID: 4900000, guid: fb16da7acec9e1a26b094b1525c614e9, type: 3}
   startPreset: Exploration
-  jacketZipped: 1
-  jacketHoodUp: 0
   keepUnderwear: 0
-  hair: Thomas_Hair
-  beard: Thomas_Beard
-  eyebrows: Thomas_Eyebrows
-  eyes: Thomas_Eyes
   equipped: []
+  states: []
+  appearance: []
   sourceMeshes:
   - renderer: {fileID: 3408261509319221307}
     mesh: {fileID: -5481185600854935159, guid: 4fe39948ed607575687d169ae5da2e3f, type: 3}
@@ -829,6 +826,12 @@ MonoBehaviour:
     mesh: {fileID: -2629060028081725793, guid: 4fe39948ed607575687d169ae5da2e3f, type: 3}
   - renderer: {fileID: 4882260472484551975}
     mesh: {fileID: 1231515241560743049, guid: 4fe39948ed607575687d169ae5da2e3f, type: 3}
+  oldZipped: 1
+  oldHoodUp: 0
+  oldHair: '?'
+  oldBeard: '?'
+  oldEyebrows: '?'
+  oldEyes: '?'
 --- !u!114 &6591295942496136613
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 /// Press M to switch between first and third person.
@@ -31,25 +29,16 @@ public class ThirdPersonView : MonoBehaviour
     [Tooltip("Degrees per second the body turns to follow the camera")]
     public float turnSpeed = 600f;
 
-    [Header("Wardrobe view")]
-    public float wardrobeDistance = 3f;
-    [Tooltip("Moves the character to the right of the screen, away from the menu")]
-    public float wardrobeSideOffset = 0.6f;
-
     [Header("First person")]
-    [Tooltip("The head keeps its shadow but is not drawn, so the face never enters the view")]
-    public bool hideFaceInFirstPerson = true;
     [Tooltip("When the body leans (running, crouching) it is moved back to keep the neck this far behind the camera")]
     public float neckDistance = 0.36f;
 
     public bool IsThirdPerson { get; private set; }
-    public bool IsWardrobe { get; private set; }
     public Camera ViewCamera { get; private set; }
 
     private PlayerController player;
     private Camera firstPersonCamera;
-    private ThomasOutfit outfit;
-    private readonly List<Renderer> faceRenderers = new List<Renderer>();
+    private Animator body;
     private Transform neck;
     private float leanOffset;
     private float leanVelocity;
@@ -59,9 +48,6 @@ public class ThirdPersonView : MonoBehaviour
     private float yaw;
     private float pitch;
     private float zoom;
-    private float wardrobeYaw;
-    private float wardrobePitch;
-    private float wardrobeZoom;
     private bool wasLookingAround;
     private bool returning;
     private bool blocked;
@@ -93,9 +79,7 @@ public class ThirdPersonView : MonoBehaviour
         data.antialiasing = source.antialiasing;
         data.volumeLayerMask = source.volumeLayerMask;
 
-        outfit = GetComponentInChildren<ThomasOutfit>();
-        neck = player.headBone != null ? player.headBone.parent : null;
-        FindFace();
+        FollowBody();
         Apply();
     }
 
@@ -118,7 +102,6 @@ public class ThirdPersonView : MonoBehaviour
         {
             bool enter = !IsThirdPerson;
             IsThirdPerson = enter;
-            IsWardrobe = false;
 
             if (enter)
                 StartBehind();
@@ -126,33 +109,8 @@ public class ThirdPersonView : MonoBehaviour
             Apply();
         }
 
-        if (IsWardrobe)
-            LookWardrobe();
-        else if (IsThirdPerson)
+        if (IsThirdPerson)
             LookThirdPerson();
-    }
-
-    /// Shows the character from the front. The mouse turns the body and
-    /// tilts the camera, so every side can be seen, even in tight places.
-    public void SetWardrobe(bool open)
-    {
-        if (ViewCamera == null)
-            return;
-
-        IsWardrobe = open;
-
-        if (open)
-        {
-            wardrobePitch = 5f;
-            wardrobeZoom = wardrobeDistance;
-            wardrobeYaw = FindWardrobeYaw();
-        }
-        else if (IsThirdPerson)
-        {
-            StartBehind();
-        }
-
-        Apply();
     }
 
     void StartBehind()
@@ -165,13 +123,12 @@ public class ThirdPersonView : MonoBehaviour
 
     void Apply()
     {
-        bool outside = IsThirdPerson || IsWardrobe;
+        bool outside = IsThirdPerson;
         bool drawOutside = outside && !blocked;
 
         ViewCamera.enabled = drawOutside;
         firstPersonCamera.enabled = !drawOutside;
         player.hideHead = drawOutside ? false : originalHideHead;
-        ShowFace(drawOutside || !hideFaceInFirstPerson);
 
         // The mouse belongs to this camera while it is in use.
         // With zero sensitivity the PlayerController stops turning the body.
@@ -224,15 +181,6 @@ public class ThirdPersonView : MonoBehaviour
                 0f, Mathf.MoveTowardsAngle(body, yaw, turnSpeed * Time.deltaTime), 0f);
     }
 
-    void LookWardrobe()
-    {
-        Vector2 mouse = Mouse.current.delta.ReadValue() * originalSensitivity;
-
-        transform.Rotate(Vector3.up * mouse.x);
-        wardrobePitch = Mathf.Clamp(wardrobePitch - mouse.y, lowestAngle, highestAngle);
-        wardrobeZoom = Zoom(wardrobeZoom);
-    }
-
     float Zoom(float current)
     {
         float wheel = Mouse.current.scroll.ReadValue().y;
@@ -258,30 +206,23 @@ public class ThirdPersonView : MonoBehaviour
         if (firstPersonCamera == null)
             return;
 
+        if (player.animator != body)
+            FollowBody();
+
         KeepNeckBehindCamera();
 
-        if (!IsThirdPerson && !IsWardrobe)
+        if (!IsThirdPerson)
             return;
 
-        Quaternion rotation = IsWardrobe
-            ? Quaternion.Euler(wardrobePitch, wardrobeYaw, 0f)
-            : Quaternion.Euler(pitch, yaw, 0f);
-        float range = IsWardrobe ? wardrobeZoom : zoom;
-        Vector3 pivot = IsWardrobe ? WardrobePivot(range) : EyePivot(range);
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 pivot = EyePivot(zoom);
         Vector3 back = rotation * Vector3.back;
 
-        float room = FreeDistance(pivot, back, range);
+        float room = FreeDistance(pivot, back, zoom);
         Vector3 position = pivot + back * room;
 
-        blocked = room < Mathf.Min(minimumDistance, range - 0.01f);
+        blocked = room < Mathf.Min(minimumDistance, zoom - 0.01f);
         Apply();
-
-        if (IsWardrobe)
-        {
-            Vector3 side = rotation * Vector3.left;
-            float offset = wardrobeSideOffset * range / wardrobeDistance;
-            position += side * FreeDistance(position, side, offset);
-        }
 
         ViewCamera.transform.SetPositionAndRotation(position, rotation);
     }
@@ -292,7 +233,6 @@ public class ThirdPersonView : MonoBehaviour
         if (neck == null || player.animator == null)
             return;
 
-        Transform body = player.animator.transform;
         float target = 0f;
 
         if (firstPersonCamera.enabled)
@@ -302,7 +242,7 @@ public class ThirdPersonView : MonoBehaviour
         }
 
         float next = Mathf.SmoothDamp(leanOffset, target, ref leanVelocity, 0.04f);
-        body.localPosition += Vector3.forward * (next - leanOffset);
+        body.transform.localPosition += Vector3.forward * (next - leanOffset);
         leanOffset = next;
     }
 
@@ -327,33 +267,6 @@ public class ThirdPersonView : MonoBehaviour
         return pivot;
     }
 
-    Vector3 WardrobePivot(float range) =>
-        EyePivot(range) + Vector3.down *
-        (player.playerCamera.localPosition.y * 0.42f * (1f - Closeness(range)));
-
-    // Starts in front of the character; in tight places, picks a side with room
-    float FindWardrobeYaw()
-    {
-        float best = 0f;
-        float bestRoom = -1f;
-
-        foreach (float turn in new[] { 180f, 145f, -145f, 110f, -110f, 70f, -70f, 35f, -35f, 0f })
-        {
-            float angle = transform.eulerAngles.y + turn;
-            float room = FreeDistance(
-                WardrobePivot(wardrobeDistance),
-                Quaternion.Euler(wardrobePitch, angle, 0f) * Vector3.back, wardrobeDistance);
-
-            if (room > bestRoom + 0.1f)
-            {
-                best = angle;
-                bestRoom = room;
-            }
-        }
-
-        return best;
-    }
-
     // Keeps the camera from going through walls, floor and ceiling
     float FreeDistance(Vector3 origin, Vector3 direction, float range)
     {
@@ -368,31 +281,14 @@ public class ThirdPersonView : MonoBehaviour
         return range;
     }
 
-    // ========================================
-    // FACE
-    // ========================================
-
-    // Everything worn on the head: it would block the first person camera
-    void FindFace()
+    // Start, and again when the player changes character
+    void FollowBody()
     {
-        if (outfit == null)
-            return;
+        if (body != null)
+            body.transform.localPosition -= Vector3.forward * leanOffset;
+        leanOffset = leanVelocity = 0f;
 
-        foreach (var part in outfit.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-        {
-            if (outfit.IsHeadMesh(part.name))
-                faceRenderers.Add(part);
-        }
-    }
-
-    void ShowFace(bool show)
-    {
-        ShadowCastingMode mode = show ? ShadowCastingMode.On : ShadowCastingMode.ShadowsOnly;
-
-        foreach (Renderer part in faceRenderers)
-        {
-            if (part != null && part.shadowCastingMode != mode)
-                part.shadowCastingMode = mode;
-        }
+        body = player.animator;
+        neck = player.headBone != null ? player.headBone.parent : null;
     }
 }

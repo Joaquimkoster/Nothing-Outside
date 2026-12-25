@@ -11,7 +11,7 @@
 
 Exit codes: 0 ok | 1 a tool failed | 2 critical validation | 3 conflict in the game | 4 Unity test | 5 installation undone | 130 interrupted
 """
-import argparse, fcntl, fnmatch, glob, hashlib, json, math, os, shutil, signal, subprocess, sys, time
+import argparse, fcntl, fnmatch, glob, hashlib, json, math, os, re, shutil, signal, subprocess, sys, time
 sys.dont_write_bytecode = True
 import tf_meta, deploy
 
@@ -97,12 +97,37 @@ def digest(paths, base):
 def copytree(a, b): shutil.copytree(a, b, dirs_exist_ok=True)
 
 
+def moved(U):
+    """a Unity cache copied or moved from another folder keeps old dates and loses the scripts of the prefab: refresh them once"""
+    mark = f'{U}/Library/.path'
+    if os.path.exists(mark) and open(mark).read() == U: return
+    for d, _, fs in os.walk(f'{U}/Library'):
+        for f in fs:
+            if not os.path.islink(f'{d}/{f}'): os.utime(f'{d}/{f}')
+    with open(mark, 'w') as f: f.write(U)
+
+
+def needs(asset, project):
+    """files of the game that an asset points to by GUID, and what those point to (masks, clips, scripts...)"""
+    known = {}
+    for d, _, fs in os.walk(f'{project}/Assets'): known.update({deploy.guid(f'{d}/{f}'): f'{d}/{f[:-5]}' for f in fs if f.endswith('.meta')})
+    out, queue = [], [asset]
+    while queue:
+        try:
+            with open(queue.pop(), encoding='utf-8') as f: text = f.read() if f.read(5) == '%YAML' else ''
+        except (OSError, UnicodeDecodeError): continue
+        for g in dict.fromkeys(re.findall(r'guid: ([0-9a-f]{32})', text)):
+            p = known.get(g)
+            if p and os.path.isfile(p) and p not in out: out.append(p); queue.append(p)
+    return out
+
+
 class Pipeline:
     def __init__(self, a):
         self.a = a; self.P = os.path.abspath(a.projeto or f'{ROOT}/../..'); self.W = os.path.abspath(os.environ.get('THOMAS_BUILD') or f'{ROOT}/.build'); self.game = f'{self.P}/Assets/Thomas'; self.backup = f'{self.W}/backup'
         self.low = a.pouca_memoria; self.workers = 1 if self.low or a.sequencial else a.j or int(os.environ.get('THOMAS_WORKERS') or 0) or workers_default(); self.R = Runner(self.workers, self.low, a.recursos)
         self.src = tf_meta.load(META); self.clips = [c['id'] for c in self.src['animations']['animations']]
-        used = [f'{ROOT}/Thomas.blend'] + [p for p in glob.glob(f'{META}/*.json') if not p.endswith('validation.json')] + [f'{S}/{n}.py' for n in ('tf_meta', 'tf_core', 'tf_foundation', 'job_export', 'job_meta')]
+        used = [f'{ROOT}/Thomas.blend'] + [p for p in glob.glob(f'{META}/*.json') if not p.endswith('validation.json')] + [f'{S}/{n}.py' for n in ('tf_meta', 'tf_rules', 'tf_core', 'tf_foundation', 'job_export', 'job_meta')]
         self.build = digest(used, ROOT)[:16]; self.env = dict(THOMAS_BUILD=self.W, THOMAS_BUILD_ID=self.build, PYTHONHASHSEED='0', PYTHONDONTWRITEBYTECODE='1')
 
     def blender(self, job, mode=None):
@@ -154,6 +179,7 @@ class Pipeline:
         if ready['buildId'] != self.build or ready['output'] != self.output(): raise Stop(INVALID, 'a exportacao em .build e de outra versao do Thomas.blend ou dos metadados; rode sem so-unity')
         shutil.rmtree(f'{U}/Assets', ignore_errors=True)          # nothing left from another run can change the result
         for d in (T, f'{U}/Assets/Editor', f'{U}/Packages', f'{U}/Library'): os.makedirs(d, exist_ok=True)
+        moved(U); self.seen = deploy.marks(self.game)
         for f in glob.glob(f'{P}/Packages/*.json'): shutil.copy2(f, f'{U}/Packages/')
         copytree(f'{P}/ProjectSettings', f'{U}/ProjectSettings'); copytree(f'{P}/Assets/Settings', f'{U}/Assets/Settings')
         if not os.path.isdir(f'{U}/Library/PackageCache') and os.path.isdir(f'{P}/Library/PackageCache'): shutil.copytree(f'{P}/Library/PackageCache', f'{U}/Library/PackageCache', symlinks=True)
@@ -170,7 +196,14 @@ class Pipeline:
             for f in fs:
                 if f.endswith('.meta') and not os.path.exists(f'{d}/{f[:-5]}'): os.remove(f'{d}/{f}')
         shutil.copyfile(f'{S}/unity/ThomasTest.cs.txt', f'{U}/Assets/Editor/ThomasTest.cs'); shutil.copyfile(f'{W}/TestData/OutfitCases.json', f'{T}/OutfitCases.json')
-        for f in glob.glob(f'{P}/Assets/Scripts/Player/*.cs'): shutil.copyfile(f, f'{T}/{os.path.basename(f)}')          # the game scripts that use Thomas must keep compiling
+        # what the Animator uses outside this folder (masks, clips, behaviours) goes along, and the game scripts that use Thomas must keep compiling
+        ctl = f'{self.game}/{deploy.MERGED[0]}'; linked = [p for p in needs(ctl, P) if not p.startswith(self.game + '/')]; scripts = glob.glob(f'{P}/Assets/Scripts/Player/*.cs')
+        if any(p.endswith('.cs') and p not in scripts for p in linked): scripts = glob.glob(f'{P}/Assets/Scripts/**/*.cs', recursive=True)
+        for p in dict.fromkeys(linked + scripts):
+            d = f'{U}/{os.path.relpath(p, P)}'; os.makedirs(os.path.dirname(d), exist_ok=True)
+            for e in ('', '.meta'):
+                if os.path.exists(p + e): shutil.copyfile(p + e, d + e)
+        if not any(p.endswith('/TestBehaviour.cs') for p in scripts): shutil.copyfile(f'{S}/unity/TestBehaviour.cs.txt', f'{T}/TestBehaviour.cs')          # tests.py animator brings its own
         one = next((g for g in G if not g.get('shapeKeys') and not g.get('variants') and g['slot'] == 'UpperBody'), G[0]); shutil.copyfile(f'{W}/FBX/Clothing/{one["slot"]}/{one["mesh"]}.fbx', f'{T}/{one["mesh"]}.fbx')
         free = memory()[1]
         if free < 1500: print(f'  aviso: so {free} MB de memoria livre; feche programas se a Unity ficar lenta')
@@ -179,6 +212,9 @@ class Pipeline:
         with open(log, errors='replace') as f: lines = [l.strip()[11:] for l in f if l.startswith('THOMASTEST ')]
         passed = sum(l.startswith('ok') for l in lines); self.report(True, lines)
         if code or 'FIM falhas=0' not in lines or not passed: raise Stop(UNITY, f'teste na Unity falhou (codigo {code}); o jogo nao foi alterado\n  {tail(log, 12)}')
+        if os.path.exists(ctl):
+            gone = {deploy.guid(f'{self.game}/{r}.meta') for r in deploy.scan(self.game) if r.startswith('Animations/') and not os.path.exists(f'{N}/{r}')}; lost = deploy.animator_losses(ctl, f'{N}/{deploy.MERGED[0]}', gone)
+            if lost: raise Stop(INVALID, 'o Animator perderia conteudo; o jogo nao foi alterado\n  ' + '\n  '.join(lost[:12]))
         print(f'  {passed} verificacoes da Unity, 0 falhas'); shutil.copyfile(f'{U}/unity_sheet.png', f'{W}/unity_sheet.png'); return ver, N
 
     def stage(self, ver, N):
@@ -207,7 +243,7 @@ class Pipeline:
             c = deploy.conflicts(self.game, deploy.read_manifest(D)['files']); put, drop = deploy.plan(D, self.game); shutil.rmtree(D)
             return f'TESTADO (jogo nao alterado). Uma instalacao mudaria {len(put)} e removeria {len(drop)} arquivos' + ''.join(f'\n  conflito: {r}: {w}' for r, w in c)
         if os.path.exists(f'{self.P}/Temp/UnityLockfile'): print('  a Unity pode estar aberta com o jogo: ela vai importar os arquivos novos quando a janela receber foco')
-        try: put, drop = deploy.deploy(D, self.game, self.backup, a.aceitar_conflitos)
+        try: put, drop = deploy.deploy(D, self.game, self.backup, a.aceitar_conflitos, seen=self.seen)
         except deploy.DeployError as e: raise Stop(CONFLICT if str(e).startswith('conflito') else UNDONE, str(e))
         shutil.rmtree(D); return f'PRONTO: Assets/Thomas atualizado ({len(put)} arquivos gravados, {len(drop)} removidos)' if put or drop else 'PRONTO: nada mudou, o jogo ja estava em dia'
 

@@ -1,6 +1,6 @@
 {
- "schemaVersion": 2,
- "buildId": "80e97362664a7f01",
+ "schemaVersion": 3,
+ "buildId": "db71c73953a339e4",
  "character": "Thomas",
  "defaultPreset": "Exploration",
  "presets": [
@@ -16,6 +16,18 @@
     "Boots_Leather",
     "Backpack_Small"
    ],
+   "states": [
+    {
+     "item": "Jacket_Olive",
+     "state": "zipper",
+     "value": "closed"
+    },
+    {
+     "item": "Jacket_Olive",
+     "state": "hood",
+     "value": "down"
+    }
+   ],
    "jacketZipped": true,
    "jacketHoodUp": false,
    "garmentTriangles": 4629
@@ -29,6 +41,7 @@
     "Sweatpants_Gray",
     "Slippers_Indoor"
    ],
+   "states": [],
    "jacketZipped": true,
    "jacketHoodUp": false,
    "garmentTriangles": 2304
@@ -41,6 +54,7 @@
     "TankTop_White",
     "Pajama_Trousers"
    ],
+   "states": [],
    "jacketZipped": true,
    "jacketHoodUp": false,
    "garmentTriangles": 1684
@@ -54,6 +68,7 @@
     "Shorts_Dark",
     "Sneakers_Worn"
    ],
+   "states": [],
    "jacketZipped": true,
    "jacketHoodUp": false,
    "garmentTriangles": 1698
@@ -64,6 +79,7 @@
    "items": [
     "Underwear_Boxers"
    ],
+   "states": [],
    "jacketZipped": true,
    "jacketHoodUp": false,
    "garmentTriangles": 238

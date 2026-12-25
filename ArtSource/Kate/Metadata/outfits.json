@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 3,
+ "defaultPreset": "Exploration",
+ "presets": [
+  {
+   "id": "Exploration",
+   "displayName": "Exploração",
+   "items": [
+    "Underwear_Set",
+    "Tee_Striped",
+    "Parka_Mustard",
+    "Trousers_Cargo",
+    "Boots_Hiking",
+    "Rucksack_Rolltop"
+   ],
+   "states": {
+    "Parka_Mustard": {
+     "zipper": "closed",
+     "hood": "down"
+    }
+   }
+  },
+  {
+   "id": "Indoor",
+   "displayName": "Dentro de casa",
+   "items": [
+    "Underwear_Set",
+    "Sweater_Knit",
+    "Joggers_Plum",
+    "Slippers_Wool"
+   ]
+  },
+  {
+   "id": "Sleeping",
+   "displayName": "Dormir",
+   "items": [
+    "Underwear_Set",
+    "Tank_Ribbed",
+    "Pajama_Dots"
+   ]
+  },
+  {
+   "id": "Summer",
+   "displayName": "Verão",
+   "items": [
+    "Underwear_Set",
+    "Tank_Ribbed",
+    "Shorts_Khaki",
+    "Belt_Woven",
+    "Sneakers_Canvas",
+    "Satchel_Leather"
+   ]
+  },
+  {
+   "id": "Base",
+   "displayName": "Base",
+   "items": [
+    "Underwear_Set"
+   ]
+  }
+ ]
+}

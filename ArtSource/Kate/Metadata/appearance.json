@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 3,
+ "parts": [
+  {
+   "id": "Hair",
+   "displayName": "Cabelo",
+   "menuOrder": 1,
+   "optional": true,
+   "default": "kate_hair_default"
+  },
+  {
+   "id": "Eyebrows",
+   "displayName": "Sobrancelhas",
+   "menuOrder": 2,
+   "optional": true,
+   "default": "kate_eyebrows_default"
+  },
+  {
+   "id": "Eyes",
+   "displayName": "Olhos",
+   "menuOrder": 3,
+   "optional": false,
+   "default": "kate_eyes_default"
+  }
+ ],
+ "items": [
+  {
+   "id": "kate_eyes_default",
+   "displayName": "Olhos padrão",
+   "part": "Eyes",
+   "mesh": "Kate_Eyes",
+   "material": "M_Kate_Head",
+   "style": "default"
+  },
+  {
+   "id": "kate_eyebrows_default",
+   "displayName": "Sobrancelhas padrão",
+   "part": "Eyebrows",
+   "mesh": "Kate_Eyebrows",
+   "material": "M_Kate_Hair",
+   "style": "default"
+  },
+  {
+   "id": "kate_hair_default",
+   "displayName": "Cabelo solto, comprido",
+   "part": "Hair",
+   "mesh": "Kate_Hair",
+   "material": "M_Kate_Hair",
+   "style": "loose",
+   "formerMeshes": [
+    "Loose_Long"
+   ],
+   "length": "long",
+   "lengthCm": 40.0,
+   "growthStage": 4,
+   "shapeKeys": [
+    "Hat_Compress",
+    "Over_Jacket"
+   ],
+   "compressionShapes": [
+    "Hat_Compress"
+   ],
+   "adaptiveFit": {
+    "shapes": [
+     "Over_Jacket"
+    ]
+   },
+   "materialVariants": [
+    {
+     "id": "brown",
+     "displayName": "Castanho",
+     "material": "M_Kate_Hair"
+    }
+   ]
+  }
+ ]
+}

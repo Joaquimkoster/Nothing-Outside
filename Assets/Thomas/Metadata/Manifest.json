@@ -1,8 +1,8 @@
 {
- "schemaVersion": 2,
+ "schemaVersion": 3,
  "character": "Thomas",
- "buildId": "80e97362664a7f01",
- "inputFingerprint": "408bd3dab9e8d5228640653fa1aaee8cfb519d6a83e42061119c83882b154c8d",
+ "buildId": "db71c73953a339e4",
+ "inputFingerprint": "a33800bd4ea4576bf38f08de6b17f58f8be9652b5f1f32355be09c45fbc39425",
  "unity": "6000.7.1f1",
  "files": {
   "Animations/Crouch_Backward.fbx": {
@@ -102,7 +102,7 @@
    "guid": "6374eb49a0c60f1c6a2ced30e1c6c19a"
   },
   "Animations/Thomas_Animator.controller": {
-   "sha256": "0e627438a10f3f1030eba80fbedf1300608935674872571efa8833ce164536c6",
+   "sha256": "27c6438d39659065fee589456400dfce91e9d0e4ea3adaa8518ecfcae67d8ca3",
    "guid": "42cc27a4238a028759955010f65e1e1c"
   },
   "Animations/Walk_Backward.fbx": {
@@ -226,19 +226,23 @@
    "guid": "eb0c1245e1576d03387e98dd104cc3f6"
   },
   "Metadata/Animations.json": {
-   "sha256": "895fe4e6b29519eb357b1fc1a30a71cc4fe6a1ccb01d1db6e585a785c6068067",
+   "sha256": "df327f5700bdf260df8fa05984efcae4e38248f568ba406902ca6dc79e64818f",
    "guid": "a55c48d825c95d000a3badebafb50fb0"
   },
+  "Metadata/AppearanceCatalog.json": {
+   "sha256": "af797774c53e98c987df98907c04deff7a199007fc30c564f4993fadadfb9460",
+   "guid": "fb16da7acec9e1a26b094b1525c614e9"
+  },
   "Metadata/CharacterFoundation.json": {
-   "sha256": "2fb31e46446787a664ef2bf3a59cf2110427fdef904fd67657ae58bd09f29e17",
+   "sha256": "da446dd2ecb97b7f1c15b742f607d187c8216c2d1483807e64ae38cf03dd3363",
    "guid": "d45e575df3b5afbdeb2d71bbdd51f10a"
   },
   "Metadata/ClothingCatalog.json": {
-   "sha256": "d78f8539293e5eaba3f87503ecdbd4e4c70d822342e84220bf9b95d41bfd7135",
+   "sha256": "a7a89a2eb376bde58f25c5a2c8cdd8f16edb8482be486d721287245bf148a89e",
    "guid": "bc1e5f0ab8ece6c059b32476c8394eee"
   },
   "Metadata/OutfitPresets.json": {
-   "sha256": "0004d3137b71826afb65f3532b061da11e7066d96d8c7d00ce0e8321b8b17c2d",
+   "sha256": "df6bde840db8668212638537c0e79fe511395299f193d15563ff865ba3cea96d",
    "guid": "22cc011ed1c507b95b64c9de930de272"
   },
   "Models/Thomas_Modular.fbx": {
@@ -246,7 +250,7 @@
    "guid": "4fe39948ed607575687d169ae5da2e3f"
   },
   "Prefabs/Thomas.prefab": {
-   "sha256": "c1b51e8553794f470c6c1e3c4d73f779508cff510ab9245d7c68341b2f301582",
+   "sha256": "bd6ef1b2f96f2112069e873bd76ef74775f79aaf77801b44537d88f02200a16c",
    "guid": "2249da50a167d6ed58cbc65b523276ab"
   },
   "Textures/Accessories/T_Thomas_Backpack_Small.png": {

@@ -11,6 +11,7 @@ import tf_meta
 MANIFEST = 'Metadata/Manifest.json'
 MANAGED = ('Models/Thomas_Modular.fbx', 'Animations/*.fbx', 'Animations/Thomas_Animator.controller', 'Textures/*/T_Thomas_*.png', 'Materials/M_Thomas_*.mat', 'Prefabs/Thomas.prefab') + tuple(f'Metadata/{n}.json' for n in tf_meta.RUNTIME)
 BUILT = ('Animations/Thomas_Animator.controller', 'Materials/*', 'Prefabs/*')          # made by ThomasBuilder inside Unity
+MERGED = ('Animations/Thomas_Animator.controller',)          # built on top of what the game already has: hand edits are kept and are not a conflict
 
 
 class DeployError(Exception):
@@ -85,6 +86,7 @@ def conflicts(target, incoming=None):
     """managed files changed by hand since the last installation"""
     m = read_manifest(target); out = []
     for r in scan(target):
+        if match(r, MERGED): continue
         p = f'{target}/{r}'; now = sha(p)
         if incoming and incoming.get(r, {}).get('sha256') == now: continue
         if m and r in m['files']:
@@ -100,7 +102,7 @@ def plan(stage, target):
         p = f'{target}/{r}'; exists = os.path.exists(p); g = guid(p + '.meta')
         if exists and g and g != v['guid']: raise DeployError(f'{r}: o GUID mudaria de {g} para {v["guid"]} e quebraria as cenas')
         if not exists or sha(p) != v['sha256']: put.append(r)
-        if not g or (r in put and sha(p + '.meta') != sha(f'{stage}/{r}.meta')): put.append(r + '.meta')      # .meta of an unchanged asset is left alone
+        if not g or ((r in put or match(r, MERGED)) and sha(p + '.meta') != sha(f'{stage}/{r}.meta')): put.append(r + '.meta')      # .meta of an unchanged asset is left alone; the one of the Animator holds what the export manages
     for r in old:
         if r not in new: drop += [r] + ([r + '.meta'] if os.path.exists(f'{target}/{r}.meta') else [])
     for d in sorted({os.path.dirname(r) for r in new}):
@@ -109,6 +111,22 @@ def plan(stage, target):
         put.append(MANIFEST)
         if os.path.exists(f'{stage}/{MANIFEST}.meta') and not os.path.exists(f'{target}/{MANIFEST}.meta'): put.append(MANIFEST + '.meta')
     return put, drop
+
+
+def marks(root):
+    """hash of everything the game can edit by hand and the package is built on: the Animator and the import settings (animation events live there)"""
+    return {x: sha(f'{root}/{x}') for r in scan(root) for x in ([r] if match(r, MERGED) else []) + [r + '.meta'] if os.path.exists(f'{root}/{x}')}
+
+
+def animator_losses(before, after, ours=()):
+    """what an Animator file had and a new version of it no longer has: objects (states, transitions, layers, behaviours...) and links to other files.
+    ours: GUIDs of clips of this package that were removed on purpose"""
+    def read(p):
+        with open(p, encoding='utf-8') as f: t = f.read()
+        names = {i: (re.search(r'^  m_Name: (.+)$', b, re.M) or [0, k])[1] for k, i, b in re.findall(r'^--- !u!(\d+) &(-?\d+)[^\n]*\n(.*?)(?=^--- |\Z)', t, re.M | re.S)}
+        return names, set(re.findall(r'guid: ([0-9a-f]{32})', t)), set(re.findall(r'^  - m_Name: (.+)$', t, re.M))
+    (a, ga, pa), (b, gb, pb) = read(before), read(after)
+    return [f'objeto {n} ({i})' for i, n in a.items() if i not in b] + [f'ligacao com {g}' for g in sorted(ga - gb - set(ours))] + [f'parametro ou camada {n}' for n in sorted(pa - pb)]
 
 
 def _replace(src, dst):
@@ -144,13 +162,16 @@ def recover(target, backup, say=print):
     return False
 
 
-def deploy(stage, target, backup, accept_conflicts=False, say=print, fault=None):
-    """returns (files written, files removed). fault(i, path) is called before each change: the tests use it to break the copy"""
+def deploy(stage, target, backup, accept_conflicts=False, say=print, fault=None, seen=None):
+    """returns (files written, files removed). fault(i, path) is called before each change: the tests use it to break the copy.
+    seen: marks() of the game when the package was built; a newer hand edit is never overwritten"""
     recover(target, backup, say); E = check_stage(stage)
     if E: raise DeployError('pacote recusado:\n  ' + '\n  '.join(E))
+    late = [r for r, h in marks(target).items() if seen is not None and seen.get(r) != h] + [r for r in seen or {} if not os.path.exists(f'{target}/{r}')]
+    if late: raise DeployError('conflito, nada foi alterado: ' + ', '.join(sorted(set(late))) + ' mudou enquanto o pacote era testado. Rode de novo')
     clash = conflicts(target, read_manifest(stage)['files'])
     if clash and not accept_conflicts:
-        raise DeployError('conflito, nada foi alterado:\n  ' + '\n  '.join(f'{r}: {w}' for r, w in clash) + '\n  Guarde sua mudanca em outro arquivo (ou no Thomas.blend / ThomasBuilder.cs), ou repita com --aceitar-conflitos para substituir.')
+        raise DeployError('conflito, nada foi alterado:\n  ' + '\n  '.join(f'{r}: {w}' for r, w in clash) + '\n  Guarde sua mudanca em outro arquivo (ou no Thomas.blend / Metadata), ou repita com --aceitar-conflitos para substituir.')
     put, drop = plan(stage, target)
     if not put and not drop: return [], []
     os.makedirs(f'{backup}/files'); before = {}
@@ -181,4 +202,4 @@ if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] not in ('status', 'recover'): print(__doc__); sys.exit(64)
     t = sys.argv[2]; b = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.build', 'backup')
     if sys.argv[1] == 'recover': print('desfeito' if recover(t, b) else 'nada a desfazer'); sys.exit(0)
-    m = read_manifest(t); c = conflicts(t); print(f'{len(scan(t))} arquivos gerenciados, buildId {m["buildId"] if m else "sem manifesto"}'); [print(' ', r + ':', w) for r, w in c]; sys.exit(3 if c else 0)
+    m = read_manifest(t); c = conflicts(t); print(f'{len(scan(t))} arquivos gerenciados, buildId {m["buildId"] if m else "sem manifesto"}'); [print(' ', r + ':', w) for r, w in c]; [print(' ', r + ': editado a mao, sera mantido') for r in scan(t) if m and match(r, MERGED) and r in m['files'] and sha(f'{t}/{r}') != m['files'][r]['sha256']]; sys.exit(3 if c else 0)

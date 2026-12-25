@@ -1,0 +1,231 @@
+{
+ "schemaVersion": 3,
+ "character": "Kate",
+ "units": "meters",
+ "baseParts": [
+  {
+   "part": "Body",
+   "mesh": "Kate_Body",
+   "material": "M_Kate_Body",
+   "default": true
+  },
+  {
+   "part": "Head",
+   "mesh": "Kate_Head",
+   "material": "M_Kate_Head",
+   "default": true
+  }
+ ],
+ "materials": [
+  {
+   "name": "M_Kate_Body",
+   "texture": "Textures/Body/T_Kate_Body.png",
+   "alphaClip": false
+  },
+  {
+   "name": "M_Kate_Head",
+   "texture": "Textures/Head/T_Kate_Head.png",
+   "alphaClip": false
+  },
+  {
+   "name": "M_Kate_Hair",
+   "texture": "Textures/Head/T_Kate_Hair.png",
+   "alphaClip": true
+  }
+ ],
+ "regions": {
+  "Kate_Body": [
+   "Always",
+   "Belly",
+   "Chest",
+   "Shoulder",
+   "UpperArm",
+   "Forearm",
+   "Wrist",
+   "Hand",
+   "Pelvis",
+   "Thigh",
+   "Knee",
+   "Shin",
+   "Ankle",
+   "Foot"
+  ],
+  "Kate_Hair": [
+   "Always",
+   "Back"
+  ]
+ },
+ "bodyParts": [
+  "None",
+  "Face",
+  "Scalp",
+  "Ear_L",
+  "Ear_R",
+  "Neck",
+  "Chest",
+  "Abdomen",
+  "Back_Upper",
+  "Back_Lower",
+  "Pelvis",
+  "UpperArm_L",
+  "UpperArm_R",
+  "LowerArm_L",
+  "LowerArm_R",
+  "Hand_L",
+  "Hand_R",
+  "UpperLeg_L",
+  "UpperLeg_R",
+  "LowerLeg_L",
+  "LowerLeg_R",
+  "Foot_L",
+  "Foot_R",
+  "Mouth_Inside"
+ ],
+ "uvChannels": [
+  {
+   "index": 0,
+   "name": "UVMap",
+   "use": "base texture; stable, never re-unwrap"
+  },
+  {
+   "index": 1,
+   "name": "UVRegion",
+   "use": "x: garment region floor(x*16); y: body part floor(y*32)"
+  },
+  {
+   "index": 2,
+   "name": "UVOverlay",
+   "use": "effect masks; no overlap, no mirroring. Eyes and eyebrows use the layout of the head"
+  }
+ ],
+ "attachments": [
+  {
+   "name": "Attach_Back",
+   "bone": "UpperChest",
+   "use": "carried weapon or tool: +Z out of the back"
+  },
+  {
+   "name": "Attach_Chest",
+   "bone": "UpperChest",
+   "use": "light, radio, strap: +Z out of the chest"
+  },
+  {
+   "name": "Attach_Hand_L",
+   "bone": "Hand_L",
+   "use": "tool or weapon grip: +Z along the fingers, +Y thumb side"
+  },
+  {
+   "name": "Attach_Hand_R",
+   "bone": "Hand_R",
+   "use": "tool or weapon grip: +Z along the fingers, +Y thumb side"
+  },
+  {
+   "name": "Attach_Head",
+   "bone": "Head",
+   "use": "headlamp, mask, glasses: +Z where the face points"
+  },
+  {
+   "name": "Attach_Waist_L",
+   "bone": "Hips",
+   "use": "holster, tool on the belt: +Z out of the hip"
+  },
+  {
+   "name": "Attach_Waist_R",
+   "bone": "Hips",
+   "use": "holster, tool on the belt: +Z out of the hip"
+  },
+  {
+   "name": "Attach_Wrist_L",
+   "bone": "LowerArm_L",
+   "use": "watch, bracelet, bandage: +Z out of the back of the wrist, +Y to the hand"
+  },
+  {
+   "name": "Attach_Wrist_R",
+   "bone": "LowerArm_R",
+   "use": "watch, bracelet, bandage: +Z out of the back of the wrist, +Y to the hand"
+  }
+ ],
+ "humanoid": {
+  "Hips": "Hips",
+  "Spine": "Spine",
+  "Chest": "Chest",
+  "UpperChest": "UpperChest",
+  "Neck": "Neck",
+  "Head": "Head",
+  "LeftShoulder": "Shoulder_L",
+  "LeftUpperArm": "UpperArm_L",
+  "LeftLowerArm": "LowerArm_L",
+  "LeftHand": "Hand_L",
+  "LeftUpperLeg": "UpperLeg_L",
+  "LeftLowerLeg": "LowerLeg_L",
+  "LeftFoot": "Foot_L",
+  "LeftToes": "Toes_L",
+  "Left Thumb Proximal": "Thumb_01_L",
+  "Left Thumb Intermediate": "Thumb_02_L",
+  "Left Thumb Distal": "Thumb_03_L",
+  "Left Index Proximal": "Index_01_L",
+  "Left Index Intermediate": "Index_02_L",
+  "Left Index Distal": "Index_03_L",
+  "Left Middle Proximal": "Middle_01_L",
+  "Left Middle Intermediate": "Middle_02_L",
+  "Left Middle Distal": "Middle_03_L",
+  "Left Ring Proximal": "Ring_01_L",
+  "Left Ring Intermediate": "Ring_02_L",
+  "Left Ring Distal": "Ring_03_L",
+  "Left Little Proximal": "Little_01_L",
+  "Left Little Intermediate": "Little_02_L",
+  "Left Little Distal": "Little_03_L",
+  "RightShoulder": "Shoulder_R",
+  "RightUpperArm": "UpperArm_R",
+  "RightLowerArm": "LowerArm_R",
+  "RightHand": "Hand_R",
+  "RightUpperLeg": "UpperLeg_R",
+  "RightLowerLeg": "LowerLeg_R",
+  "RightFoot": "Foot_R",
+  "RightToes": "Toes_R",
+  "Right Thumb Proximal": "Thumb_01_R",
+  "Right Thumb Intermediate": "Thumb_02_R",
+  "Right Thumb Distal": "Thumb_03_R",
+  "Right Index Proximal": "Index_01_R",
+  "Right Index Intermediate": "Index_02_R",
+  "Right Index Distal": "Index_03_R",
+  "Right Middle Proximal": "Middle_01_R",
+  "Right Middle Intermediate": "Middle_02_R",
+  "Right Middle Distal": "Middle_03_R",
+  "Right Ring Proximal": "Ring_01_R",
+  "Right Ring Intermediate": "Ring_02_R",
+  "Right Ring Distal": "Ring_03_R",
+  "Right Little Proximal": "Little_01_R",
+  "Right Little Intermediate": "Little_02_R",
+  "Right Little Distal": "Little_03_R"
+ },
+ "extraBones": [],
+ "reserved": {
+  "bones": [
+   "Jaw",
+   "Eye_L",
+   "Eye_R",
+   "Attach_*"
+  ],
+  "headShapes": "Face_<Name>, same name on Head, Eyes and Eyebrows",
+  "bodyShapes": "Body_<Name>, same name on Body and every garment",
+  "variants": "Kate_Hair_<Name>, Kate_Eyebrows_<Name>, Kate_Eyes_<Name>",
+  "textures": {
+   "_OverlayMask": "R blood, G dirt, B wetness, A damage; on uv2",
+   "_BodyPartMask": "32 x 1 strength per body part, sampled with uv1.y"
+  },
+  "hair": "growthStage: 0 shaved, 1 short, 2 chin, 3 shoulder, 4 long, 5 very long. Growth and haircuts swap the mesh by id; colour, wet and dirty are materialVariants",
+  "face": "The mouth is closed geometry and does not open; the eyelids are folded behind the eyes and only need a shape key"
+ },
+ "bodyPartRules": {
+  "chestAbove": 1.09,
+  "abdomenAbove": 0.935,
+  "faceFrontOf": -0.012,
+  "faceBelow": 1.6
+ },
+ "core": {
+  "maxTextureSize": 1024,
+  "keepUnderwear": false,
+  "followHierarchy": true
+ }
+}

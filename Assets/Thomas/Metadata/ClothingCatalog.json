@@ -1,6 +1,6 @@
 {
- "schemaVersion": 2,
- "buildId": "80e97362664a7f01",
+ "schemaVersion": 3,
+ "buildId": "db71c73953a339e4",
  "character": "Thomas",
  "units": "meters",
  "slotRule": "one item per slot; equipping replaces the previous one",
@@ -10,55 +10,64 @@
    "id": "Underwear",
    "displayName": "Cueca",
    "layer": 1,
-   "menuOrder": 9
+   "menuOrder": 9,
+   "keepable": true
   },
   {
    "id": "LowerBody",
    "displayName": "Calça",
    "layer": 2,
-   "menuOrder": 4
+   "menuOrder": 4,
+   "keepable": false
   },
   {
    "id": "UpperBody",
    "displayName": "Camisa",
    "layer": 3,
-   "menuOrder": 3
+   "menuOrder": 3,
+   "keepable": false
   },
   {
    "id": "Footwear",
    "displayName": "Calçado",
    "layer": 4,
-   "menuOrder": 5
+   "menuOrder": 5,
+   "keepable": false
   },
   {
    "id": "Waist",
    "displayName": "Cintura",
    "layer": 5,
-   "menuOrder": 7
+   "menuOrder": 7,
+   "keepable": false
   },
   {
    "id": "Outerwear",
    "displayName": "Casaco",
    "layer": 6,
-   "menuOrder": 2
+   "menuOrder": 2,
+   "keepable": false
   },
   {
    "id": "Hands",
    "displayName": "Mãos",
    "layer": 7,
-   "menuOrder": 6
+   "menuOrder": 6,
+   "keepable": false
   },
   {
    "id": "Back",
    "displayName": "Costas",
    "layer": 8,
-   "menuOrder": 8
+   "menuOrder": 8,
+   "keepable": false
   },
   {
    "id": "Headwear",
    "displayName": "Cabeça",
    "layer": 9,
-   "menuOrder": 1
+   "menuOrder": 1,
+   "keepable": false
   }
  ],
  "headMeshes": [
@@ -162,9 +171,13 @@
    "hides": [],
    "coveredBodyRegions": [],
    "coveredGarments": [],
-   "incompatibleItems": [
-    "Bag_Crossbody"
-   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [
     "No_Jacket",
@@ -195,6 +208,9 @@
      "shape": "No_Jacket"
     }
    ],
+   "incompatibleItems": [
+    "Bag_Crossbody"
+   ],
    "triangles": 1048,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -212,7 +228,13 @@
    "hides": [],
    "coveredBodyRegions": [],
    "coveredGarments": [],
-   "incompatibleItems": [],
+   "onHead": true,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [],
    "capabilities": [
@@ -228,6 +250,7 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [],
    "triangles": 156,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -245,9 +268,20 @@
    "hides": [],
    "coveredBodyRegions": [],
    "coveredGarments": [],
-   "incompatibleItems": [
-    "Waist_Pack"
+   "onHead": false,
+   "states": [],
+   "requires": [
+    {
+     "anyOf": [
+      "slot:LowerBody"
+     ],
+     "onLoss": "unequip"
+    }
    ],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [
     "LowerBody"
    ],
@@ -261,6 +295,9 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Waist_Pack"
+   ],
    "triangles": 94,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -325,9 +362,20 @@
     "Sweatpants_Gray",
     "Trousers_Cargo"
    ],
-   "incompatibleItems": [
-    "Slippers_Indoor",
-    "Sneakers_Worn"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Cuff"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -340,6 +388,10 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Slippers_Indoor",
+    "Sneakers_Worn"
+   ],
    "triangles": 448,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -367,7 +419,13 @@
     "Hands_Glove"
    ],
    "coveredGarments": [],
-   "incompatibleItems": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [],
    "capabilities": [],
@@ -379,6 +437,7 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [],
    "triangles": 220,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -474,8 +533,28 @@
     "Trousers_Cargo",
     "Tshirt_Gray"
    ],
-   "incompatibleItems": [
-    "Jacket_Olive"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:UpperBody",
+     "when": "",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -488,6 +567,9 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Jacket_Olive"
+   ],
    "triangles": 1084,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -650,8 +732,82 @@
     "Trousers_Cargo",
     "Tshirt_Gray"
    ],
-   "incompatibleItems": [
-    "Jacket_Brown"
+   "onHead": false,
+   "states": [
+    {
+     "id": "zipper",
+     "displayName": "Zíper",
+     "default": "closed",
+     "values": [
+      {
+       "id": "closed",
+       "displayName": "Fechado",
+       "shapes": []
+      },
+      {
+       "id": "open",
+       "displayName": "Aberto",
+       "shapes": [
+        {
+         "shape": "Jacket_Open",
+         "weight": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hood",
+     "displayName": "Capuz",
+     "default": "down",
+     "values": [
+      {
+       "id": "down",
+       "displayName": "Abaixado",
+       "shapes": []
+      },
+      {
+       "id": "up",
+       "displayName": "Levantado",
+       "shapes": []
+      }
+     ]
+    }
+   ],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:UpperBody",
+     "when": "zipper.closed",
+     "regions": [
+      "Front",
+      "Core"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "zipper.closed",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "slot:UpperBody",
+     "when": "zipper.open",
+     "regions": [
+      "Core"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "zipper.open",
+     "regions": [
+      "Waist"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [
@@ -678,6 +834,9 @@
    ],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Jacket_Brown"
+   ],
    "triangles": 1311,
    "defaultZipped": true,
    "defaultHoodUp": false
@@ -754,9 +913,27 @@
     "Sweatpants_Gray",
     "Trousers_Cargo"
    ],
-   "incompatibleItems": [
-    "TankTop_White",
-    "Tshirt_Gray"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -769,6 +946,10 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "TankTop_White",
+    "Tshirt_Gray"
+   ],
    "triangles": 1088,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -809,10 +990,20 @@
    "coveredGarments": [
     "Underwear_Boxers"
    ],
-   "incompatibleItems": [
-    "Shorts_Dark",
-    "Sweatpants_Gray",
-    "Trousers_Cargo"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -825,6 +1016,11 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Shorts_Dark",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
    "triangles": 656,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -863,10 +1059,20 @@
    "coveredGarments": [
     "Underwear_Boxers"
    ],
-   "incompatibleItems": [
-    "Pajama_Trousers",
-    "Sweatpants_Gray",
-    "Trousers_Cargo"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -879,6 +1085,11 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Pajama_Trousers",
+    "Sweatpants_Gray",
+    "Trousers_Cargo"
+   ],
    "triangles": 352,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -906,10 +1117,13 @@
     "Feet_Slipper"
    ],
    "coveredGarments": [],
-   "incompatibleItems": [
-    "Boots_Leather",
-    "Sneakers_Worn"
-   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [],
    "capabilities": [],
@@ -921,6 +1135,10 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Boots_Leather",
+    "Sneakers_Worn"
+   ],
    "triangles": 334,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -950,10 +1168,13 @@
     "Feet_Slipper"
    ],
    "coveredGarments": [],
-   "incompatibleItems": [
-    "Boots_Leather",
-    "Slippers_Indoor"
-   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [],
    "capabilities": [],
@@ -965,6 +1186,10 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Boots_Leather",
+    "Slippers_Indoor"
+   ],
    "triangles": 382,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -1005,10 +1230,20 @@
    "coveredGarments": [
     "Underwear_Boxers"
    ],
-   "incompatibleItems": [
-    "Pajama_Trousers",
-    "Shorts_Dark",
-    "Trousers_Cargo"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -1021,6 +1256,11 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Trousers_Cargo"
+   ],
    "triangles": 644,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -1091,9 +1331,27 @@
     "Sweatpants_Gray",
     "Trousers_Cargo"
    ],
-   "incompatibleItems": [
-    "LongSleeve_Dark",
-    "Tshirt_Gray"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -1108,6 +1366,10 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "LongSleeve_Dark",
+    "Tshirt_Gray"
+   ],
    "triangles": 790,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -1148,10 +1410,20 @@
    "coveredGarments": [
     "Underwear_Boxers"
    ],
-   "incompatibleItems": [
-    "Pajama_Trousers",
-    "Shorts_Dark",
-    "Sweatpants_Gray"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -1164,6 +1436,11 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "Pajama_Trousers",
+    "Shorts_Dark",
+    "Sweatpants_Gray"
+   ],
    "triangles": 596,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -1238,9 +1515,27 @@
     "Sweatpants_Gray",
     "Trousers_Cargo"
    ],
-   "incompatibleItems": [
-    "LongSleeve_Dark",
-    "TankTop_White"
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
    ],
    "requiresSlots": [],
    "blendShapes": [],
@@ -1253,6 +1548,10 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [
+    "LongSleeve_Dark",
+    "TankTop_White"
+   ],
    "triangles": 726,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -1280,7 +1579,13 @@
     "Pelvis_Underwear"
    ],
    "coveredGarments": [],
-   "incompatibleItems": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [],
    "capabilities": [],
@@ -1292,6 +1597,7 @@
    "fitSurfaceStates": [],
    "fitShapes": [],
    "fitFallbacks": [],
+   "incompatibleItems": [],
    "triangles": 238,
    "defaultZipped": false,
    "defaultHoodUp": false
@@ -1309,9 +1615,13 @@
    "hides": [],
    "coveredBodyRegions": [],
    "coveredGarments": [],
-   "incompatibleItems": [
-    "Backpack_Small"
-   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [
     "No_Jacket",
@@ -1341,6 +1651,9 @@
      "surface": "Bare",
      "shape": "No_Jacket"
     }
+   ],
+   "incompatibleItems": [
+    "Backpack_Small"
    ],
    "triangles": 478,
    "defaultZipped": false,
@@ -1359,9 +1672,13 @@
    "hides": [],
    "coveredBodyRegions": [],
    "coveredGarments": [],
-   "incompatibleItems": [
-    "Belt_Leather"
-   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
    "requiresSlots": [],
    "blendShapes": [
     "No_Jacket",
@@ -1387,6 +1704,9 @@
      "surface": "Bare",
      "shape": "No_Jacket"
     }
+   ],
+   "incompatibleItems": [
+    "Belt_Leather"
    ],
    "triangles": 412,
    "defaultZipped": false,

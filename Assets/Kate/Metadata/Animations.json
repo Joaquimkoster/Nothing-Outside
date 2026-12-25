@@ -1,0 +1,882 @@
+{
+ "schemaVersion": 3,
+ "buildId": "0faf6935239662a3",
+ "character": "Kate",
+ "count": 32,
+ "note": "in place unless rootMotion; naturalSpeed in m/s at playback speed 1; direction in degrees, 0 = forward, + = left",
+ "controller": {
+  "layer": "Base Layer",
+  "parameters": [
+   {
+    "name": "Speed",
+    "type": "float"
+   },
+   {
+    "name": "MoveX",
+    "type": "float"
+   },
+   {
+    "name": "MoveY",
+    "type": "float"
+   },
+   {
+    "name": "IsCrouching",
+    "type": "bool"
+   },
+   {
+    "name": "IsGrounded",
+    "type": "bool",
+    "default": true
+   },
+   {
+    "name": "IsFalling",
+    "type": "bool"
+   },
+   {
+    "name": "IsLongFall",
+    "type": "bool"
+   },
+   {
+    "name": "JumpTrigger",
+    "type": "trigger"
+   }
+  ],
+  "blendStates": [
+   {
+    "name": "Standing",
+    "default": true,
+    "position": [
+     300,
+     0
+    ],
+    "parameterX": "MoveX",
+    "parameterY": "MoveY",
+    "idle": "Idle",
+    "sets": [
+     {
+      "prefix": "Walk_",
+      "speed": 1.8
+     },
+     {
+      "prefix": "Run_",
+      "speed": 4
+     }
+    ]
+   },
+   {
+    "name": "Crouching",
+    "position": [
+     300,
+     240
+    ],
+    "parameterX": "MoveX",
+    "parameterY": "MoveY",
+    "idle": "Crouch_Idle",
+    "sets": [
+     {
+      "prefix": "Crouch_",
+      "speed": 1
+     }
+    ]
+   }
+  ],
+  "states": [
+   {
+    "name": "Crouch_Enter",
+    "clip": "Crouch_Enter",
+    "speed": 1.6,
+    "position": [
+     160,
+     120
+    ]
+   },
+   {
+    "name": "Crouch_Exit",
+    "clip": "Crouch_Exit",
+    "speed": 1.6,
+    "position": [
+     440,
+     120
+    ]
+   },
+   {
+    "name": "Jump_Start",
+    "clip": "Jump_Start",
+    "speed": 2,
+    "position": [
+     700,
+     -80
+    ]
+   },
+   {
+    "name": "Jump_Airborne",
+    "clip": "Jump_Airborne",
+    "speed": 1,
+    "position": [
+     940,
+     0
+    ]
+   },
+   {
+    "name": "Jump_Land",
+    "clip": "Jump_Land",
+    "speed": 1.3,
+    "position": [
+     700,
+     80
+    ]
+   },
+   {
+    "name": "Fall_Loop",
+    "clip": "Fall_Loop",
+    "speed": 1,
+    "position": [
+     700,
+     240
+    ]
+   }
+  ],
+  "transitions": [
+   {
+    "from": "Standing",
+    "to": "Crouch_Enter",
+    "duration": 0.08,
+    "when": [
+     "IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Enter",
+    "to": "Crouch_Exit",
+    "duration": 0.1,
+    "when": [
+     "!IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Enter",
+    "to": "Crouching",
+    "duration": 0.1,
+    "exitTime": 0.85
+   },
+   {
+    "from": "Crouching",
+    "to": "Crouch_Exit",
+    "duration": 0.08,
+    "when": [
+     "!IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Crouch_Enter",
+    "duration": 0.1,
+    "when": [
+     "IsCrouching"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Standing",
+    "duration": 0.1,
+    "exitTime": 0.85
+   },
+   {
+    "from": "Standing",
+    "to": "Jump_Start",
+    "duration": 0.05,
+    "when": [
+     "JumpTrigger"
+    ]
+   },
+   {
+    "from": "Jump_Start",
+    "to": "Jump_Airborne",
+    "duration": 0.08,
+    "exitTime": 0.9
+   },
+   {
+    "from": "Jump_Airborne",
+    "to": "Jump_Land",
+    "duration": 0.06,
+    "when": [
+     "IsGrounded"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Standing",
+    "duration": 0.15,
+    "exitTime": 0.25,
+    "when": [
+     "Speed>0.5"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Standing",
+    "duration": 0.12,
+    "exitTime": 0.9
+   },
+   {
+    "from": "Standing",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Crouching",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Crouch_Enter",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Fall_Loop",
+    "duration": 0.2,
+    "when": [
+     "IsFalling"
+    ]
+   },
+   {
+    "from": "Jump_Airborne",
+    "to": "Fall_Loop",
+    "duration": 0.25,
+    "when": [
+     "IsLongFall"
+    ]
+   },
+   {
+    "from": "Fall_Loop",
+    "to": "Crouching",
+    "duration": 0.15,
+    "when": [
+     "IsGrounded",
+     "IsCrouching"
+    ]
+   },
+   {
+    "from": "Fall_Loop",
+    "to": "Jump_Land",
+    "duration": 0.06,
+    "when": [
+     "IsGrounded"
+    ]
+   },
+   {
+    "from": "Jump_Land",
+    "to": "Jump_Start",
+    "duration": 0.05,
+    "when": [
+     "JumpTrigger"
+    ]
+   },
+   {
+    "from": "Crouch_Exit",
+    "to": "Jump_Start",
+    "duration": 0.05,
+    "when": [
+     "JumpTrigger"
+    ]
+   }
+  ]
+ },
+ "animations": [
+  {
+   "id": "Idle",
+   "path": "Animations/Idle.fbx",
+   "frames": 181,
+   "duration": 6.0,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.2,
+   "purpose": "Parada",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_Forward",
+   "path": "Animations/Walk_Forward.fbx",
+   "frames": 31,
+   "duration": 1.0,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 1.1,
+   "direction": 0,
+   "transitionDuration": 0.15,
+   "purpose": "Andar para frente",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_Backward",
+   "path": "Animations/Walk_Backward.fbx",
+   "frames": 29,
+   "duration": 0.9333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.8,
+   "direction": 180,
+   "transitionDuration": 0.15,
+   "purpose": "Andar para trás",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_Forward",
+   "path": "Animations/Run_Forward.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 3.0,
+   "direction": 0,
+   "transitionDuration": 0.15,
+   "purpose": "Correr para frente",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_Enter",
+   "path": "Animations/Crouch_Enter.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": false,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.12,
+   "purpose": "Agachar",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_Idle",
+   "path": "Animations/Crouch_Idle.fbx",
+   "frames": 151,
+   "duration": 5.0,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.15,
+   "purpose": "Agachada parada",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_Walk",
+   "path": "Animations/Crouch_Walk.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.62,
+   "direction": 0,
+   "transitionDuration": 0.15,
+   "purpose": "Andar agachada para frente",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_Exit",
+   "path": "Animations/Crouch_Exit.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": false,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.12,
+   "purpose": "Levantar do agachamento",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Jump_Start",
+   "path": "Animations/Jump_Start.fbx",
+   "frames": 12,
+   "duration": 0.3667,
+   "fps": 30,
+   "loop": false,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.05,
+   "purpose": "Pulo: impulso",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Jump_Airborne",
+   "path": "Animations/Jump_Airborne.fbx",
+   "frames": 25,
+   "duration": 0.8,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.08,
+   "purpose": "Pulo: no ar",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Jump_Land",
+   "path": "Animations/Jump_Land.fbx",
+   "frames": 25,
+   "duration": 0.8,
+   "fps": 30,
+   "loop": false,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.06,
+   "purpose": "Pulo: aterrissagem",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_Backward",
+   "path": "Animations/Crouch_Backward.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.55,
+   "direction": 180,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada para trás",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_BackwardLeft",
+   "path": "Animations/Crouch_BackwardLeft.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.5,
+   "direction": 135,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada na diagonal, trás e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_BackwardRight",
+   "path": "Animations/Crouch_BackwardRight.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.5,
+   "direction": -135,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada na diagonal, trás e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_ForwardLeft",
+   "path": "Animations/Crouch_ForwardLeft.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.58,
+   "direction": 45,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada na diagonal, frente e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_ForwardRight",
+   "path": "Animations/Crouch_ForwardRight.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.58,
+   "direction": -45,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada na diagonal, frente e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_StrafeLeft",
+   "path": "Animations/Crouch_StrafeLeft.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.46,
+   "direction": 90,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada para a esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Crouch_StrafeRight",
+   "path": "Animations/Crouch_StrafeRight.fbx",
+   "frames": 37,
+   "duration": 1.2,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.46,
+   "direction": -90,
+   "transitionDuration": 0.12,
+   "purpose": "Andar agachada para a direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Fall_Loop",
+   "path": "Animations/Fall_Loop.fbx",
+   "frames": 31,
+   "duration": 1.0,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0,
+   "direction": 0,
+   "transitionDuration": 0.12,
+   "purpose": "Cair (sem pulo ou de muito alto)",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_Backward",
+   "path": "Animations/Run_Backward.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 2.0,
+   "direction": 180,
+   "transitionDuration": 0.12,
+   "purpose": "Correr para trás",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_BackwardLeft",
+   "path": "Animations/Run_BackwardLeft.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 1.9,
+   "direction": 135,
+   "transitionDuration": 0.12,
+   "purpose": "Correr na diagonal, trás e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_BackwardRight",
+   "path": "Animations/Run_BackwardRight.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 1.9,
+   "direction": -135,
+   "transitionDuration": 0.12,
+   "purpose": "Correr na diagonal, trás e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_ForwardLeft",
+   "path": "Animations/Run_ForwardLeft.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 2.8,
+   "direction": 45,
+   "transitionDuration": 0.12,
+   "purpose": "Correr na diagonal, frente e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_ForwardRight",
+   "path": "Animations/Run_ForwardRight.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 2.8,
+   "direction": -45,
+   "transitionDuration": 0.12,
+   "purpose": "Correr na diagonal, frente e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_StrafeLeft",
+   "path": "Animations/Run_StrafeLeft.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 2.0,
+   "direction": 90,
+   "transitionDuration": 0.12,
+   "purpose": "Correr para a esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Run_StrafeRight",
+   "path": "Animations/Run_StrafeRight.fbx",
+   "frames": 21,
+   "duration": 0.6667,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 2.0,
+   "direction": -90,
+   "transitionDuration": 0.12,
+   "purpose": "Correr para a direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_BackwardLeft",
+   "path": "Animations/Walk_BackwardLeft.fbx",
+   "frames": 29,
+   "duration": 0.9333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.75,
+   "direction": 135,
+   "transitionDuration": 0.12,
+   "purpose": "Andar na diagonal, trás e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_BackwardRight",
+   "path": "Animations/Walk_BackwardRight.fbx",
+   "frames": 29,
+   "duration": 0.9333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.75,
+   "direction": -135,
+   "transitionDuration": 0.12,
+   "purpose": "Andar na diagonal, trás e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_ForwardLeft",
+   "path": "Animations/Walk_ForwardLeft.fbx",
+   "frames": 29,
+   "duration": 0.9333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 1.0,
+   "direction": 45,
+   "transitionDuration": 0.12,
+   "purpose": "Andar na diagonal, frente e esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_ForwardRight",
+   "path": "Animations/Walk_ForwardRight.fbx",
+   "frames": 29,
+   "duration": 0.9333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 1.0,
+   "direction": -45,
+   "transitionDuration": 0.12,
+   "purpose": "Andar na diagonal, frente e direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_StrafeLeft",
+   "path": "Animations/Walk_StrafeLeft.fbx",
+   "frames": 23,
+   "duration": 0.7333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.68,
+   "direction": 90,
+   "transitionDuration": 0.12,
+   "purpose": "Andar para a esquerda",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  },
+  {
+   "id": "Walk_StrafeRight",
+   "path": "Animations/Walk_StrafeRight.fbx",
+   "frames": 23,
+   "duration": 0.7333,
+   "fps": 30,
+   "loop": true,
+   "rootMotion": false,
+   "naturalSpeed": 0.68,
+   "direction": -90,
+   "transitionDuration": 0.12,
+   "purpose": "Andar para a direita",
+   "translationBones": [
+    "Root",
+    "Hips"
+   ],
+   "scaleBones": []
+  }
+ ]
+}

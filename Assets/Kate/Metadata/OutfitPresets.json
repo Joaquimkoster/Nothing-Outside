@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 3,
+ "buildId": "0faf6935239662a3",
+ "character": "Kate",
+ "defaultPreset": "Exploration",
+ "presets": [
+  {
+   "id": "Exploration",
+   "displayName": "Exploração",
+   "items": [
+    "Underwear_Set",
+    "Tee_Striped",
+    "Parka_Mustard",
+    "Trousers_Cargo",
+    "Boots_Hiking",
+    "Rucksack_Rolltop"
+   ],
+   "states": [
+    {
+     "item": "Parka_Mustard",
+     "state": "zipper",
+     "value": "closed"
+    },
+    {
+     "item": "Parka_Mustard",
+     "state": "hood",
+     "value": "down"
+    }
+   ],
+   "jacketZipped": true,
+   "jacketHoodUp": false,
+   "garmentTriangles": 4618
+  },
+  {
+   "id": "Indoor",
+   "displayName": "Dentro de casa",
+   "items": [
+    "Underwear_Set",
+    "Sweater_Knit",
+    "Joggers_Plum",
+    "Slippers_Wool"
+   ],
+   "states": [],
+   "jacketZipped": true,
+   "jacketHoodUp": false,
+   "garmentTriangles": 2600
+  },
+  {
+   "id": "Sleeping",
+   "displayName": "Dormir",
+   "items": [
+    "Underwear_Set",
+    "Tank_Ribbed",
+    "Pajama_Dots"
+   ],
+   "states": [],
+   "jacketZipped": true,
+   "jacketHoodUp": false,
+   "garmentTriangles": 1864
+  },
+  {
+   "id": "Summer",
+   "displayName": "Verão",
+   "items": [
+    "Underwear_Set",
+    "Tank_Ribbed",
+    "Shorts_Khaki",
+    "Belt_Woven",
+    "Sneakers_Canvas",
+    "Satchel_Leather"
+   ],
+   "states": [],
+   "jacketZipped": true,
+   "jacketHoodUp": false,
+   "garmentTriangles": 2678
+  },
+  {
+   "id": "Base",
+   "displayName": "Base",
+   "items": [
+    "Underwear_Set"
+   ],
+   "states": [],
+   "jacketZipped": true,
+   "jacketHoodUp": false,
+   "garmentTriangles": 672
+  }
+ ]
+}

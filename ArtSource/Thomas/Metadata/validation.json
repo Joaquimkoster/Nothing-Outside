@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "about": "warn = passa com aviso; fail = erro critico, a exportacao para. Um limite so com fail nao tem faixa de aviso.",
   "limits": {
     "bonePositionMm": {"warn": 0.1, "fail": 0.5, "why": "Medido hoje: ate 0,03 mm (arredondamento do FBX). 0,5 mm ainda e invisivel no jogo, mas ja indica osso ou canal errado."},

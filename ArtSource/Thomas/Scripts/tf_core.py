@@ -4,16 +4,18 @@ import numpy as np
 SCRIPTS = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SCRIPTS); META = os.path.join(ROOT, 'Metadata')
 BUILD = os.environ.get('THOMAS_BUILD') or os.path.join(ROOT, '.build')      # exports and tests, not in git
 if SCRIPTS not in sys.path: sys.path.insert(0, SCRIPTS)
-import tf_meta
+import tf_meta, tf_rules
 
 SRC = tf_meta.load(META); LIMITS = SRC['validation']['limits']; LOCK = SRC['skeleton']
 CHAR = SRC['character']; GARMENTS = SRC['garments']['garments']; ITEMS = tf_meta.expand(SRC)
 CLIPS = [a['id'] for a in SRC['animations']['animations']]; PRESETS = {p['id']: p for p in SRC['outfits']['presets']}
-BASE = [p['mesh'] for p in CHAR['baseParts']]                                # with hair/beard variants
-DEFAULT_BASE = [p['mesh'] for p in CHAR['baseParts'] if p['default']]
+PARTS_ALL = tf_meta.base_parts(SRC); LOOKS = tf_meta.looks(SRC); POINTS = tf_meta.points(SRC); BY = {i['id']: i for i in ITEMS}
+BASE = [p['mesh'] for p in PARTS_ALL]                                        # with every registered hair, beard...
+DEFAULT_BASE = [p['mesh'] for p in PARTS_ALL if p['default']]
+FIXED = [p['mesh'] for p in CHAR['baseParts'] if p['default']]
 CLOTHES = [m for g in GARMENTS for m in tf_meta.garment_meshes(g)]
-MATERIAL = {**{p['mesh']: p['material'] for p in CHAR['baseParts']}, **{m: g['material'] for g in GARMENTS for m in tf_meta.garment_meshes(g)}}
-SHAPES = {**{p['mesh']: p.get('shapeKeys', []) for p in CHAR['baseParts']}, **{g['mesh']: g.get('shapeKeys', []) for g in GARMENTS}}
+MATERIAL = {**{p['mesh']: p['material'] for p in PARTS_ALL}, **{m: g['material'] for g in GARMENTS for m in tf_meta.garment_meshes(g)}}
+SHAPES = {**{p['mesh']: p.get('shapeKeys', []) for p in PARTS_ALL}, **{g['mesh']: g.get('shapeKeys', []) for g in GARMENTS}}
 REGIONS = {**CHAR['regions'], **{g['mesh']: g['regions'] for g in GARMENTS if g.get('regions')}}
 O = lambda n: bpy.data.objects[n]
 ARM = lambda: O('Thomas_Armature')
@@ -40,13 +42,15 @@ def frames(n): return int(bpy.data.actions[n].frame_range[1])
 
 
 def base_now():
-    """base meshes on screen; to preview another hair, edit base_parts on Thomas_Armature"""
+    """base meshes on screen; the panel chooses them (base_parts on Thomas_Armature)"""
     return [n for n in str(ARM().get('base_parts', ','.join(DEFAULT_BASE))).split(',') if n in bpy.data.objects]
 
 
-def equip(items, zipped=True, hood=False):
-    """dress the preview with the rules of Metadata/garments.json"""
-    base = base_now(); vis, hide, shapes, flat = tf_meta.resolve(ITEMS, items, zipped, hood, base)
+def equip(items, states=None):
+    """dress the preview with the rules of Metadata/. states: {'Jacket_Olive': {'zipper': 'open'}}; what is missing is at its default.
+    What has no support (a belt without trousers) is left out, as in the game"""
+    base = base_now(); items = tf_rules.repair(BY, items, POINTS); looks = [l for l in LOOKS if l['meshName'] in base]; loose = [m for m in base if m not in {l['meshName'] for l in LOOKS}]
+    vis, hide, shapes, flat = tf_rules.resolve(ITEMS, items, states or {}, looks, loose)
     for o in bpy.data.objects:
         if o.type in ('MESH', 'EMPTY') and not o.name.startswith('Attach_'): show(o, o.name in vis)
     def reopen(l):      # a closed eye on a collection would keep a worn garment invisible
@@ -64,7 +68,6 @@ def equip(items, zipped=True, hood=False):
     for m, keys in shapes.items():
         if m in bpy.data.objects:
             for k, v in keys.items(): shape(m, k, v)
-    for n in base: shape(n, 'Hat_Compress', int(flat))     # any hair that has the shape is flattened under a hat or hood
     eyes = {}
     for n in CLOTHES:       # the eye icon must be enough to show a garment again: keep the monitor switch on
         o = bpy.data.objects.get(n)

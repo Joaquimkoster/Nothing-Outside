@@ -9,7 +9,7 @@ public class ThomasImport : AssetPostprocessor
     public const string Root = "Assets/Thomas/";
     const string Clips = Root + "Metadata/Animations.json";
 
-    public override uint GetVersion() => 4;
+    public override uint GetVersion() => 5;
 
     void OnPreprocessTexture()
     {
@@ -36,7 +36,7 @@ public class ThomasImport : AssetPostprocessor
         {
             m.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel; m.isReadable = true; m.meshCompression = ModelImporterMeshCompression.Off;
             m.importNormals = ModelImporterNormals.Import; m.importTangents = ModelImporterTangents.None; m.importBlendShapes = true; m.importBlendShapeNormals = ModelImporterNormals.None;
-            m.maxBonesPerVertex = 4; m.skinWeights = ModelImporterSkinWeights.Standard; m.weldVertices = true;
+            m.skinWeights = ModelImporterSkinWeights.Standard; m.weldVertices = true;
         }
     }
 
@@ -64,7 +64,9 @@ public class ThomasImport : AssetPostprocessor
         if (!assetPath.StartsWith(Root + "Animations/")) return;
         context.DependsOnSourceAsset(Clips);
         var m = (ModelImporter)assetImporter; string n = Path.GetFileNameWithoutExtension(assetPath);
-        var clips = m.defaultClipAnimations.Take(1).ToArray(); if (clips.Length == 0) return;
-        clips[0].name = n; clips[0].loopTime = (Info(n)?.loop ?? false); clips[0].loopPose = false; m.clipAnimations = clips;
+        var fresh = m.defaultClipAnimations.Take(1).ToArray(); if (fresh.Length == 0) return;
+        // eventos, mascara, curvas e outros ajustes feitos no Inspector ficam; nome, quadros e loop vem da exportacao
+        var clips = m.clipAnimations.Length > 0 ? m.clipAnimations.Take(1).ToArray() : fresh; bool own = clips != fresh;
+        clips[0].name = n; clips[0].takeName = fresh[0].takeName; clips[0].firstFrame = fresh[0].firstFrame; clips[0].lastFrame = fresh[0].lastFrame; clips[0].loopTime = (Info(n)?.loop ?? false); if (!own) clips[0].loopPose = false; m.clipAnimations = clips;
     }
 }

@@ -1,0 +1,1715 @@
+{
+ "schemaVersion": 3,
+ "buildId": "0faf6935239662a3",
+ "character": "Kate",
+ "units": "meters",
+ "slotRule": "one item per slot; equipping replaces the previous one",
+ "regionMethod": "UV channel UVRegion (second UV set): region index = floor(u*16); hide a region by dropping its triangles from the index buffer; regions [\"*\"] hides the whole mesh",
+ "slots": [
+  {
+   "id": "Underwear",
+   "displayName": "Roupa íntima",
+   "layer": 1,
+   "menuOrder": 9,
+   "keepable": true
+  },
+  {
+   "id": "LowerBody",
+   "displayName": "Calça",
+   "layer": 2,
+   "menuOrder": 4,
+   "keepable": false
+  },
+  {
+   "id": "UpperBody",
+   "displayName": "Camisa",
+   "layer": 3,
+   "menuOrder": 3,
+   "keepable": false
+  },
+  {
+   "id": "Footwear",
+   "displayName": "Calçado",
+   "layer": 4,
+   "menuOrder": 5,
+   "keepable": false
+  },
+  {
+   "id": "Waist",
+   "displayName": "Cintura",
+   "layer": 5,
+   "menuOrder": 7,
+   "keepable": false
+  },
+  {
+   "id": "Outerwear",
+   "displayName": "Casaco",
+   "layer": 6,
+   "menuOrder": 2,
+   "keepable": false
+  },
+  {
+   "id": "Hands",
+   "displayName": "Mãos",
+   "layer": 7,
+   "menuOrder": 6,
+   "keepable": false
+  },
+  {
+   "id": "Back",
+   "displayName": "Costas",
+   "layer": 8,
+   "menuOrder": 8,
+   "keepable": false
+  },
+  {
+   "id": "Headwear",
+   "displayName": "Cabeça",
+   "layer": 9,
+   "menuOrder": 1,
+   "keepable": false
+  }
+ ],
+ "headMeshes": [
+  "Kate_Head",
+  "Kate_Eyes",
+  "Kate_Eyebrows",
+  "Kate_Hair",
+  "Kate_Beanie_Pom",
+  "Kate_Parka_Mustard_HoodUp"
+ ],
+ "meshRegions": [
+  {
+   "mesh": "Kate_Body",
+   "regions": [
+    "Always",
+    "Belly",
+    "Chest",
+    "Shoulder",
+    "UpperArm",
+    "Forearm",
+    "Wrist",
+    "Hand",
+    "Pelvis",
+    "Thigh",
+    "Knee",
+    "Shin",
+    "Ankle",
+    "Foot"
+   ]
+  },
+  {
+   "mesh": "Kate_Hair",
+   "regions": [
+    "Always",
+    "Back"
+   ]
+  },
+  {
+   "mesh": "Kate_Jacket_Denim",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core",
+    "Sleeve",
+    "Neck"
+   ]
+  },
+  {
+   "mesh": "Kate_Tee_Striped",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core",
+    "Sleeve"
+   ]
+  },
+  {
+   "mesh": "Kate_Tank_Ribbed",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core"
+   ]
+  },
+  {
+   "mesh": "Kate_Sweater_Knit",
+   "regions": [
+    "Edge",
+    "Front",
+    "Core",
+    "Sleeve",
+    "Neck",
+    "Yoke"
+   ]
+  },
+  {
+   "mesh": "Kate_Trousers_Cargo",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Kate_Joggers_Plum",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Kate_Pajama_Dots",
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ]
+  },
+  {
+   "mesh": "Kate_Shorts_Khaki",
+   "regions": [
+    "Leg",
+    "Waist"
+   ]
+  },
+  {
+   "mesh": "Kate_Underwear_Set",
+   "regions": [
+    "Top",
+    "Briefs"
+   ]
+  }
+ ],
+ "bodyTriangles": 1914,
+ "headTriangles": 1411,
+ "items": [
+  {
+   "id": "Rucksack_Rolltop",
+   "displayName": "Mochila",
+   "category": "bag",
+   "slot": "Back",
+   "layer": 8,
+   "bulkiness": 3,
+   "meshName": "Kate_Rucksack_Rolltop",
+   "variants": [],
+   "material": "M_Kate_Rucksack_Rolltop",
+   "texture": "Textures/Accessories/T_Kate_Rucksack_Rolltop.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [
+    "Over_Jacket"
+   ],
+   "capabilities": [
+    "adaptiveFit"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [
+    "Over_Jacket"
+   ],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Satchel_Leather"
+   ],
+   "triangles": 560,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Satchel_Leather",
+   "displayName": "Bolsa de couro",
+   "category": "bag",
+   "slot": "Back",
+   "layer": 8,
+   "bulkiness": 2,
+   "meshName": "Kate_Satchel_Leather",
+   "variants": [],
+   "material": "M_Kate_Satchel_Leather",
+   "texture": "Textures/Accessories/T_Kate_Satchel_Leather.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [
+    "Over_Jacket"
+   ],
+   "capabilities": [
+    "adaptiveFit"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [
+    "Over_Jacket"
+   ],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Rucksack_Rolltop"
+   ],
+   "triangles": 438,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Hip_Pouch",
+   "displayName": "Pochete",
+   "category": "bag",
+   "slot": "Waist",
+   "layer": 5,
+   "bulkiness": 1,
+   "meshName": "Kate_Hip_Pouch",
+   "variants": [],
+   "material": "M_Kate_Hip_Pouch",
+   "texture": "Textures/Accessories/T_Kate_Hip_Pouch.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [
+    "Over_Jacket"
+   ],
+   "capabilities": [
+    "adaptiveFit"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [
+    "Over_Jacket"
+   ],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Belt_Woven"
+   ],
+   "triangles": 456,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Beanie_Pom",
+   "displayName": "Gorro com pompom",
+   "category": "hat",
+   "slot": "Headwear",
+   "layer": 9,
+   "bulkiness": 1,
+   "meshName": "Kate_Beanie_Pom",
+   "variants": [],
+   "material": "M_Kate_Beanie_Pom",
+   "texture": "Textures/Accessories/T_Kate_Beanie_Pom.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": true,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [
+    "hairCompression"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [
+    "always"
+   ],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [],
+   "triangles": 368,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Belt_Woven",
+   "displayName": "Cinto trançado",
+   "category": "belt",
+   "slot": "Waist",
+   "layer": 5,
+   "bulkiness": 0,
+   "meshName": "Kate_Belt_Woven",
+   "variants": [],
+   "material": "M_Kate_Belt_Woven",
+   "texture": "Textures/Accessories/T_Kate_Belt_Woven.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [
+    {
+     "anyOf": [
+      "slot:LowerBody"
+     ],
+     "onLoss": "unequip"
+    }
+   ],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [
+    "LowerBody"
+   ],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Hip_Pouch"
+   ],
+   "triangles": 160,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Boots_Hiking",
+   "displayName": "Botas de trilha",
+   "category": "shoes",
+   "slot": "Footwear",
+   "layer": 4,
+   "bulkiness": 2,
+   "meshName": "Kate_Boots_Hiking",
+   "variants": [],
+   "material": "M_Kate_Boots_Hiking",
+   "texture": "Textures/Clothing/T_Kate_Boots_Hiking.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Foot",
+      "Ankle"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Ankle",
+    "Foot"
+   ],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Sneakers_Canvas",
+    "Slippers_Wool"
+   ],
+   "triangles": 504,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Sneakers_Canvas",
+   "displayName": "Tênis de lona",
+   "category": "shoes",
+   "slot": "Footwear",
+   "layer": 4,
+   "bulkiness": 1,
+   "meshName": "Kate_Sneakers_Canvas",
+   "variants": [],
+   "material": "M_Kate_Sneakers_Canvas",
+   "texture": "Textures/Clothing/T_Kate_Sneakers_Canvas.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Foot"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Foot"
+   ],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Boots_Hiking",
+    "Slippers_Wool"
+   ],
+   "triangles": 408,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Slippers_Wool",
+   "displayName": "Pantufas de lã",
+   "category": "shoes",
+   "slot": "Footwear",
+   "layer": 4,
+   "bulkiness": 1,
+   "meshName": "Kate_Slippers_Wool",
+   "variants": [],
+   "material": "M_Kate_Slippers_Wool",
+   "texture": "Textures/Clothing/T_Kate_Slippers_Wool.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Boots_Hiking",
+    "Sneakers_Canvas"
+   ],
+   "triangles": 264,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Gloves_Knit",
+   "displayName": "Luvas de tricô",
+   "category": "gloves",
+   "slot": "Hands",
+   "layer": 7,
+   "bulkiness": 1,
+   "meshName": "Kate_Gloves_Knit",
+   "variants": [],
+   "material": "M_Kate_Gloves_Knit",
+   "texture": "Textures/Accessories/T_Kate_Gloves_Knit.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Hand"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Hand"
+   ],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [],
+   "triangles": 488,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Parka_Mustard",
+   "displayName": "Parka verde-oliva",
+   "category": "jacket",
+   "slot": "Outerwear",
+   "layer": 6,
+   "bulkiness": 3,
+   "meshName": "Kate_Parka_Mustard",
+   "variants": [
+    {
+     "mesh": "Kate_Parka_Mustard_HoodDown",
+     "when": "hood.down"
+    },
+    {
+     "mesh": "Kate_Parka_Mustard_HoodUp",
+     "when": "hood.up"
+    }
+   ],
+   "material": "M_Kate_Parka_Mustard",
+   "texture": "Textures/Clothing/T_Kate_Parka_Mustard.png",
+   "hides": [
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Belly",
+      "Chest",
+      "Shoulder",
+      "UpperArm",
+      "Forearm"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Tee_Striped",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Tank_Ribbed",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Sweater_Knit",
+     "regions": [
+      "Edge",
+      "Front",
+      "Core",
+      "Sleeve",
+      "Yoke"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Joggers_Plum",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Pajama_Dots",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Shorts_Khaki",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "zipper.closed",
+     "mesh": "Kate_Belt_Woven",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "when": "zipper.open",
+     "mesh": "Kate_Body",
+     "regions": [
+      "UpperArm",
+      "Forearm"
+     ]
+    },
+    {
+     "when": "zipper.open",
+     "mesh": "Kate_Tee_Striped",
+     "regions": [
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "when": "zipper.open",
+     "mesh": "Kate_Tank_Ribbed",
+     "regions": [
+      "Core"
+     ]
+    },
+    {
+     "when": "zipper.open",
+     "mesh": "Kate_Sweater_Knit",
+     "regions": [
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Hair",
+     "regions": [
+      "Back"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Belly",
+    "Chest",
+    "Forearm",
+    "Shoulder",
+    "UpperArm"
+   ],
+   "coveredGarments": [
+    "Belt_Woven",
+    "Joggers_Plum",
+    "Pajama_Dots",
+    "Shorts_Khaki",
+    "Sweater_Knit",
+    "Tank_Ribbed",
+    "Tee_Striped",
+    "Trousers_Cargo",
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [
+    {
+     "id": "zipper",
+     "displayName": "Zíper",
+     "default": "closed",
+     "values": [
+      {
+       "id": "closed",
+       "displayName": "Fechado",
+       "shapes": []
+      },
+      {
+       "id": "open",
+       "displayName": "Aberto",
+       "shapes": [
+        {
+         "shape": "Jacket_Open",
+         "weight": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hood",
+     "displayName": "Capuz",
+     "default": "down",
+     "values": [
+      {
+       "id": "down",
+       "displayName": "Abaixado",
+       "shapes": []
+      },
+      {
+       "id": "up",
+       "displayName": "Levantado",
+       "shapes": []
+      }
+     ]
+    }
+   ],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "zipper.closed",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "garment:Tee_Striped",
+     "when": "zipper.closed",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "target": "garment:Tank_Ribbed",
+     "when": "zipper.closed",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "target": "garment:Sweater_Knit",
+     "when": "zipper.closed",
+     "regions": [
+      "Edge",
+      "Front",
+      "Core",
+      "Sleeve",
+      "Yoke"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "zipper.closed",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "zipper.closed",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "target": "slot:UpperBody",
+     "when": "zipper.open",
+     "regions": [
+      "Core",
+      "Sleeve"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [
+    "Jacket_Open"
+   ],
+   "capabilities": [
+    "hairCompression",
+    "hood",
+    "zipper"
+   ],
+   "supportsZipper": true,
+   "supportsHood": true,
+   "zipperBlendShape": "Jacket_Open",
+   "compressesHairWhen": [
+    "hood.up"
+   ],
+   "fitSurface": "Over_Jacket",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Jacket_Denim"
+   ],
+   "triangles": 1306,
+   "defaultZipped": true,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Jacket_Denim",
+   "displayName": "Jaqueta jeans cinza",
+   "category": "jacket",
+   "slot": "Outerwear",
+   "layer": 6,
+   "bulkiness": 2,
+   "meshName": "Kate_Jacket_Denim",
+   "variants": [],
+   "material": "M_Kate_Jacket_Denim",
+   "texture": "Textures/Clothing/T_Kate_Jacket_Denim.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Belly",
+      "Chest",
+      "UpperArm",
+      "Forearm"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Tank_Ribbed",
+     "regions": [
+      "*"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Tee_Striped",
+     "regions": [
+      "Front",
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Sweater_Knit",
+     "regions": [
+      "Front",
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Joggers_Plum",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Pajama_Dots",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Shorts_Khaki",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Belt_Woven",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Belly",
+    "Chest",
+    "Forearm",
+    "UpperArm"
+   ],
+   "coveredGarments": [
+    "Belt_Woven",
+    "Joggers_Plum",
+    "Pajama_Dots",
+    "Shorts_Khaki",
+    "Sweater_Knit",
+    "Tank_Ribbed",
+    "Tee_Striped",
+    "Trousers_Cargo",
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "garment:Tank_Ribbed",
+     "when": "",
+     "regions": [
+      "Front",
+      "Core",
+      "Edge"
+     ]
+    },
+    {
+     "target": "garment:Tee_Striped",
+     "when": "",
+     "regions": [
+      "Front",
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "target": "garment:Sweater_Knit",
+     "when": "",
+     "regions": [
+      "Front",
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "Over_Jacket",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Parka_Mustard"
+   ],
+   "triangles": 784,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Tee_Striped",
+   "displayName": "Camiseta listrada",
+   "category": "top",
+   "slot": "UpperBody",
+   "layer": 3,
+   "bulkiness": 1,
+   "meshName": "Kate_Tee_Striped",
+   "variants": [],
+   "material": "M_Kate_Tee_Striped",
+   "texture": "Textures/Clothing/T_Kate_Tee_Striped.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Belly",
+      "Chest"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Joggers_Plum",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Pajama_Dots",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Shorts_Khaki",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Belt_Woven",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Belly",
+    "Chest"
+   ],
+   "coveredGarments": [
+    "Belt_Woven",
+    "Joggers_Plum",
+    "Pajama_Dots",
+    "Shorts_Khaki",
+    "Trousers_Cargo",
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Tank_Ribbed",
+    "Sweater_Knit"
+   ],
+   "triangles": 528,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Tank_Ribbed",
+   "displayName": "Regata canelada",
+   "category": "top",
+   "slot": "UpperBody",
+   "layer": 3,
+   "bulkiness": 0,
+   "meshName": "Kate_Tank_Ribbed",
+   "variants": [],
+   "material": "M_Kate_Tank_Ribbed",
+   "texture": "Textures/Clothing/T_Kate_Tank_Ribbed.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Belly"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Top"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Belly"
+   ],
+   "coveredGarments": [
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Top"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Tee_Striped",
+    "Sweater_Knit"
+   ],
+   "triangles": 456,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Sweater_Knit",
+   "displayName": "Suéter de tricô",
+   "category": "top",
+   "slot": "UpperBody",
+   "layer": 3,
+   "bulkiness": 2,
+   "meshName": "Kate_Sweater_Knit",
+   "variants": [],
+   "material": "M_Kate_Sweater_Knit",
+   "texture": "Textures/Clothing/T_Kate_Sweater_Knit.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Belly",
+      "Chest",
+      "Shoulder",
+      "UpperArm",
+      "Forearm"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Trousers_Cargo",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Joggers_Plum",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Pajama_Dots",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Shorts_Khaki",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Belt_Woven",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Belly",
+    "Chest",
+    "Forearm",
+    "Shoulder",
+    "UpperArm"
+   ],
+   "coveredGarments": [
+    "Belt_Woven",
+    "Joggers_Plum",
+    "Pajama_Dots",
+    "Shorts_Khaki",
+    "Trousers_Cargo",
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "when": "",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "when": "",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [
+    "fitSurface"
+   ],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "Over_Jacket",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Tee_Striped",
+    "Tank_Ribbed"
+   ],
+   "triangles": 880,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Trousers_Cargo",
+   "displayName": "Calça cargo",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "layer": 2,
+   "bulkiness": 1,
+   "meshName": "Kate_Trousers_Cargo",
+   "variants": [],
+   "material": "M_Kate_Trousers_Cargo",
+   "texture": "Textures/Clothing/T_Kate_Trousers_Cargo.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Pelvis",
+      "Thigh",
+      "Knee",
+      "Shin"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Knee",
+    "Pelvis",
+    "Shin",
+    "Thigh"
+   ],
+   "coveredGarments": [
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Joggers_Plum",
+    "Pajama_Dots",
+    "Shorts_Khaki"
+   ],
+   "triangles": 928,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Joggers_Plum",
+   "displayName": "Calça de moletom",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "layer": 2,
+   "bulkiness": 1,
+   "meshName": "Kate_Joggers_Plum",
+   "variants": [],
+   "material": "M_Kate_Joggers_Plum",
+   "texture": "Textures/Clothing/T_Kate_Joggers_Plum.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Pelvis",
+      "Thigh",
+      "Knee",
+      "Shin"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Knee",
+    "Pelvis",
+    "Shin",
+    "Thigh"
+   ],
+   "coveredGarments": [
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Trousers_Cargo",
+    "Pajama_Dots",
+    "Shorts_Khaki"
+   ],
+   "triangles": 784,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Pajama_Dots",
+   "displayName": "Calça de pijama",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "layer": 2,
+   "bulkiness": 1,
+   "meshName": "Kate_Pajama_Dots",
+   "variants": [],
+   "material": "M_Kate_Pajama_Dots",
+   "texture": "Textures/Clothing/T_Kate_Pajama_Dots.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Pelvis",
+      "Thigh",
+      "Knee",
+      "Shin"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Knee",
+    "Pelvis",
+    "Shin",
+    "Thigh"
+   ],
+   "coveredGarments": [
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Trousers_Cargo",
+    "Joggers_Plum",
+    "Shorts_Khaki"
+   ],
+   "triangles": 736,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Shorts_Khaki",
+   "displayName": "Bermuda verde-militar",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "layer": 2,
+   "bulkiness": 0,
+   "meshName": "Kate_Shorts_Khaki",
+   "variants": [],
+   "material": "M_Kate_Shorts_Khaki",
+   "texture": "Textures/Clothing/T_Kate_Shorts_Khaki.png",
+   "hides": [
+    {
+     "when": "",
+     "mesh": "Kate_Body",
+     "regions": [
+      "Pelvis"
+     ]
+    },
+    {
+     "when": "",
+     "mesh": "Kate_Underwear_Set",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "coveredBodyRegions": [
+    "Pelvis"
+   ],
+   "coveredGarments": [
+    "Underwear_Set"
+   ],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [
+    {
+     "target": "slot:Underwear",
+     "when": "",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [
+    "Trousers_Cargo",
+    "Joggers_Plum",
+    "Pajama_Dots"
+   ],
+   "triangles": 544,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  },
+  {
+   "id": "Underwear_Set",
+   "displayName": "Roupa de baixo",
+   "category": "underwear",
+   "slot": "Underwear",
+   "layer": 1,
+   "bulkiness": 0,
+   "meshName": "Kate_Underwear_Set",
+   "variants": [],
+   "material": "M_Kate_Underwear_Set",
+   "texture": "Textures/Clothing/T_Kate_Underwear_Set.png",
+   "hides": [],
+   "coveredBodyRegions": [],
+   "coveredGarments": [],
+   "onHead": false,
+   "states": [],
+   "requires": [],
+   "incompatible": [],
+   "onConflict": "replace",
+   "visibleWith": [],
+   "hideRules": [],
+   "requiresSlots": [],
+   "blendShapes": [],
+   "capabilities": [],
+   "supportsZipper": false,
+   "supportsHood": false,
+   "zipperBlendShape": "",
+   "compressesHairWhen": [],
+   "fitSurface": "",
+   "fitSurfaceStates": [],
+   "fitShapes": [],
+   "fitFallbacks": [],
+   "incompatibleItems": [],
+   "triangles": 672,
+   "defaultZipped": false,
+   "defaultHoodUp": false
+  }
+ ]
+}

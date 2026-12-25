@@ -16,6 +16,7 @@ Como o Thomas está montado e como acrescentar coisas sem refazer nada.
 | Barba | `Thomas_Beard` | 82 | `M_Thomas_Hair` |
 
 - A pele embaixo do cabelo, da barba e das sobrancelhas está limpa.
+- Cabelo, barba, sobrancelhas e olhos são registrados em `Metadata/appearance.json`, cada um com um id permanente.
 - A cabeça tem pálpebras, uma boca que abre (com interior escuro) e uma linha extra na testa.
 - Cada roupa tem malha, material e textura próprios.
 - Coleções no Blender: Body, Head, Eyes, Eyebrows, Hair, Beard, Clothing, Accessories, Armature, AttachmentPoints, Preview.
@@ -90,7 +91,28 @@ O shader ainda não existe; só os dados que ele vai usar.
 {"id": "Wave", "displayName": "Acenar", "loop": false}
 ```
 4. Salve e rode `Scripts/make_unity.sh`.
-5. No Unity, ligue o clipe ao Animator Controller. O loop é configurado sozinho.
+5. No Unity, ligue o clipe ao `Thomas_Animator` à mão, se quiser: **a exportação completa esse arquivo, nunca o refaz**, e o que você criou ali fica. O loop é configurado sozinho.
+
+Para a exportação cuidar também do estado, declare-o em `controller`, no mesmo arquivo:
+```json
+{"name": "Wave", "clip": "Wave", "speed": 1, "position": [700, 400]}
+```
+A transição entra em `controller.transitions`: `{"from": "Standing", "to": "Wave", "duration": 0.1, "when": ["WaveTrigger"]}`. Condições: `"Param"`, `"!Param"` ou `"Param>0.5"`; sem `when`, use `exitTime` (0 a 1). O parâmetro entra em `controller.parameters`.
+
+**Quem manda em quê no Animator**
+
+| Situação | O que a exportação faz |
+|---|---|
+| Parâmetro, estado, transição, camada, máscara, blend tree ou behaviour criado à mão | Não toca |
+| Item declarado em `controller` que ainda não existe | Cria |
+| Valor declarado que ninguém ajustou | Acompanha os metadados |
+| Valor declarado que você ajustou no Unity | Mantém o seu e avisa no log |
+| Item declarado que você apagou no Unity | Não recria, exceto os parâmetros que o jogo escreve |
+| Item que saiu de `controller` | Fica no Animator, com aviso; apague à mão se não quiser |
+
+A lista do que a exportação já criou fica no `.meta` do Animator (`userData`). Leve o `.meta` junto ao copiar o arquivo.
+
+**Eventos de animação** postos no Inspector do FBX, assim como máscara e curvas, também ficam. Nome, quadros e loop vêm da exportação.
 
 Opcionais: `purpose`, `transitionDuration`, `naturalSpeed` (m/s) e `direction` (graus). Clipes `Walk_`, `Run_` e `Crouch_` com `naturalSpeed` entram sozinhos na mistura de direções.
 
@@ -116,20 +138,32 @@ Cada animação sai em um FBX só com o esqueleto. Personagem e roupas não muda
 2. Prenda ao `Thomas_Armature`, com peso no osso `Head` (e `Neck` perto da nuca).
 3. Use `M_Thomas_Hair`, ou um material próprio chamado `M_Thomas_Hair_<Nome>`.
 4. Para cabelo, crie a forma `Hat_Compress`, achatada para caber em gorro e capuz.
-5. Registre em `baseParts`, no `Metadata/character.json`:
+5. Registre em `items`, no `Metadata/appearance.json`:
 ```json
-{"part": "Hair", "mesh": "Thomas_Hair_<Nome>", "material": "M_Thomas_Hair", "default": false, "shapeKeys": ["Hat_Compress"]}
+{"id": "thomas_hair_long", "displayName": "Cabelo comprido", "part": "Hair", "mesh": "Thomas_Hair_Long", "material": "M_Thomas_Hair",
+ "style": "loose", "length": "long", "shapeKeys": ["Hat_Compress"], "compressionShapes": ["Hat_Compress"]}
 ```
-   Um material próprio também entra em `materials`, no mesmo arquivo.
+   Um material próprio também entra em `materials`, no `character.json`.
 6. No Console Python, rode as duas linhas da seção 10 e depois `prepare_mesh('Thomas_Hair_<Nome>')`.
-7. Para ver no Blender, troque o nome em `base_parts`, nas propriedades do `Thomas_Armature`.
-8. No Unity: `outfit.hair = "Thomas_Hair_<Nome>"; outfit.Refresh();`. Texto vazio tira a peça.
+7. No painel **Thomas** do Blender, clique em **Recarregar peças** e escolha em **Aparência**.
+8. No Unity: `outfit.SetAppearance("Hair", "thomas_hair_long")`. Texto vazio tira a parte, se ela for opcional.
+
+| Campo | Para quê |
+|---|---|
+| `id` | Permanente, em minúsculas. É o que fica salvo. |
+| `mesh`, `formerMeshes` | Malha atual e nomes que ela já teve. Ao renomear uma malha, ponha o nome antigo em `formerMeshes`: o id não muda e os salvamentos antigos continuam valendo. |
+| `compressionShapes` | Formas ligadas quando um gorro ou capuz achata o cabelo. |
+| `hiddenBy` | Some com uma peça: `[{"target": "category:hat"}, {"target": "category:jacket", "when": "hood.up"}]`. |
+| `compatibleAccessories` | Se existir, só estas peças da cabeça podem ser usadas junto. As outras são recusadas. |
+| `style`, `length`, `growthStage`, `materialVariants`, `effects` | Só descrevem, para sistemas futuros. São conferidos, mas nada no jogo os usa ainda. |
+
+Em `parts`, `default` é também o que entra quando um id salvo não existe mais, e `optional` diz se a parte pode ficar vazia.
 
 O couro cabeludo e o rosto por baixo já são pele limpa.
 
 ## 7. Expressões e formas do corpo
 
-Toda forma nova precisa entrar em `shapeKeys` da malha, no `character.json` ou no `garments.json`, na mesma ordem do Blender. A validação para se faltar.
+Toda forma nova precisa entrar em `shapeKeys` da malha, no `character.json`, `appearance.json` ou `garments.json`, na mesma ordem do Blender. A validação para se faltar.
 
 **Rosto:** crie a forma na cabeça com o nome `Face_<Nome>` e copie para o que acompanha:
 ```python
@@ -182,7 +216,7 @@ Não é preciso mexer em Python nem em C#.
 }
 ```
 4. No painel **Thomas** do Blender, clique em **Recarregar peças** e experimente.
-5. Salve e rode `make_unity.sh`. A peça aparece sozinha no menu do jogo.
+5. Salve e rode `make_unity.sh`. A peça aparece sozinha no Inspector do `Player`.
 
 ### Campos
 
@@ -193,9 +227,9 @@ Não é preciso mexer em Python nem em C#.
 | `category` | Grupo livre (`jacket`, `top`, `bag`, `belt`...), usado pelas regras `hides`. |
 | `regions` | Partes que outras peças podem esconder, na ordem do número gravado no `UVRegion`. |
 | `hides` | O que ela esconde. `target`: `body`, `slot:`, `category:` ou `garment:`. `["*"]` esconde a malha toda. `when` limita a um estado. |
-| `compatibility` | `incompatibleWith` tira a outra peça ao vestir. `requiresSlots` é conferido nos conjuntos. |
+| `compatibility` | Do que ela precisa e com o que não combina. Veja abaixo. |
 | `shapeKeys` | Formas da malha, na ordem do Blender. |
-| `variants` | Outras malhas da mesma peça e quando aparecem (`hood.up`, `hood.down`, `zipper.open`, `zipper.closed`). |
+| `variants` | Outras malhas da mesma peça e quando aparecem (`hood.up`, `zipper.open` ou qualquer `estado.valor` dela). |
 | `capabilities` | O que ela sabe fazer. O que não estiver aqui não existe na peça. |
 
 ### Capacidades
@@ -207,11 +241,46 @@ Não é preciso mexer em Python nem em C#.
 | `hairCompression` | `["always"]` ou `["hood.up"]` | Achata o cabelo. |
 | `adaptiveFit` | `{"shapes": [...], "fallback": {"Bare": "No_Jacket"}}` | Bolsa que muda de forma conforme a roupa de baixo. |
 | `fitSurface` | `{"default": "Hood_Down", "states": {"hood.up": "Hood_Up"}}` | Diz às bolsas qual forma usar sobre esta peça. |
-| `buttons` | `{"shapeKey": "..."}` | Só registrado e conferido; o jogo ainda não tem essa ação. |
+| `buttons` | `{"shapeKey": "...", "default": "closed"}` | Botões, por uma forma. Nenhuma peça atual usa. |
+| `states` | veja abaixo | Qualquer outro estado. |
+
+### Estado de cada peça
+
+Cada peça guarda o próprio estado, pelo id. Duas jaquetas nunca dividem o zíper. Estado novo, sem código:
+```json
+"states": [{"id": "sleeve", "displayName": "Manga", "default": "down", "values": [
+  {"id": "down", "displayName": "Abaixada"}, {"id": "rolled", "displayName": "Dobrada", "shapes": {"Sleeve_Rolled": 1}}]}]
+```
+`shapes` vai de 0 a 1. Para trocar de malha, use uma `variants` com `"when": "sleeve.rolled"`.
+
+- **Tirar e vestir de novo:** a peça volta no estado em que estava.
+- **Conjunto pronto:** põe as peças dele no estado pedido em `states`, no `outfits.json`, ou no padrão. As outras peças não mudam.
+- **Salvar:** o estado de todas é salvo, vestidas ou não.
+
+### Dependências
+
+```json
+"compatibility": {
+  "requires": [{"anyOf": ["slot:LowerBody", "garment:Belt_Leather"], "onLoss": "unequip"}],
+  "incompatibleWith": ["category:jacket"], "onConflict": "replace", "visibleWith": ["slot:Back"]
+}
+```
+
+| Campo | Efeito |
+|---|---|
+| `requires` | Cada linha precisa de **uma** das opções vestida. Várias linhas: todas. Sem isso, a peça é recusada. |
+| `onLoss` | O que fazer se o apoio sair: `unequip` (padrão) tira esta junto; `reject` impede a troca. Se outra opção de `anyOf` estiver vestida, nada acontece. |
+| `incompatibleWith` | Vestir uma tira a outra. |
+| `onConflict` | `replace` (padrão) ou `reject`, para recusar em vez de tirar. |
+| `visibleWith` | Continua vestida, mas só aparece junto de uma destas. |
+
+Alvos: `garment:`, `slot:`, `category:`, `layer:` e, só em `requires`, `attachment:` (o personagem ter o encaixe). O jogo nunca veste nada por conta própria.
+
+A conferência recusa alvo que não existe, dependência circular e conjunto inválido.
 
 Uma peça com zíper e capuz tem como modelo a `Jacket_Olive`. Conjuntos prontos ficam em `Metadata/outfits.json`.
 
-Sem refazer o pacote, `outfit.AddMesh(renderer)` liga ao Thomas uma malha de outro FBX que use os mesmos ossos.
+Sem refazer o pacote, `outfit.AddMesh(renderer)` liga ao Thomas uma malha de outro FBX que use os mesmos ossos. Depois, `RegisterItem` ou `RegisterAppearance` a põe no catálogo daquela cópia do personagem.
 
 ## 10. Conferir
 
@@ -226,9 +295,11 @@ No terminal:
 | Comando (em `Scripts/`) | O que faz |
 |---|---|
 | `python3 tf_meta.py` | Confere só os arquivos de `Metadata/` |
+| `python3 tf_meta.py migrar [pasta]` | Passa arquivos de `Metadata/` da versão 2 para a 3 |
 | `bash make_unity.sh so-exportar` | Exporta e compara com o `.blend`, sem abrir a Unity |
 | `python3 tests.py` | Testes rápidos das regras, dos processos e da instalação |
 | `python3 tests.py extensao` | Cria roupa, cabelo e animação temporários em uma cópia e testa tudo, sem mudar o jogo |
+| `python3 tests.py animator` | Em uma cópia do projeto: edita o Animator à mão, exporta e instala de novo, e confere que nada se perdeu |
 
 Os limites da validação e o motivo de cada um estão em `Metadata/validation.json`. O resultado sai em `.build/relatorio.md`.
 
@@ -245,3 +316,16 @@ Os limites da validação e o motivo de cada um estão em `Metadata/validation.j
 Use o histórico do git. Volte `ArtSource/Thomas` e `Assets/Thomas` **juntos**: os metadados de um não servem para o outro.
 
 Se a instalação falhar no meio, os arquivos voltam sozinhos. Se o computador desligar no meio, a próxima execução desfaz o que ficou pela metade.
+
+## 13. Formato antigo (versão 2)
+
+| Antes | Agora | Conversão |
+|---|---|---|
+| Salvamento com `zipped` e `hoodUp` | `states`, por peça | `Restore` converte. O valor vai para a peça vestida que tem zíper ou capuz; sem nenhuma, para todas que têm. |
+| Salvamento com `hair`, `beard`... (nome da malha) | `appearance`, por id | `Restore` converte, também por `formerMeshes`. |
+| Cena ou prefab com `jacketZipped`, `hair`... | Listas `states` e `appearance` | Sozinho, ao abrir. |
+| `outfits.json` com `jacketZipped`; `requiresSlots`; cabelo em `baseParts` | `states`; `requires`; `appearance.json` | `python3 tf_meta.py migrar` |
+
+`Save()` ainda escreve os campos antigos, então a versão anterior do jogo lê um salvamento novo (sem o estado separado por peça).
+
+O que não pode ser convertido nunca some em silêncio: `Restore` devolve `notes` e escreve um aviso no Console. Peça que não existe ou sem apoio sai; estado que não existe fica no padrão; aparência que não existe vira o padrão da parte.

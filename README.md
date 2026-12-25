@@ -17,7 +17,7 @@ Two survivors inhabit an isolated property surrounded by infected creatures. As 
 
 One house. Two people. A collapsing world.
 
-The player lives alongside a female companion in an isolated property, attempting to maintain a relatively normal life despite the apocalypse.
+Thomas William Carter and Kate Victoria Crawford live together in an isolated property, attempting to maintain a relatively normal life despite the apocalypse. The player controls one of them.
 
 As resources become scarce, external threats intensify, relationships deteriorate, and unexplained events begin to blur the boundary between reality and hallucination.
 
@@ -30,7 +30,7 @@ As resources become scarce, external threats intensify, relationships deteriorat
 
 The game ends with the escape. No open-world exploration takes place afterward.
 
-The characters' identities, backstories, and alternative outcomes remain under development.
+The characters' backstories and alternative outcomes remain under development.
 
 ---
 
@@ -101,25 +101,38 @@ The radio serves as a connection to the outside world, providing information, un
 
 ## Character Development
 
-### Player Character
+Both characters are original low-poly models designed for the game's retro visual identity, and either one can be played. They share the same technical base but are fully independent: each has its own model, clothes, animations and scripts. Clothing is modular: every garment follows the character's skeleton and can be changed at any time.
+
+### Thomas William Carter
 
 <p align="center">
-  <img src="docs/images/thomas.png" width="800" alt="Thomas, the player character: full body, face and backpack">
+  <img src="docs/images/thomas.png" width="800" alt="Thomas William Carter: full body, face and backpack">
 </p>
 
-Thomas is an original low-poly character designed for the game's retro visual identity. Clothing is modular: every garment follows the same skeleton and can be changed during play.
+### Kate Victoria Crawford
 
-| Property | Specification |
-|---|---|
-| Height | Approximately 1.80 m |
-| Geometry | Low-poly |
-| Polygon Count | 3,229 triangles (body and head, without clothing) |
-| Skeleton | 53 bones |
-| Clothing | 19 items in 9 slots, 5 outfit presets |
-| Textures | Pixelated, point filtering, up to 256×256 |
-| Perspective | Full-body first-person, optional third-person |
-| Model Format | FBX |
-| Source Format | Blender |
+<p align="center">
+  <img src="docs/images/kate.png" width="800" alt="Kate Victoria Crawford: full body, face and backpack">
+</p>
+
+<p align="center">
+  <img src="docs/images/kate_outfits.png" width="800" alt="Kate's outfits: exploration, indoor, sleeping and summer">
+</p>
+
+### Specifications
+
+| Property | Thomas | Kate |
+|---|---|---|
+| Height | Approximately 1.80 m | Approximately 1.65 m |
+| Polygon count (without clothing) | 3,229 triangles | 3,325 triangles |
+| Skeleton | 53 bones | 53 bones |
+| Clothing | 19 items in 9 slots, 5 outfit presets | 19 items in 9 slots, 5 outfit presets |
+| Textures | Pixelated, up to 256×256 | Pixelated, up to 1024×1024 |
+| Walk / run / crouch | 3 / 5.5 / 1.5 m/s | 1.8 / 4 / 1 m/s |
+
+Both use point-filtered textures, full-body first-person with an optional third-person view, FBX models and Blender sources.
+
+The playable character and the clothes are chosen in the Inspector of the `Player` object, in the **Player Character** component.
 
 ### Current Animations
 
@@ -128,8 +141,6 @@ Thomas is an original low-poly character designed for the game's retro visual id
 - Crouch enter, idle and exit
 - Jump start, airborne and landing
 - Fall
-- Sit down, sitting idle and stand up *(gameplay code pending)*
-- Pick up and interact *(gameplay code pending)*
 
 ### Prototype Controls
 
@@ -143,7 +154,6 @@ Thomas is an original low-poly character designed for the game's retro visual id
 | M | First / third person |
 | Mouse wheel | Zoom (third person) |
 | Right mouse button | Look around freely while walking (third person) |
-| Tab | Change clothes (arrow keys) |
 
 The current model and animations are prototypes and will be refined throughout development.
 
@@ -346,8 +356,10 @@ Unity `.meta` files must be preserved in version control.
 
     Nothing Outside/
     ├── ArtSource/
+    │   ├── Kate/
     │   └── Thomas/
     ├── Assets/
+    │   ├── Kate/
     │   ├── Scenes/
     │   ├── Scripts/
     │   ├── Settings/
@@ -452,7 +464,7 @@ Additional folders will be created as development progresses.
 
 ## Open Design Questions
 
-- Character identities and personal histories.
+- Character personal histories.
 - Duration of the daily cycle.
 - Inventory and crafting rules.
 - Combat mechanics.

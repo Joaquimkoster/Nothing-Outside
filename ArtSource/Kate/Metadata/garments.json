@@ -1,0 +1,663 @@
+{
+ "schemaVersion": 3,
+ "slots": [
+  {
+   "id": "Underwear",
+   "displayName": "Roupa íntima",
+   "layer": 1,
+   "menuOrder": 9,
+   "textureFolder": "Clothing",
+   "keepable": true
+  },
+  {
+   "id": "LowerBody",
+   "displayName": "Calça",
+   "layer": 2,
+   "menuOrder": 4,
+   "textureFolder": "Clothing"
+  },
+  {
+   "id": "UpperBody",
+   "displayName": "Camisa",
+   "layer": 3,
+   "menuOrder": 3,
+   "textureFolder": "Clothing"
+  },
+  {
+   "id": "Footwear",
+   "displayName": "Calçado",
+   "layer": 4,
+   "menuOrder": 5,
+   "textureFolder": "Clothing"
+  },
+  {
+   "id": "Waist",
+   "displayName": "Cintura",
+   "layer": 5,
+   "menuOrder": 7,
+   "textureFolder": "Accessories"
+  },
+  {
+   "id": "Outerwear",
+   "displayName": "Casaco",
+   "layer": 6,
+   "menuOrder": 2,
+   "textureFolder": "Clothing",
+   "fitSurface": "Over_Jacket"
+  },
+  {
+   "id": "Hands",
+   "displayName": "Mãos",
+   "layer": 7,
+   "menuOrder": 6,
+   "textureFolder": "Accessories"
+  },
+  {
+   "id": "Back",
+   "displayName": "Costas",
+   "layer": 8,
+   "menuOrder": 8,
+   "textureFolder": "Accessories"
+  },
+  {
+   "id": "Headwear",
+   "displayName": "Cabeça",
+   "layer": 9,
+   "menuOrder": 1,
+   "textureFolder": "Accessories",
+   "onHead": true
+  }
+ ],
+ "garments": [
+  {
+   "id": "Rucksack_Rolltop",
+   "displayName": "Mochila",
+   "mesh": "Kate_Rucksack_Rolltop",
+   "material": "M_Kate_Rucksack_Rolltop",
+   "category": "bag",
+   "slot": "Back",
+   "bulkiness": 3,
+   "shapeKeys": [
+    "Over_Jacket"
+   ],
+   "capabilities": {
+    "adaptiveFit": {
+     "shapes": [
+      "Over_Jacket"
+     ]
+    }
+   }
+  },
+  {
+   "id": "Satchel_Leather",
+   "displayName": "Bolsa de couro",
+   "mesh": "Kate_Satchel_Leather",
+   "material": "M_Kate_Satchel_Leather",
+   "category": "bag",
+   "slot": "Back",
+   "bulkiness": 2,
+   "shapeKeys": [
+    "Over_Jacket"
+   ],
+   "capabilities": {
+    "adaptiveFit": {
+     "shapes": [
+      "Over_Jacket"
+     ]
+    }
+   }
+  },
+  {
+   "id": "Hip_Pouch",
+   "displayName": "Pochete",
+   "mesh": "Kate_Hip_Pouch",
+   "material": "M_Kate_Hip_Pouch",
+   "category": "bag",
+   "slot": "Waist",
+   "bulkiness": 1,
+   "shapeKeys": [
+    "Over_Jacket"
+   ],
+   "capabilities": {
+    "adaptiveFit": {
+     "shapes": [
+      "Over_Jacket"
+     ]
+    }
+   }
+  },
+  {
+   "id": "Beanie_Pom",
+   "displayName": "Gorro com pompom",
+   "mesh": "Kate_Beanie_Pom",
+   "material": "M_Kate_Beanie_Pom",
+   "category": "hat",
+   "slot": "Headwear",
+   "bulkiness": 1,
+   "capabilities": {
+    "hairCompression": [
+     "always"
+    ]
+   }
+  },
+  {
+   "id": "Belt_Woven",
+   "displayName": "Cinto trançado",
+   "mesh": "Kate_Belt_Woven",
+   "material": "M_Kate_Belt_Woven",
+   "category": "belt",
+   "slot": "Waist",
+   "bulkiness": 0,
+   "compatibility": {
+    "requires": [
+     {
+      "anyOf": [
+       "slot:LowerBody"
+      ],
+      "onLoss": "unequip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Boots_Hiking",
+   "displayName": "Botas de trilha",
+   "mesh": "Kate_Boots_Hiking",
+   "material": "M_Kate_Boots_Hiking",
+   "category": "shoes",
+   "slot": "Footwear",
+   "bulkiness": 2,
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Foot",
+      "Ankle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Sneakers_Canvas",
+   "displayName": "Tênis de lona",
+   "mesh": "Kate_Sneakers_Canvas",
+   "material": "M_Kate_Sneakers_Canvas",
+   "category": "shoes",
+   "slot": "Footwear",
+   "bulkiness": 1,
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Foot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Slippers_Wool",
+   "displayName": "Pantufas de lã",
+   "mesh": "Kate_Slippers_Wool",
+   "material": "M_Kate_Slippers_Wool",
+   "category": "shoes",
+   "slot": "Footwear",
+   "bulkiness": 1
+  },
+  {
+   "id": "Gloves_Knit",
+   "displayName": "Luvas de tricô",
+   "mesh": "Kate_Gloves_Knit",
+   "material": "M_Kate_Gloves_Knit",
+   "category": "gloves",
+   "slot": "Hands",
+   "bulkiness": 1,
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Hand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Parka_Mustard",
+   "displayName": "Parka verde-oliva",
+   "mesh": "Kate_Parka_Mustard",
+   "material": "M_Kate_Parka_Mustard",
+   "category": "jacket",
+   "slot": "Outerwear",
+   "bulkiness": 3,
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Belly",
+      "Chest",
+      "Shoulder",
+      "UpperArm",
+      "Forearm"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Top"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "garment:Tee_Striped",
+     "regions": [
+      "*"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "garment:Tank_Ribbed",
+     "regions": [
+      "*"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "garment:Sweater_Knit",
+     "regions": [
+      "Edge",
+      "Front",
+      "Core",
+      "Sleeve",
+      "Yoke"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "slot:LowerBody",
+     "regions": [
+      "Waist"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "category:belt",
+     "regions": [
+      "*"
+     ],
+     "when": "zipper.closed"
+    },
+    {
+     "target": "body",
+     "regions": [
+      "UpperArm",
+      "Forearm"
+     ],
+     "when": "zipper.open"
+    },
+    {
+     "target": "slot:UpperBody",
+     "regions": [
+      "Core",
+      "Sleeve"
+     ],
+     "when": "zipper.open"
+    },
+    {
+     "target": "part:Hair",
+     "regions": [
+      "Back"
+     ]
+    }
+   ],
+   "shapeKeys": [
+    "Jacket_Open"
+   ],
+   "variants": [
+    {
+     "mesh": "Kate_Parka_Mustard_HoodDown",
+     "when": "hood.down"
+    },
+    {
+     "mesh": "Kate_Parka_Mustard_HoodUp",
+     "when": "hood.up"
+    }
+   ],
+   "capabilities": {
+    "zipper": {
+     "shapeKey": "Jacket_Open",
+     "default": "closed"
+    },
+    "hood": {
+     "default": "down"
+    },
+    "hairCompression": [
+     "hood.up"
+    ]
+   }
+  },
+  {
+   "id": "Jacket_Denim",
+   "displayName": "Jaqueta jeans cinza",
+   "mesh": "Kate_Jacket_Denim",
+   "material": "M_Kate_Jacket_Denim",
+   "category": "jacket",
+   "slot": "Outerwear",
+   "bulkiness": 2,
+   "regions": [
+    "Edge",
+    "Front",
+    "Core",
+    "Sleeve",
+    "Neck"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Belly",
+      "Chest",
+      "UpperArm",
+      "Forearm"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "garment:Tank_Ribbed",
+     "regions": [
+      "Front",
+      "Core",
+      "Edge"
+     ]
+    },
+    {
+     "target": "garment:Tee_Striped",
+     "regions": [
+      "Front",
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "target": "garment:Sweater_Knit",
+     "regions": [
+      "Front",
+      "Core",
+      "Sleeve"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "regions": [
+      "*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Tee_Striped",
+   "displayName": "Camiseta listrada",
+   "mesh": "Kate_Tee_Striped",
+   "material": "M_Kate_Tee_Striped",
+   "category": "top",
+   "slot": "UpperBody",
+   "bulkiness": 1,
+   "regions": [
+    "Edge",
+    "Front",
+    "Core",
+    "Sleeve"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Belly",
+      "Chest"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "regions": [
+      "*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Tank_Ribbed",
+   "displayName": "Regata canelada",
+   "mesh": "Kate_Tank_Ribbed",
+   "material": "M_Kate_Tank_Ribbed",
+   "category": "top",
+   "slot": "UpperBody",
+   "bulkiness": 0,
+   "regions": [
+    "Edge",
+    "Front",
+    "Core"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Belly"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Top"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Sweater_Knit",
+   "displayName": "Suéter de tricô",
+   "mesh": "Kate_Sweater_Knit",
+   "material": "M_Kate_Sweater_Knit",
+   "category": "top",
+   "slot": "UpperBody",
+   "bulkiness": 2,
+   "regions": [
+    "Edge",
+    "Front",
+    "Core",
+    "Sleeve",
+    "Neck",
+    "Yoke"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Belly",
+      "Chest",
+      "Shoulder",
+      "UpperArm",
+      "Forearm"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Top"
+     ]
+    },
+    {
+     "target": "slot:LowerBody",
+     "regions": [
+      "Waist"
+     ]
+    },
+    {
+     "target": "category:belt",
+     "regions": [
+      "*"
+     ]
+    }
+   ],
+   "capabilities": {
+    "fitSurface": {
+     "default": "Over_Jacket"
+    }
+   }
+  },
+  {
+   "id": "Trousers_Cargo",
+   "displayName": "Calça cargo",
+   "mesh": "Kate_Trousers_Cargo",
+   "material": "M_Kate_Trousers_Cargo",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "bulkiness": 1,
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Pelvis",
+      "Thigh",
+      "Knee",
+      "Shin"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Joggers_Plum",
+   "displayName": "Calça de moletom",
+   "mesh": "Kate_Joggers_Plum",
+   "material": "M_Kate_Joggers_Plum",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "bulkiness": 1,
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Pelvis",
+      "Thigh",
+      "Knee",
+      "Shin"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Pajama_Dots",
+   "displayName": "Calça de pijama",
+   "mesh": "Kate_Pajama_Dots",
+   "material": "M_Kate_Pajama_Dots",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "bulkiness": 1,
+   "regions": [
+    "Leg",
+    "Waist",
+    "Cuff"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Pelvis",
+      "Thigh",
+      "Knee",
+      "Shin"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Shorts_Khaki",
+   "displayName": "Bermuda verde-militar",
+   "mesh": "Kate_Shorts_Khaki",
+   "material": "M_Kate_Shorts_Khaki",
+   "category": "bottom",
+   "slot": "LowerBody",
+   "bulkiness": 0,
+   "regions": [
+    "Leg",
+    "Waist"
+   ],
+   "hides": [
+    {
+     "target": "body",
+     "regions": [
+      "Pelvis"
+     ]
+    },
+    {
+     "target": "slot:Underwear",
+     "regions": [
+      "Briefs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Underwear_Set",
+   "displayName": "Roupa de baixo",
+   "mesh": "Kate_Underwear_Set",
+   "material": "M_Kate_Underwear_Set",
+   "category": "underwear",
+   "slot": "Underwear",
+   "bulkiness": 0,
+   "regions": [
+    "Top",
+    "Briefs"
+   ]
+  }
+ ]
+}

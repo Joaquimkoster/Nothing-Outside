@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "slots": [
-    {"id": "Underwear", "displayName": "Cueca", "layer": 1, "menuOrder": 9, "textureFolder": "Clothing"},
+    {"id": "Underwear", "displayName": "Cueca", "layer": 1, "menuOrder": 9, "textureFolder": "Clothing", "keepable": true},
     {"id": "LowerBody", "displayName": "Calça", "layer": 2, "menuOrder": 4, "textureFolder": "Clothing"},
     {"id": "UpperBody", "displayName": "Camisa", "layer": 3, "menuOrder": 3, "textureFolder": "Clothing", "fitSurface": "No_Jacket"},
     {"id": "Footwear", "displayName": "Calçado", "layer": 4, "menuOrder": 5, "textureFolder": "Clothing"},
@@ -38,7 +38,7 @@
       "material": "M_Thomas_Belt_Leather",
       "category": "belt",
       "slot": "Waist",
-      "compatibility": {"requiresSlots": ["LowerBody"]}
+      "compatibility": {"requires": [{"anyOf": ["slot:LowerBody"], "onLoss": "unequip"}]}
     },
     {
       "id": "Boots_Leather",

@@ -1,0 +1,3 @@
+using UnityEngine;
+/// so existe no projeto de teste: um behaviour posto a mao em um estado do Animator
+public class TestBehaviour : StateMachineBehaviour { public string note; }

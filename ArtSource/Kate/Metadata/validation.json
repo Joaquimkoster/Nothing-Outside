@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 3,
+ "about": "warn = passa com aviso; fail = erro critico, a exportacao para. Um limite so com fail nao tem faixa de aviso.",
+ "limits": {
+  "bonePositionMm": {
+   "warn": 0.1,
+   "fail": 0.5,
+   "why": "Medido hoje: ate 0,03 mm (arredondamento do FBX). 0,5 mm ainda e invisivel no jogo, mas ja indica osso ou canal errado."
+  },
+  "boneRotationDeg": {
+   "warn": 0.05,
+   "fail": 0.25,
+   "why": "0,25 grau no ombro move a mao cerca de 2 mm. A compressao da Unity sozinha admite 0,1 grau."
+  },
+  "boneScale": {
+   "warn": 0.0005,
+   "fail": 0.002,
+   "why": "Diferenca absoluta de escala. 0,002 em um osso de 50 cm e 1 mm."
+  },
+  "rootDisplacementMm": {
+   "warn": 0.1,
+   "fail": 1.0,
+   "why": "As animacoes sao no lugar: quem move o personagem e o CharacterController. Nao vale para clipes com rootMotion."
+  },
+  "frameCount": {
+   "fail": 0,
+   "why": "O numero de quadros tem de ser identico ao da Action."
+  },
+  "durationMs": {
+   "warn": 1.0,
+   "fail": 16.0,
+   "why": "Meio quadro a 30 FPS: acima disso o loop e as transicoes mudam."
+  },
+  "restMatrix": {
+   "warn": 0.0001,
+   "fail": 0.0005,
+   "why": "Maior diferenca em um elemento da matriz de repouso (0,5 mm em posicao). Protege o skeleton_lock e as animacoes ja feitas."
+  },
+  "objectScale": {
+   "fail": 0.001,
+   "why": "Malhas e esqueleto entram na Unity em escala 1."
+  },
+  "vertexPositionMm": {
+   "warn": 0.05,
+   "fail": 0.5,
+   "why": "A malha exportada tem de ser a mesma do .blend."
+  },
+  "weightSum": {
+   "warn": 0.002,
+   "fail": 0.01,
+   "why": "Medido hoje: ate 0,0015 (regata). Pesos somando fora de 1 deformam a malha. A Unity normaliza ate cerca de 1%."
+  },
+  "boneInfluences": {
+   "fail": 4,
+   "why": "A importacao usa no maximo 4 ossos por vertice; o resto seria descartado sem aviso."
+  },
+  "uvOverlayOverlap": {
+   "warn": 0.02,
+   "fail": 0.05,
+   "why": "Parte dos pixels do uv3 usada por duas faces. Acima disso uma mancha de sangue apareceria em dois lugares."
+  }
+ }
+}

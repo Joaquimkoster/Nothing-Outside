@@ -5,7 +5,7 @@ Aqui fica o personagem editável. A Unity não importa esta pasta; o que o jogo 
 | Item | Conteúdo |
 |---|---|
 | `Thomas.blend` | Personagem, 19 roupas, 32 animações e texturas |
-| `Metadata/` | O que existe e como se comporta: peças, conjuntos, animações, limites |
+| `Metadata/` | O que existe e como se comporta: peças, aparência, conjuntos, animações, limites |
 | `Scripts/` | Exportação, validação, testes e instalação |
 | `Guia.md` | Como criar roupa, cabelo, animação ou expressão |
 | `CHANGELOG.md` | O que mudou, o que foi testado e o que ainda falta |
@@ -41,17 +41,18 @@ Cada assunto tem um só arquivo de origem. Os de `Assets/Thomas/Metadata` são g
 
 | Origem (`Metadata/`) | Assunto | Gera para o jogo |
 |---|---|---|
-| `garments.json` | Slots, peças, regras e capacidades | `ClothingCatalog.json` |
+| `garments.json` | Slots, peças, estados, dependências e capacidades | `ClothingCatalog.json` |
 | `outfits.json` | Conjuntos | `OutfitPresets.json` |
-| `animations.json` | Animações e canais exportados | `Animations.json` |
-| `character.json` | Partes da base, materiais, regiões, encaixes, mapa Humanoid | `CharacterFoundation.json` |
+| `appearance.json` | Cabelo, barba, sobrancelhas e olhos | `AppearanceCatalog.json` |
+| `animations.json` | Animações, canais exportados e a parte do Animator que a exportação cuida (`controller`) | `Animations.json` |
+| `character.json` | Corpo e cabeça, materiais, regiões, encaixes, mapa Humanoid | `CharacterFoundation.json` |
 | `skeleton_lock.json` | Ossos travados | só a hierarquia, em `CharacterFoundation.json` |
 | `validation.json` | Limites da validação e seus motivos | não vai |
 | `schema.json` | Formato dos arquivos acima | não vai |
 
 | Em `Assets/Thomas/Metadata` | Quem usa |
 |---|---|
-| `ClothingCatalog.json`, `OutfitPresets.json` | O jogo rodando (`ThomasOutfit`) |
+| `ClothingCatalog.json`, `OutfitPresets.json`, `AppearanceCatalog.json` | O jogo rodando (`ThomasOutfit`) |
 | `Animations.json`, `CharacterFoundation.json` | O editor da Unity: importação e montagem do prefab |
 | `Manifest.json` | A instalação: lista, SHA-256 e GUID de cada arquivo gerado |
 
@@ -61,6 +62,8 @@ Todos levam `schemaVersion` (formato) e `buildId` (de qual exportação vieram).
 
 Só estes arquivos de `Assets/Thomas`: `Models/Thomas_Modular.fbx`, `Animations/*.fbx`, `Animations/Thomas_Animator.controller`, `Textures/*/T_Thomas_*.png`, `Materials/M_Thomas_*.mat`, `Prefabs/Thomas.prefab` e `Metadata/*.json`. Scripts, cenas e qualquer outro arquivo ficam intocados.
 
-Se um deles foi editado à mão, a instalação para e diz qual (código 3). Mudanças permanentes no prefab ou no Animator vão em `ThomasBuilder.cs`, ou em um Prefab Variant fora da lista.
+Se um deles foi editado à mão, a instalação para e diz qual (código 3). Mudanças permanentes no prefab vão em `ThomasBuilder.cs`, ou em um Prefab Variant fora da lista.
+
+**O Animator é a exceção:** pode ser editado à vontade no Unity. A exportação só completa o que está em `controller`, no `animations.json`, e confere antes de instalar que nenhum estado, camada, parâmetro ou ligação sumiu. Se você o editar enquanto o teste roda, a instalação para e pede para rodar de novo. Detalhes na seção 5 do `Guia.md`.
 
 Visão geral do jogo: `docs/Personagem_Camera_Roupas.md`.

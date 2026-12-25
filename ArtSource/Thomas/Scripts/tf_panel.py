@@ -1,17 +1,19 @@
-"""Painel "Thomas" na barra lateral da Viewport 3D (tecla N): animacoes, conjuntos, roupas, ziper e capuz.
+"""Painel "Thomas" na barra lateral da Viewport 3D (tecla N): animacoes, conjuntos, roupas, estados de cada peca, cabelo e barba.
 Tudo vem de Metadata/*.json: peca, conjunto ou animacao registrada la aparece aqui sem mudar este arquivo (botao Recarregar)."""
 import importlib, os, sys, zlib
 import bpy
 _dir = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else bpy.path.abspath('//Scripts')
 if _dir not in sys.path: sys.path.insert(0, _dir)
-import tf_meta, tf_core as T
-importlib.reload(tf_meta); importlib.reload(T)
+import tf_rules, tf_meta, tf_core as T
+for _m in (tf_rules, tf_meta, T): importlib.reload(_m)
 
 number = lambda i: zlib.crc32(i.encode()) & 0x7fffffff       # a fixed number per id: registering a garment does not shift the choice saved in the .blend
 ANIMS = [(a['id'], a['displayName']) for a in T.SRC['animations']['animations']]
 SLOTS = [('slot_' + s['id'], s['displayName'], [i for i in T.ITEMS if i['slot'] == s['id']]) for s in sorted(T.SRC['garments']['slots'], key=lambda s: s['layer'])]
 SLOTS = [s for s in SLOTS if s[2]]
-BY = {i['id']: i for i in T.ITEMS}
+BY = T.BY
+STATES = [(f'state_{i["id"]}_{s["id"]}', i['id'], s) for i in T.ITEMS for s in i['states']]          # one choice per garment: two jackets never share a zipper
+LOOK = [('look_' + p['id'], p, [l for l in T.LOOKS if l['part'] == p['id']]) for p in sorted(T.SRC['appearance']['parts'], key=lambda p: p.get('menuOrder', 0))]
 MESH = {m: (i['id'], w) for i in T.ITEMS for m, w in [(i['meshName'], '')] + [(v['mesh'], v['when']) for v in i['variants']]}
 _busy = [False]
 
@@ -19,8 +21,25 @@ _busy = [False]
 def worn(s): return [getattr(s, k) for k, _, _ in SLOTS if getattr(s, k) != 'NONE']
 
 
+def states(s):
+    out = {}
+    for k, i, st in STATES: out.setdefault(i, {})[st['id']] = getattr(s, k)
+    return out
+
+
 def wear(self, ctx):
-    if not _busy[0]: s = ctx.scene.thomas_view; T.equip(worn(s), s.zipped, s.hood)
+    if _busy[0]: return
+    s = ctx.scene.thomas_view; want = worn(s); left = tf_rules.repair(BY, want, T.POINTS); _busy[0] = True
+    try:
+        for i in want:
+            if i not in left: put(s, i, False)      # what lost its support comes off, as in the game
+    finally: _busy[0] = False
+    T.equip(left, states(s))
+
+
+def look(self, ctx):
+    if _busy[0]: return
+    s = ctx.scene.thomas_view; mesh = {l['id']: l['meshName'] for l in T.LOOKS}; T.ARM()['base_parts'] = ','.join(T.FIXED + [mesh[getattr(s, k)] for k, _, _ in LOOK if getattr(s, k) in mesh]); wear(self, ctx)
 
 
 def put(s, i, on=True):
@@ -42,8 +61,7 @@ def watch():
                     if not when: put(s, i, on)
                     elif on:
                         put(s, i)
-                        if when.startswith('hood.'): s.hood = when == 'hood.up'
-                        if when.startswith('zipper.'): s.zipped = when == 'zipper.closed'
+                        name, _, value = when.partition('.'); setattr(s, f'state_{i}_{name}', value)
                 _busy[0] = False; wear(None, bpy.context)
     except Exception as e: _busy[0] = False; print('Thomas:', e)
     return .2
@@ -52,7 +70,9 @@ def watch():
 def outfit(name, ctx):
     s = ctx.scene.thomas_view; p = T.PRESETS[name]; _busy[0] = True
     for k, _, it in SLOTS: setattr(s, k, next((i['id'] for i in it if i['id'] in p['items']), 'NONE'))
-    s.zipped = p.get('jacketZipped', True); s.hood = p.get('jacketHoodUp', False); _busy[0] = False; wear(None, ctx)
+    for k, i, st in STATES:
+        if i in p['items']: setattr(s, k, p.get('states', {}).get(i, {}).get(st['id'], st['default']))
+    _busy[0] = False; wear(None, ctx)
 
 
 def anim(self, ctx): T.play(ctx.scene.thomas_view.anim); ctx.scene.frame_set(1)
@@ -60,10 +80,12 @@ def anim(self, ctx): T.play(ctx.scene.thomas_view.anim); ctx.scene.frame_set(1)
 
 class ThomasView(bpy.types.PropertyGroup):
     anim: bpy.props.EnumProperty(name="Animação", items=[(a, b, a, 0, number(a)) for a, b in ANIMS], default=ANIMS[0][0], update=anim)
-    zipped: bpy.props.BoolProperty(name="Zíper fechado", default=True, update=wear)
-    hood: bpy.props.BoolProperty(name="Capuz levantado", default=False, update=wear)
 for k, l, it in SLOTS:
     ThomasView.__annotations__[k] = bpy.props.EnumProperty(name=l, items=[('NONE', 'Nada', '', 0, 0)] + [(i['id'], i['displayName'], i['id'], 0, number(i['id'])) for i in it], update=wear)
+for k, i, s in STATES:
+    ThomasView.__annotations__[k] = bpy.props.EnumProperty(name=s['displayName'], items=[(v['id'], v['displayName'], '', 0, number(v['id'])) for v in s['values']], default=s['default'], update=wear)
+for k, p, it in LOOK:
+    ThomasView.__annotations__[k] = bpy.props.EnumProperty(name=p['displayName'], items=[(l['id'], l['displayName'], l['id'], 0, number(l['id'])) for l in it] + ([('NONE', 'Nada', '', 0, 0)] if p['optional'] else []), default=p['default'], update=look)
 
 
 class THOMAS_OT_outfit(bpy.types.Operator):
@@ -96,10 +118,11 @@ class THOMAS_PT_view(bpy.types.Panel):
         b = l.box(); b.label(text="Peça por peça", icon='OPTIONS'); b.label(text="(ou use o olho na lista de objetos)")
         for k, _, _ in SLOTS: b.prop(s, k)
         for i in (BY[i] for i in worn(s)):
-            if i['supportsZipper'] or i['supportsHood']:
+            if i['states']:
                 b = l.box(); b.label(text=i['displayName'])
-                if i['supportsZipper']: b.prop(s, 'zipped')
-                if i['supportsHood']: b.prop(s, 'hood')
+                for st in i['states']: b.prop(s, f'state_{i["id"]}_{st["id"]}')
+        b = l.box(); b.label(text="Aparência", icon='USER')
+        for k, _, _ in LOOK: b.prop(s, k)
         l.operator('thomas.reload', icon='FILE_REFRESH')
 
 

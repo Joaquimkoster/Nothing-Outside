@@ -1,0 +1,345 @@
+{
+ "schemaVersion": 3,
+ "character": "Kate",
+ "buildId": "0faf6935239662a3",
+ "inputFingerprint": "5a09a68969fa2361044e614c7daae491f0b19dae964a3a6344827d14ceccf0a3",
+ "unity": "6000.7.1f1",
+ "files": {
+  "Animations/Crouch_Backward.fbx": {
+   "sha256": "0389ae3bfbae984d9864c2fbd9325c00ee354d8ab3d9327d483c5a5ee0bfd6bb",
+   "guid": "9e949241ec4040905bef14556c0d1c86"
+  },
+  "Animations/Crouch_BackwardLeft.fbx": {
+   "sha256": "2e3a71c643f88493d46ebf3704e9da02e30a6a9d2a6f8fe61580088720f6ecfc",
+   "guid": "63ab9f6335ae2ff1e8f08154b40a9332"
+  },
+  "Animations/Crouch_BackwardRight.fbx": {
+   "sha256": "19c9ebc941df93e98038231772f7dc3f93072f2fa6cb03570beffdc3b4d1e862",
+   "guid": "0168ae8dc2f42c0558c5125d29584fb3"
+  },
+  "Animations/Crouch_Enter.fbx": {
+   "sha256": "27679f16c27b89e8348af74d1b20e328a10ef281c46e2f3a1e398ae24d944393",
+   "guid": "5af2aa014f7bae71280de976009b0390"
+  },
+  "Animations/Crouch_Exit.fbx": {
+   "sha256": "59cf5ebbd546c4ff25eef6550d5bf579e6534c7afd9d7bd057840f8f25cdd3e4",
+   "guid": "48866a8437321ba07aaf83b99f8ac471"
+  },
+  "Animations/Crouch_ForwardLeft.fbx": {
+   "sha256": "f4492e90a1d3a5b719274ff5c054c83f2fd12e74f894463d25d048f47db5911f",
+   "guid": "afe52a7bd0cdb55f793714a289bb605b"
+  },
+  "Animations/Crouch_ForwardRight.fbx": {
+   "sha256": "058641e6b397fe6b10dd0318c174eb666125908ce9ceb8be77b041953dabf498",
+   "guid": "c4676f01beb766b3b9c6c9a1baec6ca9"
+  },
+  "Animations/Crouch_Idle.fbx": {
+   "sha256": "a5a7d9314b08699da64c0cc17b667417214c794cac9022b686d15c7481f0cf9b",
+   "guid": "cd005dc6e8c1cffe49a2943b4675031c"
+  },
+  "Animations/Crouch_StrafeLeft.fbx": {
+   "sha256": "b020add0355aef5e35b59404895fd249aef0bc8bc15fa96cc814a093102e2eb9",
+   "guid": "9af812935421091389c5598c7f06a846"
+  },
+  "Animations/Crouch_StrafeRight.fbx": {
+   "sha256": "ad56efcedb644b7dc99f4e2b1b4c6e3484ac936cdd9b647f46f14d66273d29e4",
+   "guid": "807f3e15b45c050e586314282637bf5b"
+  },
+  "Animations/Crouch_Walk.fbx": {
+   "sha256": "791f7f8cc22817b1bda0afac64fec76bbe90236334e5dbe2abcf72c95ac70721",
+   "guid": "e7c77250838003a00ae97d0f96c7f13b"
+  },
+  "Animations/Fall_Loop.fbx": {
+   "sha256": "974d9071f8878fc60e2f0092c4ad985e47c210a4ef42266e5d8072e0aae0314f",
+   "guid": "2698eebf9c172fd9cad88861cbc86887"
+  },
+  "Animations/Idle.fbx": {
+   "sha256": "4cda6c88d18f24e117209804eefbd027dc676b6061c35ee41f9d56f59c9d4061",
+   "guid": "8f225ed84ba8e1709a0367b4a91f2c30"
+  },
+  "Animations/Jump_Airborne.fbx": {
+   "sha256": "3af7f19b09b654e328d839e5c85dc354e2da343f11e19ba7ff4ec45e93611914",
+   "guid": "922c4eab5d96c5a8b86e15c09e2721d4"
+  },
+  "Animations/Jump_Land.fbx": {
+   "sha256": "e35bb569b1c0466bd9ea6382e6c0ee9b0a10734f4a7a4f738e043a86c29896eb",
+   "guid": "8e40b71d3ddc008b6a700eb398fbbb5e"
+  },
+  "Animations/Jump_Start.fbx": {
+   "sha256": "cb337aa33aea2342e7a7b34be80c89f612dee946263dac733cd4c8f8c266bf6e",
+   "guid": "29bbeece98d9e325f997cd96a94c3a15"
+  },
+  "Animations/Kate.controller": {
+   "sha256": "cbd7ee2a23d6ba363608069af567a693b1c898f289726691c6582170f0e079d4",
+   "guid": "ce0c7b3ef41c14c47ac23d2b5c117f33"
+  },
+  "Animations/Run_Backward.fbx": {
+   "sha256": "e2d13fef1977577b59ee0c89c8aadaae86805d6ae5974762a3fbab70ef4275ea",
+   "guid": "75fbca7f254eed9f8a5ff6ba55f60c7e"
+  },
+  "Animations/Run_BackwardLeft.fbx": {
+   "sha256": "4579ba4b85df2757b4649af9f1a4725ef5a8e2f8748ad3d0d21204676bb75716",
+   "guid": "df224057b74a6fb789ed2efa636bcbb4"
+  },
+  "Animations/Run_BackwardRight.fbx": {
+   "sha256": "01490a01367fb80bdccc0a840a266e92494caf749115aa597fe9d685870fc746",
+   "guid": "6766bff1e8cc0e1d4b8d9486dcedae6c"
+  },
+  "Animations/Run_Forward.fbx": {
+   "sha256": "7eb94bb8373265a141cc6eaafb6396cbe729aa18f5466080a454057b8eb65c3a",
+   "guid": "4d2121525a9bcada489703b6b7e0716a"
+  },
+  "Animations/Run_ForwardLeft.fbx": {
+   "sha256": "a1b9af4c2c5bd27705fc6902b636471f94ce6e442a4ef9e040f2907f2a2730bb",
+   "guid": "0b8d6e20ed0e5b5d4ac0d13fcf8b1936"
+  },
+  "Animations/Run_ForwardRight.fbx": {
+   "sha256": "f8eb45ec7c1ee739854e3d5815cac755b0d11602cfc05aa0ffbd405c8ddbae26",
+   "guid": "66fc68758566f4d29b53e26385d3698d"
+  },
+  "Animations/Run_StrafeLeft.fbx": {
+   "sha256": "d583564bc8b0ba8f33afbcd51b1f85ad838aedb58e9a99fb0a441c8ee6a93df4",
+   "guid": "3d42a09bc08e12fecaf81e8a59b14f1c"
+  },
+  "Animations/Run_StrafeRight.fbx": {
+   "sha256": "623e5dfe5da54ca4a001cede65ea2bd5660930bcb13a2fe9653cdf23888f81fe",
+   "guid": "4c39039266f71b9c3911d8d640784cc0"
+  },
+  "Animations/Walk_Backward.fbx": {
+   "sha256": "b99c09f1831632c8a71cc25d4b89993619956b1f7c0b9f591e5d25d6cf949c7a",
+   "guid": "9861a8bc9915300ca9a871ed7b3d88d9"
+  },
+  "Animations/Walk_BackwardLeft.fbx": {
+   "sha256": "d1ff5e48d35470f2b4826dee1cf8eb042781f0f32a37d7e784d8339355e570d2",
+   "guid": "beb97c1aafa8fc3e99e1bc6e3e95f1ec"
+  },
+  "Animations/Walk_BackwardRight.fbx": {
+   "sha256": "c2ffceebeca967eaf44d8574586f9810c32219e9e30ba24131f660e41d5253cb",
+   "guid": "80b9a935bd35d9cc783ac1276ec38f64"
+  },
+  "Animations/Walk_Forward.fbx": {
+   "sha256": "69a1420ec00c62a038410ea21cafda557d08865ef3e1fa96b3ad14cbc2186fca",
+   "guid": "1d0ad260416b87cdb92bf5ebc8bd1956"
+  },
+  "Animations/Walk_ForwardLeft.fbx": {
+   "sha256": "1fde06583d32d0fd962046134242de7fbcb8711e7cbf29e5e3bc83b6ba2c66bd",
+   "guid": "aedad31cd9d3817e2aebb807913a317f"
+  },
+  "Animations/Walk_ForwardRight.fbx": {
+   "sha256": "56b19d6411b5f5294daaf10b28c43fdbbc822c956f27333e8b00659b19486431",
+   "guid": "ce21d6bd9c82fbdf2b5eee0dd5f9f8ab"
+  },
+  "Animations/Walk_StrafeLeft.fbx": {
+   "sha256": "52ad7e69712dbb3e13ebfe62dbffae0b8a2b3267cf925f053bb9f91749b3cecf",
+   "guid": "7c4d1de0f1b00071e88a88458a45e2fb"
+  },
+  "Animations/Walk_StrafeRight.fbx": {
+   "sha256": "6a0a5223c5a8342854d2a500a769e01ba210575e9cac5d22f2e593570db46200",
+   "guid": "668d9df3174769825b16f493029f904f"
+  },
+  "Materials/M_Kate_Beanie_Pom.mat": {
+   "sha256": "d622be9cd449d1966db9d7f0862363f21f953f48c72e38d74a932dddc1af6fb1",
+   "guid": "d1d388539eae34a87a118c2514589af6"
+  },
+  "Materials/M_Kate_Belt_Woven.mat": {
+   "sha256": "38847f7c8fd4a1ac5b9762da0548f1c9e8945119e658b1ffd15e3e57c174bd36",
+   "guid": "4c2dc367ee34c68e49e9ede48bea41d9"
+  },
+  "Materials/M_Kate_Body.mat": {
+   "sha256": "70b4ed1d047d09ff15e72f4f630219361574a8b844fc7b8e54d9f920ec531de1",
+   "guid": "1d7d67613c3ca06dfafd38a2e075070b"
+  },
+  "Materials/M_Kate_Boots_Hiking.mat": {
+   "sha256": "b75e3fae439a34a53be663103cb70e69ba84ac500bcaf4e452ed37c3fb974d47",
+   "guid": "2d41fffb74b84baf49de140c85670140"
+  },
+  "Materials/M_Kate_Gloves_Knit.mat": {
+   "sha256": "b1dc92f422e5a4cbd479f07637dfd0276c674a1f92f1a305019c05f29efade90",
+   "guid": "b017f78c7143237d78bfef9a6596ffec"
+  },
+  "Materials/M_Kate_Hair.mat": {
+   "sha256": "f0e655dcfba515764be3e14210367e140c6f2975f2722cce08030a3c2b26fdfb",
+   "guid": "3559d7542d02d74db9ad2e753472a968"
+  },
+  "Materials/M_Kate_Head.mat": {
+   "sha256": "5b29ca4ab094d4b80534cabd82e2688422700bced45a6cbcf2a86bf5498a5bb3",
+   "guid": "e9ae18b0b6fe7696192ffc5f87ab18d8"
+  },
+  "Materials/M_Kate_Hip_Pouch.mat": {
+   "sha256": "3dfd87405f0db4bb427fc50be00793027b09ecb4090b2a281107f1f632f8f2bd",
+   "guid": "5a5aa401ad558aa75a7ae7e61f63ed4c"
+  },
+  "Materials/M_Kate_Jacket_Denim.mat": {
+   "sha256": "03adcd55d0bdbef5fa837b1a5df85295ebd87c58bf63124159f356d809fb65ad",
+   "guid": "f4fe760cf02195570a81e5c9716aa250"
+  },
+  "Materials/M_Kate_Joggers_Plum.mat": {
+   "sha256": "b438f33136ec661ecad52b7bf7ed17a66b8c2fbab74935a9711507c0e34eef18",
+   "guid": "aa1d744182d1b54eca9c813d528b3f4d"
+  },
+  "Materials/M_Kate_Pajama_Dots.mat": {
+   "sha256": "771bca9f63e01e4acd03d119dd21e61814ff112ff48feb614a3659209b89d235",
+   "guid": "ae2f01baf73f4fc31993c216bcf2e345"
+  },
+  "Materials/M_Kate_Parka_Mustard.mat": {
+   "sha256": "dc70d3309563789f2ea40aa3c3db285f25c6da4a32cd63e639b795d8320dfb9a",
+   "guid": "5db7877172d77159184c87af6ab65d4d"
+  },
+  "Materials/M_Kate_Rucksack_Rolltop.mat": {
+   "sha256": "a91c30c2766e40358d544e3d96812b563daae79bec2c00447c628dc1e1c7c3e5",
+   "guid": "6eabf6aeaa171a3cc92027623b8e8ec9"
+  },
+  "Materials/M_Kate_Satchel_Leather.mat": {
+   "sha256": "5d9314573c8888cc298288a6ddd5bba5abb396ae3889e9bfaa039a37c017967a",
+   "guid": "1f36023fe0eb160f4b5d40fe95073245"
+  },
+  "Materials/M_Kate_Shorts_Khaki.mat": {
+   "sha256": "decc2c03dcc34a5b7fa0ad5b26f1fe5ae3684b77d1ff7c3e85a74ea9313c899a",
+   "guid": "a5c5ef04ef59bda53a9f213e52a1327c"
+  },
+  "Materials/M_Kate_Slippers_Wool.mat": {
+   "sha256": "51d68056820e323c2bfc4c747dc9e81b91023c9543e4302d0474406da1253a7d",
+   "guid": "7a66806d77a0cd2029687fd21879da56"
+  },
+  "Materials/M_Kate_Sneakers_Canvas.mat": {
+   "sha256": "39c123982c59cd851e2975ec15cba1e766e86793d9859467ee39e4a4fd3d4646",
+   "guid": "bbbb04b394c3ee034a4d68cb27b948fa"
+  },
+  "Materials/M_Kate_Sweater_Knit.mat": {
+   "sha256": "1dd9b16557b6c6451aa9b0fc85a14a99ae5f262aa90959ff530ecaa1054f7e9c",
+   "guid": "270259b95c722459c939b125a45f8460"
+  },
+  "Materials/M_Kate_Tank_Ribbed.mat": {
+   "sha256": "6d1e5982e7df54c2b35b5fab647b38c47b608da755cd860c751c2aca14f0c7f9",
+   "guid": "4280e37f03b68b40391650b6887e2fbe"
+  },
+  "Materials/M_Kate_Tee_Striped.mat": {
+   "sha256": "d6f3e06f9e81c5da91da8fb6b0b25e653c33899e3c83402fd64e592fe06a7410",
+   "guid": "c98fc347fa83d9904b80c03c10123de2"
+  },
+  "Materials/M_Kate_Trousers_Cargo.mat": {
+   "sha256": "7864312873bbeb2238a204faf4d7987479027215d31d53e5977f981e84407e5f",
+   "guid": "3b3e546e850e3f40cb0e39eb0c5e1d5b"
+  },
+  "Materials/M_Kate_Underwear_Set.mat": {
+   "sha256": "e8149dfb75f479ef09bbd38fb2d38d3928d43c3395ca83c1e3bdbde635cc7e66",
+   "guid": "efdf29dd61fc14e86b7b2cc4c0934b65"
+  },
+  "Metadata/Animations.json": {
+   "sha256": "ad36250bb4a068421aafc6f52ca18be9558d304746bacce336b82d766c28af53",
+   "guid": "29006c903089b3d03ab2b5aa28c38ec6"
+  },
+  "Metadata/AppearanceCatalog.json": {
+   "sha256": "946793065c64bbb4c71c630ea58a6835b832d7fdb71404f507c9a82ec2d35d12",
+   "guid": "1ad8dc730bbafb53f9448989c9d9d9a7"
+  },
+  "Metadata/CharacterFoundation.json": {
+   "sha256": "480e158df3694ca7cffc4241a7672c9942a63f3e427487568be8f9c822cf939e",
+   "guid": "d1363155c3219348ba53e47fc2b0f6ad"
+  },
+  "Metadata/ClothingCatalog.json": {
+   "sha256": "058afb15441fc654532a28ce1d8fa6de901da82046d9b0e25bd46cb1770884bf",
+   "guid": "7f09aa41ca8ce4853ab4d2ed12d09bc7"
+  },
+  "Metadata/OutfitPresets.json": {
+   "sha256": "f44eec27478a9fae3adfbc588548bc27c201030a4ba67e50e6fee811941915b4",
+   "guid": "96704dc37f3a1f219928536abb341521"
+  },
+  "Models/Kate_Modular.fbx": {
+   "sha256": "44b88db1e1c727dda95bc70f04b0bb74fa4adf04705ca494b253b2933dc10133",
+   "guid": "2392608fd9f9a8749a94ed5b65b48fc8"
+  },
+  "Prefabs/Kate.prefab": {
+   "sha256": "90dc8ab45a0dd478656a58705a2b61e62e0a8dc5739c9f1fb889e6ddbc54876b",
+   "guid": "6d3bd6f64b2a65b0da68db06e4329a0f"
+  },
+  "Textures/Accessories/T_Kate_Beanie_Pom.png": {
+   "sha256": "8a65b40297ebb4bf5be0fd2f11271a81432685ade2f9ca951176a3acb2a6093e",
+   "guid": "706a78601a13f56eb8341166e10ba15c"
+  },
+  "Textures/Accessories/T_Kate_Belt_Woven.png": {
+   "sha256": "028349ec1d4f9313988443c816d477d57a6ceb8ee6310d342121c33d1f9132e9",
+   "guid": "421869efe657b51e59f7abd0c34a03d1"
+  },
+  "Textures/Accessories/T_Kate_Gloves_Knit.png": {
+   "sha256": "ccf720fcbf427a4bc12b6b4e03ce0e91fb5411e59731c302a83c5e10f02e5f0f",
+   "guid": "5afb8d3985bfbebe4afd808c23ffabf7"
+  },
+  "Textures/Accessories/T_Kate_Hip_Pouch.png": {
+   "sha256": "3ced47d2a952effaa119fe10738ad4cbd259eedf8f5116c5b01bc678c795a32d",
+   "guid": "961eb24281c2df9da8712bd4fce7a4a1"
+  },
+  "Textures/Accessories/T_Kate_Rucksack_Rolltop.png": {
+   "sha256": "99b5dd2141071d3352cc59775404f020a0c8f59e12b74c6e794b94de4d6668c4",
+   "guid": "6a212a0516e55a97083e09db1f3180a9"
+  },
+  "Textures/Accessories/T_Kate_Satchel_Leather.png": {
+   "sha256": "07a6fb671172c3f9d595d5408b90ee395d67e1d63be0302d6d1102f178b6a0e5",
+   "guid": "4351f7adc4e0a7980827ec3b35863896"
+  },
+  "Textures/Body/T_Kate_Body.png": {
+   "sha256": "5075950dab0ac6d88fc7cf5228ccfd82c5eb7523f1e31da1b1b823cb8bef34f6",
+   "guid": "f1995e758866f2d6fa8f5b3b12bbc3b2"
+  },
+  "Textures/Clothing/T_Kate_Boots_Hiking.png": {
+   "sha256": "a0f0c228b8aad673976d2e1716ae58755de6d8440d9df6ae6053ed96463a8f99",
+   "guid": "832fa605b95c76648b93f0a5b2464249"
+  },
+  "Textures/Clothing/T_Kate_Jacket_Denim.png": {
+   "sha256": "5becf8aeae606873be3bf59f4065ddcbf491b37076b116bc72c3aedc44d26016",
+   "guid": "644f11160998cb15aacc96c8ee76c95c"
+  },
+  "Textures/Clothing/T_Kate_Joggers_Plum.png": {
+   "sha256": "1a96f8cc176b911c9c67d1e37499a423d009e1186f625e9007432bc39da4a309",
+   "guid": "ed0bb6959ca97f0e8b5cc0fe97ad28be"
+  },
+  "Textures/Clothing/T_Kate_Pajama_Dots.png": {
+   "sha256": "dcc825ca8b5f8f22e66bd97fdc38458246d778229169f4d0a426958d4cd7fe8c",
+   "guid": "79a6b6fe1648613beb6beba3282f217c"
+  },
+  "Textures/Clothing/T_Kate_Parka_Mustard.png": {
+   "sha256": "2399126400473c3d18b95a0a3d46ce24feaf3bf5128ad34fb4b45afa667b5f30",
+   "guid": "52709937bb0bba47693ff6bbbd089bbe"
+  },
+  "Textures/Clothing/T_Kate_Shorts_Khaki.png": {
+   "sha256": "09940779fbe62562aa7ed085945087c6e452129e57dd83243cca3dd885928914",
+   "guid": "2e6077b4ea9662218954ab2dc2e6900a"
+  },
+  "Textures/Clothing/T_Kate_Slippers_Wool.png": {
+   "sha256": "4c494c97cf99aac3e7a9f57b1ec7c9031d2c51493c7ba9934da03973c94dbd83",
+   "guid": "9dc2ab3591450f27a9b4462747337f99"
+  },
+  "Textures/Clothing/T_Kate_Sneakers_Canvas.png": {
+   "sha256": "07f5a0e8ebec06533094c893f27fc01ea342aceba4079c76cb07b536d4657fd7",
+   "guid": "77819ab1787d90be7ad656bbce5892b9"
+  },
+  "Textures/Clothing/T_Kate_Sweater_Knit.png": {
+   "sha256": "db8439522630ba96aea8251c3aecff53727c504a0de81f09d784f234cae0fb5b",
+   "guid": "e5c5018c43f100d66a94e9dfc15bf4a2"
+  },
+  "Textures/Clothing/T_Kate_Tank_Ribbed.png": {
+   "sha256": "cb0126d9b99aa583955240533be011c6808b30d93bb2a9cef9aeccd50d699983",
+   "guid": "7aee7f06234a36d018f0fb20f5dbf055"
+  },
+  "Textures/Clothing/T_Kate_Tee_Striped.png": {
+   "sha256": "c26f7662615241321215be1cf0b3ae6b27b7f6166b77c7d29f2e80426c834c67",
+   "guid": "f83e25a83c4800a95855f3068d9f2f84"
+  },
+  "Textures/Clothing/T_Kate_Trousers_Cargo.png": {
+   "sha256": "34012591270aefd4d58f0868c287cbc1476cbaafcc1dfe60b94c14d73eb08bd7",
+   "guid": "2b2aab245b1692dc39a7fca1c82e3e81"
+  },
+  "Textures/Clothing/T_Kate_Underwear_Set.png": {
+   "sha256": "dcb9092705acdb9285c13bf933ab9f0f8beeb8dafc1a03ecfcbbbeed404bdfa8",
+   "guid": "2d521a55935991bc2a06211512f61fe8"
+  },
+  "Textures/Head/T_Kate_Hair.png": {
+   "sha256": "89e1dde7188918b310e8ff451a336a192ea355e82c06cdc9e2c5eca041f3d572",
+   "guid": "7f249c92dad4c4d9f90533314ee78dbb"
+  },
+  "Textures/Head/T_Kate_Head.png": {
+   "sha256": "3e091c892881d2d7d433868f2f2aacf136eeb4f6482a283ec2b55af259434a09",
+   "guid": "29d4568d6125bb7269b478eacff20d6d"
+  }
+ }
+}

@@ -1,5 +1,83 @@
 # Histórico do Thomas
 
+## 24/12/2026: escolha de personagem
+
+- O menu de roupas (Tab) saiu. As roupas ficam no Inspector do `Player`, em `PlayerCharacter`.
+- O rosto não é mais escondido em primeira pessoa.
+- Sem o aviso `maxBonesPerVertex is ignored` ao importar.
+
+## 24/12/2026: arquitetura final
+
+Aparência, malhas, texturas, esqueleto, animações, peças e conjuntos não mudaram. Formato dos metadados: versão 3.
+
+### 1. Animator protegido
+- **Antes:** a montagem criava um Animator novo e gravava por cima do arquivo do jogo; tudo feito à mão sumia.
+- **Agora:** `AnimatorMerge.cs` completa o arquivo no lugar. O que a exportação cuida está na seção `controller` de `animations.json`; o resto não é tocado. O que ela já criou fica anotado no `.meta` do Animator.
+- A instalação não trata mais o Animator editado como conflito. Antes de instalar, confere que nenhum objeto, parâmetro, camada ou ligação com outro arquivo sumiu. Edição feita enquanto o teste roda para a instalação.
+- Máscaras, clipes e scripts de fora da pasta usados no Animator vão junto para o projeto de teste.
+- Eventos, máscara e curvas postos no Inspector de um clipe sobrevivem à reimportação.
+
+### 2. Estado por peça
+- Zíper, capuz e outros estados pertencem a cada peça, pelo id, e são declarados nos metadados. Novo: `SetState`, `GetState`, `StatesOf`, e `capabilities.states` para estados novos.
+- O estado fica guardado quando a peça sai. Conjunto pronto define só o das peças dele.
+- `SetZipped`, `SetHood`, `jacketZipped`, `jacketHoodUp`, `CanZip` e `CanHood` continuam.
+
+### 3. Dependências em jogo
+- **Antes:** `requiresSlots` só era conferido nos conjuntos; no jogo, o cinto ficava sem calça.
+- **Agora:** `WardrobeRules.cs` decide toda troca, com as regras de `compatibility`. Alternativas, cascata, recusa, incompatibilidade por peça, slot, categoria ou camada, encaixe e visibilidade.
+- Cada troca é inteira ou não acontece, e `Changed` avisa uma vez, no fim. Quem escuta pode trocar de roupa sem recursão.
+- `Equip`, `Unequip`, `ApplyPreset` e `Restore` devolvem o resultado e o motivo da recusa.
+- As mesmas regras valem no painel do Blender (`tf_rules.py`).
+
+### 4. Catálogo de aparência
+- `appearance.json`: cabelo, barba, sobrancelhas e olhos com id permanente. Os quatro atuais foram registrados; nada foi criado.
+- Salvar guarda o id. Renomear a malha não invalida nada, com o nome antigo em `formerMeshes`.
+- Achatar, esconder e aceitar gorro ou capuz vêm dos metadados. `"Hat_Compress"` saiu do código.
+- Comprimento, estilo, crescimento, variações de material e efeitos só têm o lugar reservado.
+
+### 5. Base comum
+- `ModularOutfit.cs` tem todo o sistema e não cita personagem nem peça. `ThomasOutfit` é filha dela, com o mesmo arquivo e GUID.
+
+### 6. Compatibilidade
+- Salvamentos, cenas e prefabs antigos são convertidos sozinhos; metadados, com `tf_meta.py migrar`. Tabela na seção 13 do `Guia.md`.
+
+### Mudanças que podem ser notadas
+- Vestir o cinto sem calça é recusado. Um salvamento antigo com cinto sem calça volta sem o cinto, com aviso.
+- No menu, uma peça que não pode ser usada agora é pulada.
+- `ApplyPreset` não mexe no estado de uma jaqueta que não faz parte do conjunto. Antes, qualquer conjunto fechava o zíper global.
+- Mudar `hair`, `jacketZipped` etc. por código já aplica na hora; `Refresh()` depois não faz mal.
+- No Inspector, os campos de zíper, capuz e malhas da cabeça deram lugar às listas `States` e `Appearance`.
+
+### Corrigido no caminho
+- Uma troca feita por script no editor, em cena já salva, agora é gravada com a cena.
+- O cache de testes copiado de outra pasta podia montar o prefab sem os scripts; agora é detectado.
+
+### Testado
+
+| Teste | Resultado |
+|---|---|
+| Validação dos FBX contra o `.blend` | 4680 checagens, 0 críticas, 0 avisos |
+| Unity 6000.7.1f1, projeto separado | 263 verificações, 0 falhas |
+| `tests.py` (metadados, regras, migração, instalação, rollback, processos) | 57 testes, 0 falhas |
+| `tests.py animator`: estado, transição, parâmetro, camada com máscara, grupo e behaviour postos à mão; exportar e instalar de novo | os 39 objetos do Animator continuam; repetir não muda nenhum arquivo |
+| `tests.py extensao`: roupa, cabelo e animação temporários | 272 verificações, 0 falhas |
+| Regras antigas contra as novas, em toda combinação válida | iguais em 32.256 |
+| 600 trocas seguidas, Python contra Unity | iguais |
+| Painel do Blender, sem janela | 9 verificações, 0 falhas |
+| Partida em uma cópia do jogo, teclado simulado: menu, dependência, zíper, capuz, câmeras, pulo | 0 falhas, Console sem erros |
+| FBX, texturas e `.blend` | nenhum byte mudou |
+| GUIDs | nenhum mudou; 4 arquivos novos |
+
+**Não testado:** executável final e desempenho em computador fraco.
+
+### Limitações
+- As regras existem em Python e em C#. Quem mudar uma muda a outra; o teste acusa a diferença.
+- `RegisterItem` e `RegisterAppearance` valem só para aquela cópia do personagem e não são salvos.
+- Um salvamento novo lido pela versão antiga do jogo perde o estado separado por peça.
+- Um item gerenciado que sai de `controller` não é apagado do Animator, só avisado.
+- `Thomas.prefab` ainda é refeito; editado à mão, a instalação para e avisa.
+
+
 ## 24/12/2026: correções técnicas
 
 Aparência, malhas, texturas, esqueleto e animações não mudaram.
@@ -68,10 +146,7 @@ A cena `Prototype` também foi aberta em modo Play, em uma cópia: sem scripts a
 
 ## Limitações que ficam
 - `buttons` só é registrado e conferido; não há ação no jogo.
-- Zíper e capuz têm um estado único por personagem, não por peça. Basta enquanto só uma peça por vez tiver cada um.
-- `requiresSlots` é conferido nos conjuntos, mas o jogo não impede tirar a calça com o cinto vestido, como antes.
 - FBX de animação não guarda a pose de repouso. Ela é conferida nos FBX com malha; nos de animação, compara-se cada quadro.
 - Curvas de escala funcionam no rig Generic. Um clipe que escala um osso pede um Animator com Write Defaults ligado, que é o padrão do projeto.
 - A importação da Unity comprime as curvas (até 0,1 grau). A comparação quadro a quadro é feita no FBX, antes disso.
-- Com o Animator refeito, os ids internos dele mudam. A cena usa só o GUID do arquivo, que é mantido.
 - Na primeira instalação, o teste da Unity parou uma vez com `NullReferenceException` e o jogo não foi alterado; a repetição passou. O erro não voltou em mais 7 execuções (projeto novo, movido, com o jogo antigo e após o teste de extensão), então a causa não foi encontrada. O teste agora parte sempre de uma pasta `Assets` limpa e grava o rastro completo. Se acontecer, rode com `so-unity` e guarde `.build/logs/unity.log`.
