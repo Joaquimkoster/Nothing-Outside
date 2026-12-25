@@ -115,9 +115,6 @@ Both characters are original low-poly models designed for the game's retro visua
   <img src="docs/images/kate.png" width="800" alt="Kate Victoria Crawford: full body, face and backpack">
 </p>
 
-<p align="center">
-  <img src="docs/images/kate_outfits.png" width="800" alt="Kate's outfits: exploration, indoor, sleeping and summer">
-</p>
 
 ### Specifications
 
